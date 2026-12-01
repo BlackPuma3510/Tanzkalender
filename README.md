@@ -1,31 +1,33 @@
 # Tanzkalender Bayreuth und Umgebung
 
-Statische Webseite mit drei Seiten:
+Statische Webseite (GitHub Pages):
 
-- `index.html` – **Kalender** mit Monatsansicht, Filter nach Art und Liste der nächsten Termine
-- `angebot.html` – **Angebot**: Salsa Abend, Fiesta Latina und Tanzkurs
+- `index.html` – **Kalender** mit Monatsansicht, Filter und Liste der nächsten Termine (inkl. Ablaufplan)
+- `angebot.html` – **Angebot**: Salsa Abend, Fiesta Latina, Tanzkurs, Externe Veranstaltungen
 - `team.html` – **Über uns**: Sven, Jessica und Jonny
+- `team-bereich.html` – **Team-Bereich** mit Termin-Assistent (Link unten in der Fußzeile)
 
-## Termine eintragen
+## Termine eintragen – Termin-Assistent
 
-Alle Termine stehen in `assets/termine.js`. Einfach einen neuen Eintrag hinzufügen:
+1. Unten auf der Seite auf **Team-Bereich** klicken.
+2. Mit Name und Zugangsschlüssel anmelden (einmalig pro Gerät).
+3. Der Assistent fragt alles ab: Art, Titel, Datum, Uhrzeit, Ort, Ablaufplan, Beschreibung.
+4. Vorschau prüfen → **Speichern & veröffentlichen**. Nach ca. 1–2 Minuten ist der Termin online.
 
-```js
-{
-  datum: "2026-12-05", beginn: "20:00", ende: "01:00",
-  art: "salsa",            // "salsa" | "fiesta" | "kurs" | "extern"
-  titel: "Salsa Abend", ort: "Bayreuth",
-  beschreibung: "Kurzer Text"
-},
-```
+Ändern und Löschen funktioniert genauso über den Assistenten.
 
-Die aktuell eingetragenen Termine sind Beispiele.
+### Zugangsschlüssel erstellen (macht der/die Verwalter:in, einmal pro Person)
 
-## Fotos
+1. Auf GitHub: **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**
+2. Name: z. B. `Tanzkalender – Jessica`, Ablaufdatum z. B. 1 Jahr
+3. **Repository access:** *Only select repositories* → `Tanzkalender`
+4. **Permissions → Repository permissions → Contents:** *Read and write*
+5. Token erzeugen und der Person privat schicken (nicht in Gruppen-Chats posten).
 
-In `team.html` ist bei jeder Person kommentiert, wie man ein Foto statt der Initiale einsetzt
-(Bild z. B. als `assets/jonny.jpg` ablegen).
+Ein Schlüssel kann jederzeit auf derselben GitHub-Seite gelöscht werden – dann kann die Person nichts mehr ändern.
 
-## Ansehen
+## Technisches
 
-`index.html` im Browser öffnen – kein Server oder Build nötig. Lässt sich z. B. direkt über GitHub Pages veröffentlichen.
+- Alle Termine stehen in `assets/termine.json` (`ablaufStandard` = Standard-Ablaufplan, `termine` = Liste).
+- Der Kalender lädt die Datei ohne Browser-Zwischenspeicher, neue Termine sind also sofort nach der Veröffentlichung sichtbar.
+- Bei Änderungen an CSS/JS die Versionsnummer `?v=…` in den HTML-Dateien erhöhen, damit Browser die neuen Dateien laden.

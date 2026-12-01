@@ -20,15 +20,21 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  const termine = (typeof TERMINE !== "undefined" ? TERMINE : [])
-    .filter((t) => ARTEN[t.art])
-    .map((t, i) => ({ ...t, id: "termin-" + i, date: parse(t.datum) }))
-    .sort((a, b) => a.date - b.date || (a.beginn || "").localeCompare(b.beginn || ""));
+  // Termine werden aus assets/termine.json geladen – immer frisch, ohne Browser-Zwischenspeicher,
+  // damit Änderungen aus dem Team-Bereich sofort für alle sichtbar sind.
+  let termine = [];
+  let ladeFehler = false;
+
+  function uebernehmen(liste) {
+    termine = (Array.isArray(liste) ? liste : [])
+      .filter((t) => t && ARTEN[t.art] && /^\d{4}-\d{2}-\d{2}$/.test(t.datum || ""))
+      .map((t, i) => ({ ...t, id: "termin-" + i, date: parse(t.datum) }))
+      .sort((a, b) => a.date - b.date || (a.beginn || "").localeCompare(b.beginn || ""));
+  }
 
   const aktiv = new Set(Object.keys(ARTEN));
   const heute = new Date(); heute.setHours(0, 0, 0, 0);
 
-  // Startmonat: aktueller Monat, oder Monat des nächsten Termins falls im aktuellen nichts ansteht
   let ansicht = new Date(heute.getFullYear(), heute.getMonth(), 1);
 
   const grid = document.getElementById("cal-grid");
@@ -93,7 +99,9 @@
   function renderListe() {
     const kommend = termine.filter((t) => aktiv.has(t.art) && t.date >= heute);
     if (!kommend.length) {
-      liste.innerHTML = `<li class="empty">Aktuell sind keine Termine eingetragen.</li>`;
+      liste.innerHTML = ladeFehler
+        ? `<li class="empty">Die Termine konnten gerade nicht geladen werden. Bitte lade die Seite neu.</li>`
+        : `<li class="empty">Aktuell sind keine Termine eingetragen.</li>`;
       return;
     }
     liste.innerHTML = kommend.map((t) => `
@@ -138,4 +146,10 @@
   });
 
   render();
+
+  fetch("assets/termine.json?t=" + Date.now(), { cache: "no-store" })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((daten) => uebernehmen(daten.termine))
+    .catch(() => { ladeFehler = true; })
+    .finally(render);
 })();

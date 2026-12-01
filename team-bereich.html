@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Team-Bereich – Tanzkalender Bayreuth und Umgebung</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💃</text></svg>">
+  <link rel="stylesheet" href="assets/style.css?v=3">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a class="brand" href="index.html">💃 Tanzkalender Bayreuth<small>und Umgebung</small></a>
+      <ul>
+        <li><a class="navlink" href="index.html">Kalender</a></li>
+        <li><a class="navlink" href="angebot.html">Angebot</a></li>
+        <li><a class="navlink" href="team.html">Über uns</a></li>
+      </ul>
+    </nav>
+    <div class="hero">
+      <h1>Team-Bereich</h1>
+      <p>Termine eintragen, ändern und löschen – Änderungen sind nach 1–2 Minuten für alle sichtbar.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card login" id="login" hidden>
+      <h2>Anmelden</h2>
+      <form id="login-form" autocomplete="on">
+        <label for="login-name">Dein Name</label>
+        <input class="feld" id="login-name" list="team-namen" autocomplete="username" placeholder="z. B. Jessica" required>
+        <datalist id="team-namen"></datalist>
+
+        <label for="login-token">Zugangsschlüssel</label>
+        <input class="feld" id="login-token" type="password" autocomplete="current-password" placeholder="github_pat_…" required>
+
+        <label class="check"><input type="checkbox" id="login-merken" checked> Auf diesem Gerät angemeldet bleiben</label>
+
+        <button class="opt primaer" type="submit">Anmelden</button>
+        <p class="login-fehler" id="login-fehler" role="alert"></p>
+      </form>
+      <p class="hinweis">Den Zugangsschlüssel bekommst du von der Person, die den Tanzkalender verwaltet.
+        Gib ihn nicht weiter und melde dich auf fremden Geräten wieder ab.</p>
+    </section>
+
+    <section class="card assistent" id="assistent" hidden>
+      <div class="assistent-kopf">
+        <h2>Termin-Assistent</h2>
+        <span>Angemeldet als <strong id="wer"></strong> · <button class="link" type="button" id="logout">Abmelden</button></span>
+      </div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="eingabe" id="eingabe"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Tanzkalender Bayreuth und Umgebung · Sven, Jessica &amp; Jonny</p>
+  </footer>
+  <script src="assets/admin.js?v=3"></script>
+</body>
+</html>
