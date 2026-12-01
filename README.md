@@ -10,24 +10,30 @@ Statische Webseite (GitHub Pages):
 ## Termine eintragen – Termin-Assistent
 
 1. Unten auf der Seite auf **Team-Bereich** klicken.
-2. Mit Name und Zugangsschlüssel anmelden (einmalig pro Gerät).
+2. Mit E-Mail und Passwort anmelden (bleibt auf dem Gerät gespeichert).
 3. Der Assistent fragt alles ab: Art, Titel, Datum, Uhrzeit, Ort, Ablaufplan, Beschreibung.
-4. Vorschau prüfen → **Speichern & veröffentlichen**. Nach ca. 1–2 Minuten ist der Termin online.
+4. Vorschau prüfen → **Speichern & veröffentlichen**. Der Termin ist sofort online.
 
 Ändern und Löschen funktioniert genauso über den Assistenten.
 
-### Zugangsschlüssel erstellen (macht der/die Verwalter:in, einmal pro Person)
+## Firebase (Anmeldung + Datenbank)
 
-1. Auf GitHub: **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**
-2. Name: z. B. `Tanzkalender – Jessica`, Ablaufdatum z. B. 1 Jahr
-3. **Repository access:** *Only select repositories* → `Tanzkalender`
-4. **Permissions → Repository permissions → Contents:** *Read and write*
-5. Token erzeugen und der Person privat schicken (nicht in Gruppen-Chats posten).
+Projekt: `tanzkalender-163d7` – https://console.firebase.google.com/project/tanzkalender-163d7
 
-Ein Schlüssel kann jederzeit auf derselben GitHub-Seite gelöscht werden – dann kann die Person nichts mehr ändern.
+- **Authentication:** Anmeldung per E-Mail/Passwort. Konten werden in der Konsole unter *Authentication → Nutzer* angelegt.
+- **Firestore:** Sammlung `termine` (alle Termine) und `team` (wer Termine bearbeiten darf).
+- **Sicherheitsregeln:** stehen in `firestore.rules` und werden in der Konsole unter *Firestore → Regeln* eingefügt.
+
+### Neues Teammitglied freischalten
+
+1. *Authentication → Nutzer → Nutzer hinzufügen* (E-Mail + Start-Passwort).
+2. Die **Nutzer-UID** kopieren (meldet sich die Person an, zeigt der Team-Bereich die UID auch an).
+3. *Firestore → Daten → Sammlung `team` → Dokument hinzufügen*: Dokument-ID = UID, Feld `name` (string) = Vorname.
+
+Zugang entziehen: Dokument in `team` löschen (oder Konto in Authentication deaktivieren).
 
 ## Technisches
 
-- Alle Termine stehen in `assets/termine.json` (`ablaufStandard` = Standard-Ablaufplan, `termine` = Liste).
-- Der Kalender lädt die Datei ohne Browser-Zwischenspeicher, neue Termine sind also sofort nach der Veröffentlichung sichtbar.
+- Die Termine kommen aus Firestore. `assets/termine.json` ist nur noch eine Sicherung, die angezeigt wird, falls Firebase nicht erreichbar ist.
+- Der Standard-Ablaufplan steht in `assets/admin.js` (`ABLAUF_STANDARD`).
 - Bei Änderungen an CSS/JS die Versionsnummer `?v=…` in den HTML-Dateien erhöhen, damit Browser die neuen Dateien laden.

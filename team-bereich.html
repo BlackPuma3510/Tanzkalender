@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Team-Bereich – Tanzkalender Bayreuth und Umgebung</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💃</text></svg>">
-  <link rel="stylesheet" href="assets/style.css?v=3">
+  <link rel="stylesheet" href="assets/style.css?v=4">
 </head>
 <body>
   <header class="site-header">
@@ -20,7 +20,7 @@
     </nav>
     <div class="hero">
       <h1>Team-Bereich</h1>
-      <p>Termine eintragen, ändern und löschen – Änderungen sind nach 1–2 Minuten für alle sichtbar.</p>
+      <p>Termine eintragen, ändern und löschen – Änderungen sind sofort für alle sichtbar.</p>
     </div>
   </header>
 
@@ -28,20 +28,18 @@
     <section class="card login" id="login" hidden>
       <h2>Anmelden</h2>
       <form id="login-form" autocomplete="on">
-        <label for="login-name">Dein Name</label>
-        <input class="feld" id="login-name" list="team-namen" autocomplete="username" placeholder="z. B. Jessica" required>
-        <datalist id="team-namen"></datalist>
+        <label for="login-email">E-Mail</label>
+        <input class="feld" id="login-email" type="email" autocomplete="username" placeholder="name@beispiel.de" required>
 
-        <label for="login-token">Zugangsschlüssel</label>
-        <input class="feld" id="login-token" type="password" autocomplete="current-password" placeholder="github_pat_…" required>
-
-        <label class="check"><input type="checkbox" id="login-merken" checked> Auf diesem Gerät angemeldet bleiben</label>
+        <label for="login-passwort">Passwort</label>
+        <input class="feld" id="login-passwort" type="password" autocomplete="current-password" required>
 
         <button class="opt primaer" type="submit">Anmelden</button>
         <p class="login-fehler" id="login-fehler" role="alert"></p>
       </form>
-      <p class="hinweis">Den Zugangsschlüssel bekommst du von der Person, die den Tanzkalender verwaltet.
-        Gib ihn nicht weiter und melde dich auf fremden Geräten wieder ab.</p>
+      <p class="hinweis"><button class="link" type="button" id="passwort-vergessen">Passwort vergessen?</button></p>
+      <p class="hinweis">Nur für das Team. Dein Konto bekommst du von der Person, die den Tanzkalender verwaltet.
+        Auf fremden Geräten bitte nach der Arbeit wieder abmelden.</p>
     </section>
 
     <section class="card assistent" id="assistent" hidden>
@@ -57,6 +55,6 @@
   <footer>
     <p>© 2026 Tanzkalender Bayreuth und Umgebung · Sven, Jessica &amp; Jonny</p>
   </footer>
-  <script src="assets/admin.js?v=3"></script>
+  <script type="module" src="assets/admin.js?v=4"></script>
 </body>
 </html>

@@ -1,0 +1,43 @@
+rules_version = '2';
+
+// Sicherheitsregeln für den Tanzkalender
+// - Termine: alle dürfen lesen, nur Team-Mitglieder dürfen schreiben
+// - Team-Liste: wird nur in der Firebase-Konsole gepflegt
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function istTeam() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/team/$(request.auth.uid));
+    }
+
+    function istText(wert, maxLaenge) {
+      return wert is string && wert.size() > 0 && wert.size() <= maxLaenge;
+    }
+
+    function gueltigerTermin(t) {
+      return t.keys().hasAll(['datum', 'beginn', 'art', 'titel', 'ort'])
+        && t.keys().hasOnly(['datum', 'beginn', 'ende', 'art', 'titel', 'ort',
+                             'ablauf', 'beschreibung', 'geaendertVon', 'geaendertAm'])
+        && t.datum is string && t.datum.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && t.beginn is string && t.beginn.matches('^[0-9]{2}:[0-9]{2}$')
+        && (!('ende' in t) || (t.ende is string && t.ende.matches('^[0-9]{2}:[0-9]{2}$')))
+        && t.art in ['salsa', 'fiesta', 'kurs', 'extern']
+        && istText(t.titel, 120)
+        && istText(t.ort, 200)
+        && (!('ablauf' in t) || (t.ablauf is list && t.ablauf.size() <= 20))
+        && (!('beschreibung' in t) || istText(t.beschreibung, 2000));
+    }
+
+    match /termine/{terminId} {
+      allow read: if true;
+      allow create, update: if istTeam() && gueltigerTermin(request.resource.data);
+      allow delete: if istTeam();
+    }
+
+    match /team/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}

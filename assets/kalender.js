@@ -147,9 +147,16 @@
 
   render();
 
-  fetch("assets/termine.json?t=" + Date.now(), { cache: "no-store" })
+  // Termine kommen aus der Firebase-Datenbank (immer aktuell).
+  // Ist die nicht erreichbar, wird die Sicherungsdatei termine.json angezeigt.
+  const ausDatei = () => fetch("assets/termine.json?t=" + Date.now(), { cache: "no-store" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((daten) => uebernehmen(daten.termine))
+    .then((daten) => daten.termine);
+
+  import("./daten.js?v=4")
+    .then((m) => m.ladeTermine())
+    .catch(ausDatei)
+    .then(uebernehmen)
     .catch(() => { ladeFehler = true; })
     .finally(render);
 })();
