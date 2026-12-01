@@ -539,3 +539,12 @@ textarea.feld { resize: vertical; }
   cursor: pointer;
 }
 .cal-add-btn:hover { border-color: var(--type); color: var(--text); background: color-mix(in srgb, var(--type) 10%, transparent); }
+
+/* Rechtstexte */
+.rechtstext { max-width: 760px; margin-left: auto; margin-right: auto; }
+.rechtstext h2 { font-size: 1.15rem; margin: 24px 0 6px; }
+.rechtstext h2:first-child { margin-top: 0; }
+.rechtstext p, .rechtstext li { overflow-wrap: anywhere; }
+.rechtstext .stand { color: var(--muted); font-size: 0.9rem; }
+.offen { background: color-mix(in srgb, var(--fiesta) 30%, transparent); padding: 0 4px; border-radius: 4px; }
+footer p { margin: 4px 0; }
