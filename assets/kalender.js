@@ -120,9 +120,94 @@
           ${Array.isArray(t.ablauf) && t.ablauf.length ? `<ul class="ablauf">${t.ablauf.map(([zeit, was]) =>
             `<li><span class="zeit">${esc(zeit)}</span><span>${esc(was)}</span></li>`).join("")}</ul>` : ""}
           ${t.beschreibung ? `<p>${esc(t.beschreibung)}</p>` : ""}
+          <div class="cal-add">
+            <button type="button" class="cal-add-btn" data-ics="${t.id}">📅 In Kalender speichern</button>
+            <a class="cal-add-btn" href="${esc(googleLink(t))}" target="_blank" rel="noopener">Google Kalender</a>
+          </div>
         </div>
       </li>`).join("");
   }
+
+  // ---------- Zum Kalender hinzufügen ----------
+  // Zeiten werden als Ortszeit Bayreuth (Europe/Berlin) angegeben.
+  const kompakt = (datum, zeit) => datum.replace(/-/g, "") + "T" + zeit.replace(":", "") + "00";
+
+  function zeitraum(t) {
+    const start = kompakt(t.datum, t.beginn || "00:00");
+    const [h, m] = (t.beginn || "00:00").split(":").map(Number);
+    let ende;
+    if (t.ende) {
+      // Ende vor Beginn (z. B. 21:00–02:00) → endet am Folgetag
+      const [eh, em] = t.ende.split(":").map(Number);
+      const tag = parse(t.datum);
+      if (eh * 60 + em <= h * 60 + m) tag.setDate(tag.getDate() + 1);
+      ende = kompakt(key(tag), t.ende);
+    } else {
+      // ohne Ende: 3 Stunden einplanen
+      const d = parse(t.datum); d.setHours(h + 3, m);
+      ende = kompakt(key(d), `${pad(d.getHours())}:${pad(d.getMinutes())}`);
+    }
+    return { start, ende };
+  }
+
+  function beschreibungText(t) {
+    const teile = [];
+    if (Array.isArray(t.ablauf) && t.ablauf.length) {
+      teile.push("Ablauf:", ...t.ablauf.map(([z, w]) => (z ? z + " " : "") + w));
+    }
+    if (t.beschreibung) teile.push("", t.beschreibung);
+    teile.push("", "Alle Termine: " + location.href.split("#")[0].replace(/[^/]*$/, ""));
+    return teile.join("\n").trim();
+  }
+
+  function googleLink(t) {
+    const { start, ende } = zeitraum(t);
+    const q = new URLSearchParams({
+      action: "TEMPLATE", text: t.titel, dates: start + "/" + ende,
+      ctz: "Europe/Berlin", details: beschreibungText(t), location: t.ort || ""
+    });
+    return "https://calendar.google.com/calendar/render?" + q.toString();
+  }
+
+  function icsText(t) {
+    const { start, ende } = zeitraum(t);
+    const txt = (s) => String(s || "").replace(/\\/g, "\\\\").replace(/([;,])/g, "\\$1").replace(/\r?\n/g, "\\n");
+    const jetzt = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+    const uid = (t.datum + "-" + t.beginn + "-" + t.titel).replace(/[^a-z0-9]+/gi, "-").toLowerCase() + "@tanzkalender-bayreuth";
+    const zeilen = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Tanzkalender Bayreuth//DE", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+      "BEGIN:VTIMEZONE", "TZID:Europe/Berlin",
+      "BEGIN:DAYLIGHT", "TZOFFSETFROM:+0100", "TZOFFSETTO:+0200", "TZNAME:CEST", "DTSTART:19700329T020000", "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU", "END:DAYLIGHT",
+      "BEGIN:STANDARD", "TZOFFSETFROM:+0200", "TZOFFSETTO:+0100", "TZNAME:CET", "DTSTART:19701025T030000", "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU", "END:STANDARD",
+      "END:VTIMEZONE",
+      "BEGIN:VEVENT",
+      "UID:" + uid, "DTSTAMP:" + jetzt,
+      "DTSTART;TZID=Europe/Berlin:" + start, "DTEND;TZID=Europe/Berlin:" + ende,
+      "SUMMARY:" + txt(t.titel), "LOCATION:" + txt(t.ort), "DESCRIPTION:" + txt(beschreibungText(t)),
+      "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + txt(t.titel), "TRIGGER:-PT3H", "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR"
+    ];
+    // Zeilen nach Standard auf max. 75 Zeichen falten
+    const falten = (z) => { const teile = []; while (z.length > 74) { teile.push(z.slice(0, 74)); z = " " + z.slice(74); } teile.push(z); return teile.join("\r\n"); };
+    return zeilen.map(falten).join("\r\n") + "\r\n";
+  }
+
+  function kalenderDatei(t) {
+    const ics = icsText(t);
+    const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = (t.titel || "termin").replace(/[^\wäöüÄÖÜß-]+/g, "-") + ".ics";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  liste.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("[data-ics]");
+    if (!btn) return;
+    const t = termine.find((x) => x.id === btn.dataset.ics);
+    if (t) kalenderDatei(t);
+  });
 
   function zeige(id) {
     const el = document.getElementById(id);
