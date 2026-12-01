@@ -118,7 +118,10 @@ onAuthStateChanged(auth, async (nutzer) => {
       zeigeLogin(`Dein Konto ist noch nicht für den Team-Bereich freigeschaltet. Deine Nutzer-ID: ${nutzer.uid}`);
       return;
     }
-    name = eintrag.data().name || nutzer.email;
+    const d = eintrag.data() || {};
+    // tolerant gegenüber "Name"/"name" und Leerzeichen, wie sie in der Konsole leicht passieren
+    const feld = Object.keys(d).find((k) => k.trim().toLowerCase() === "name");
+    name = (feld && String(d[feld]).trim()) || nutzer.email;
     starteAssistent();
   } catch (e) {
     zeigeLogin(e && e.code === "permission-denied"
