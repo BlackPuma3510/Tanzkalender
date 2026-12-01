@@ -16,6 +16,10 @@ Statische Webseite (GitHub Pages):
 
 Ändern und Löschen funktioniert genauso über den Assistenten.
 
+Alternativ gibt es oben den Reiter **📝 Formular**: alles auf einer Seite ausfüllen, mit Live-Vorschau.
+
+**Wiederholungen:** Einmalig, jede Woche, alle 2 Wochen oder jeden Monat am gleichen Wochentag (z. B. „jeden 2. Freitag“), bis zu einem Enddatum (max. 60 Termine). Jeder Termin einer Serie ist ein eigener Eintrag mit gemeinsamer `serie`-ID. Beim Ändern oder Löschen kann man wählen: nur diesen Termin oder diesen und alle folgenden.
+
 ## Firebase (Anmeldung + Datenbank)
 
 Projekt: `tanzkalender-163d7` – https://console.firebase.google.com/project/tanzkalender-163d7

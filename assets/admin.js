@@ -12,7 +12,7 @@ import {
   getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {
-  getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, deleteDoc, serverTimestamp
+  getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, writeBatch, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const auth = getAuth(app);
@@ -47,6 +47,62 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
 
 let name = null;
 
+// ---------- Wiederholungen ----------
+const WOCHENTAGE = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+const MAX_SERIE = 60;
+const isoAus = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const plusMonate = (iso, n) => { const d = parse(iso); d.setMonth(d.getMonth() + n); return isoAus(d); };
+
+// n-ter Wochentag im Monat; "5. Freitag" gibt es nicht immer → dann "letzter Freitag"
+function monatsRegel(iso) {
+  const d = parse(iso);
+  const n = Math.ceil(d.getDate() / 7);
+  return { wochentag: d.getDay(), n: n >= 5 ? "letzter" : n };
+}
+
+function wdhText(regel, iso) {
+  const tag = WOCHENTAGE[parse(iso).getDay()];
+  if (regel === "woechentlich") return `Jede Woche am ${tag}`;
+  if (regel === "zweiwoechentlich") return `Alle 2 Wochen am ${tag}`;
+  if (regel === "monatlich") {
+    const { n } = monatsRegel(iso);
+    return n === "letzter" ? `Jeden Monat am letzten ${tag}` : `Jeden Monat am ${n}. ${tag}`;
+  }
+  return "Einmalig";
+}
+
+function serienDaten(start, regel, bis) {
+  if (!regel || regel === "keine" || !bis) return [start];
+  const daten = [];
+  if (regel === "monatlich") {
+    const s = parse(start);
+    const { wochentag, n } = monatsRegel(start);
+    for (let m = 0; daten.length < MAX_SERIE; m++) {
+      let d;
+      if (n === "letzter") {
+        d = new Date(s.getFullYear(), s.getMonth() + m + 1, 0);
+        while (d.getDay() !== wochentag) d.setDate(d.getDate() - 1);
+      } else {
+        d = new Date(s.getFullYear(), s.getMonth() + m, 1);
+        d.setDate(1 + ((wochentag - d.getDay() + 7) % 7) + (n - 1) * 7);
+      }
+      const iso = isoAus(d);
+      if (iso > bis) break;
+      if (iso >= start) daten.push(iso);
+    }
+  } else {
+    const schritt = regel === "zweiwoechentlich" ? 14 : 7;
+    for (let d = parse(start); daten.length < MAX_SERIE; d.setDate(d.getDate() + schritt)) {
+      const iso = isoAus(d);
+      if (iso > bis) break;
+      daten.push(iso);
+    }
+  }
+  return daten;
+}
+
+const serieKurz = (daten) => daten.slice(0, 4).map(datumKurz).join(", ") + (daten.length > 4 ? " …" : "");
+
 // ---------- Datenbank ----------
 async function ladeDaten() {
   const snap = await getDocs(collection(db, "termine"));
@@ -55,11 +111,54 @@ async function ladeDaten() {
   return { termine, ablaufStandard: ABLAUF_STANDARD };
 }
 
+// Führt viele Schreibvorgänge in Paketen zu je 10 aus (Grenze der Sicherheitsregeln je Paket)
+async function inPaketen(eintraege, schreibe) {
+  for (let i = 0; i < eintraege.length; i += 10) {
+    const batch = writeBatch(db);
+    eintraege.slice(i, i + 10).forEach((e) => schreibe(batch, e));
+    await batch.commit();
+  }
+}
+
+// Speichert einen neuen Termin – bei Wiederholung als Serie (ein Eintrag pro Datum)
+async function speichereNeu(t) {
+  const daten = t.wiederholung ? serienDaten(t.datum, t.wiederholung.regel, t.wiederholung.bis) : [t.datum];
+  if (daten.length === 1) {
+    await addDoc(collection(db, "termine"), zuFirestore({ ...t, datum: daten[0] }));
+    return 1;
+  }
+  const serie = doc(collection(db, "termine")).id;
+  await inPaketen(daten, (batch, datum) => batch.set(doc(collection(db, "termine")), zuFirestore({ ...t, datum, serie })));
+  return daten.length;
+}
+
+// umfang: "einzeln" oder "folgende" (dieser und alle folgenden Termine der Serie)
+const betroffeneTermine = (original, umfang, alle) => umfang === "folgende" && original.serie
+  ? alle.filter((x) => x.serie === original.serie && x.datum >= original.datum)
+  : [original];
+
+async function speichereAenderung(original, t, umfang, alle) {
+  const liste = betroffeneTermine(original, umfang, alle);
+  if (liste.length === 1) {
+    await setDoc(doc(db, "termine", original.id), zuFirestore({ ...t, serie: original.serie }));
+    return 1;
+  }
+  await inPaketen(liste, (batch, x) => batch.set(doc(db, "termine", x.id), zuFirestore({ ...t, datum: x.datum, serie: x.serie })));
+  return liste.length;
+}
+
+async function loescheTermine(original, umfang, alle) {
+  const liste = betroffeneTermine(original, umfang, alle);
+  await inPaketen(liste, (batch, x) => batch.delete(doc(db, "termine", x.id)));
+  return liste.length;
+}
+
 function zuFirestore(t) {
   const d = { datum: t.datum, beginn: t.beginn, art: t.art, titel: t.titel, ort: t.ort };
   if (t.ende) d.ende = t.ende;
   if (t.ablauf && t.ablauf.length) d.ablauf = t.ablauf.map(([zeit, was]) => ({ zeit, was }));
   if (t.beschreibung) d.beschreibung = t.beschreibung;
+  if (t.serie) d.serie = t.serie;
   d.geaendertVon = name;
   d.geaendertAm = serverTimestamp();
   return d;
@@ -137,7 +236,20 @@ function starteAssistent() {
   chat.innerHTML = "";
   bot(`Hallo ${name}! 👋 Ich bin euer Termin-Assistent.`);
   hauptmenue();
+  let modus = "chat";
+  try { modus = localStorage.getItem("tk-modus") || "chat"; } catch (e) { /* ignorieren */ }
+  zeigeModus(modus);
 }
+
+// ---------- Reiter: Assistent / Formular ----------
+function zeigeModus(modus) {
+  document.querySelectorAll(".modus-tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.modus === modus)));
+  $("chat-modus").hidden = modus !== "chat";
+  $("formular").hidden = modus !== "formular";
+  try { localStorage.setItem("tk-modus", modus); } catch (e) { /* ignorieren */ }
+  if (modus === "formular") formularLaden();
+}
+document.querySelectorAll(".modus-tab").forEach((b) => b.addEventListener("click", () => zeigeModus(b.dataset.modus)));
 
 // ---------- Chat-Oberfläche ----------
 const chat = $("chat");
@@ -220,6 +332,8 @@ function vorschau(t) {
       ${t.ablauf && t.ablauf.length ? `<ul class="ablauf">${t.ablauf.map(([z, w]) =>
         `<li><span class="zeit">${esc(z)}</span><span>${esc(w)}</span></li>`).join("")}</ul>` : ""}
       ${t.beschreibung ? `<p>${esc(t.beschreibung)}</p>` : ""}
+      ${t.wiederholung ? (() => { const d = serienDaten(t.datum, t.wiederholung.regel, t.wiederholung.bis);
+        return `<p class="serie-info">🔁 ${esc(wdhText(t.wiederholung.regel, t.datum))} bis ${esc(datumLang(t.wiederholung.bis))} – <strong>${d.length} Termine</strong>: ${esc(serieKurz(d))}</p>`; })() : ""}
     </div>`;
 }
 
@@ -267,7 +381,7 @@ async function hauptmenue() {
 }
 
 // Fragt alle Angaben ab. "alt" = bestehender Termin (beim Ändern) oder Entwurf
-async function terminAbfragen(alt, daten) {
+async function terminAbfragen(alt, daten, opts = {}) {
   const t = {};
 
   t.art = await frage("Was für eine Veranstaltung ist es?", {
@@ -283,7 +397,8 @@ async function terminAbfragen(alt, daten) {
     platzhalter: "z. B. Fiesta Latina – Sommerspecial"
   });
 
-  for (;;) {
+  if (opts.ohneDatum) t.datum = alt.datum;
+  else for (;;) {
     t.datum = await frage("An welchem Tag?", { feld: "date", wert: alt && alt.datum ? alt.datum : "" });
     if (!/^\d{4}-\d{2}-\d{2}$/.test(t.datum)) { bot("Das Datum habe ich nicht verstanden – bitte nochmal auswählen."); continue; }
     if (t.datum < heuteISO()) {
@@ -293,6 +408,26 @@ async function terminAbfragen(alt, daten) {
       if (!ok) continue;
     }
     break;
+  }
+
+  if (opts.mitWiederholung) {
+    const regel = await frage("Wie oft findet es statt?", {
+      knoepfe: ["keine", "woechentlich", "zweiwoechentlich", "monatlich"].map((r) => ({
+        label: (alt && alt.wiederholung && alt.wiederholung.regel === r ? "✓ " : "") + wdhText(r, t.datum), wert: r, anzeige: wdhText(r, t.datum)
+      }))
+    });
+    if (regel !== "keine") {
+      for (;;) {
+        const bis = await frage("Bis wann soll es wiederholt werden? (letzter möglicher Termin)", {
+          feld: "date", wert: alt && alt.wiederholung ? alt.wiederholung.bis : plusMonate(t.datum, 3)
+        });
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(bis) || bis < t.datum) { bot("Das Enddatum muss nach dem ersten Termin liegen."); continue; }
+        const d = serienDaten(t.datum, regel, bis);
+        bot(`Das sind ${d.length} Termine: ${serieKurz(d)}` + (d.length >= MAX_SERIE ? ` (maximal ${MAX_SERIE} auf einmal)` : ""));
+        t.wiederholung = { regel, bis };
+        break;
+      }
+    }
   }
 
   t.beginn = await frage("Um wie viel Uhr geht es los?", { feld: "time", wert: alt && alt.beginn ? alt.beginn : art.beginn });
@@ -345,7 +480,7 @@ async function terminAbfragen(alt, daten) {
 }
 
 // Zeigt die Vorschau und fragt, ob gespeichert werden soll. Gibt den finalen Termin oder null zurück.
-async function bestaetigen(t, daten) {
+async function bestaetigen(t, daten, opts = {}) {
   for (;;) {
     const wahl = await frage("So sieht der Termin auf der Seite aus:" + vorschau(t), {
       html: true,
@@ -357,7 +492,7 @@ async function bestaetigen(t, daten) {
     });
     if (wahl === "ok") return t;
     if (wahl === "abbrechen") { bot("Okay, nichts wurde gespeichert."); return null; }
-    t = await terminAbfragen(t, daten);
+    t = await terminAbfragen(t, daten, opts);
   }
 }
 
@@ -373,10 +508,11 @@ async function warte(text, aufgabe) {
 
 async function neuerTermin() {
   const daten = await warte("Einen Moment, ich lade die aktuellen Termine …", ladeDaten);
-  const t = await bestaetigen(await terminAbfragen(null, daten), daten);
+  const opts = { mitWiederholung: true };
+  const t = await bestaetigen(await terminAbfragen(null, daten, opts), daten, opts);
   if (!t) return;
-  await warte("Speichere …", () => addDoc(collection(db, "termine"), zuFirestore(t)));
-  erfolg(`Gespeichert: „${t.titel}“ am ${datumLang(t.datum)}.`);
+  const anzahl = await warte("Speichere …", () => speichereNeu(t));
+  erfolg(anzahl > 1 ? `${anzahl} Termine „${t.titel}“ gespeichert (ab ${datumLang(t.datum)}).` : `Gespeichert: „${t.titel}“ am ${datumLang(t.datum)}.`);
 }
 
 async function terminWaehlen(daten, frageText) {
@@ -389,26 +525,246 @@ async function terminWaehlen(daten, frageText) {
   });
 }
 
+// Bei Serien: nur diesen Termin oder auch alle folgenden?
+async function umfangFragen(original, daten, verb) {
+  if (!original.serie) return "einzeln";
+  const folgende = betroffeneTermine(original, "folgende", daten.termine).length;
+  if (folgende <= 1) return "einzeln";
+  return frage(`Dieser Termin gehört zu einer Serie. Was möchtest du ${verb}?`, {
+    knoepfe: [
+      { label: "Nur diesen Termin", wert: "einzeln" },
+      { label: `Diesen und alle folgenden (${folgende})`, wert: "folgende" },
+      { label: "↩︎ Zurück", wert: null, klasse: "leise" }
+    ]
+  });
+}
+
 async function terminAendern() {
   const daten = await warte("Einen Moment, ich lade die aktuellen Termine …", ladeDaten);
   const original = await terminWaehlen(daten, "Welchen Termin möchtest du ändern?");
   if (!original) return;
-  bot("Ich gehe die Angaben mit dir durch – bei jeder Frage ist der bisherige Wert schon eingetragen.");
-  const t = await bestaetigen(await terminAbfragen(original, daten), daten);
+  const umfang = await umfangFragen(original, daten, "ändern");
+  if (!umfang) return;
+  const opts = { ohneDatum: umfang === "folgende" };
+  bot("Ich gehe die Angaben mit dir durch – bei jeder Frage ist der bisherige Wert schon eingetragen."
+    + (opts.ohneDatum ? " Die Daten der Serie bleiben gleich." : ""));
+  const t = await bestaetigen(await terminAbfragen(original, daten, opts), daten, opts);
   if (!t) return;
-  await warte("Speichere …", () => setDoc(doc(db, "termine", original.id), zuFirestore(t)));
-  erfolg(`Geändert: „${t.titel}“ am ${datumLang(t.datum)}.`);
+  const anzahl = await warte("Speichere …", () => speichereAenderung(original, t, umfang, daten.termine));
+  erfolg(anzahl > 1 ? `${anzahl} Termine „${t.titel}“ geändert.` : `Geändert: „${t.titel}“ am ${datumLang(t.datum)}.`);
 }
 
 async function terminLoeschen() {
   const daten = await warte("Einen Moment, ich lade die aktuellen Termine …", ladeDaten);
   const original = await terminWaehlen(daten, "Welchen Termin möchtest du löschen?");
   if (!original) return;
-  const ok = await frage("Diesen Termin wirklich löschen?" + vorschau(original), {
+  const umfang = await umfangFragen(original, daten, "löschen");
+  if (!umfang) return;
+  const anzahl = betroffeneTermine(original, umfang, daten.termine).length;
+  const ok = await frage((anzahl > 1 ? `Diese ${anzahl} Termine der Serie wirklich löschen?` : "Diesen Termin wirklich löschen?") + vorschau(original), {
     html: true,
     knoepfe: [{ label: "🗑️ Ja, löschen", wert: true, klasse: "gefahr" }, { label: "Nein, behalten", wert: false }]
   });
   if (!ok) { bot("Okay, der Termin bleibt."); return; }
-  await warte("Lösche …", () => deleteDoc(doc(db, "termine", original.id)));
-  erfolg(`Gelöscht: „${original.titel}“ am ${datumLang(original.datum)}.`);
+  await warte("Lösche …", () => loescheTermine(original, umfang, daten.termine));
+  erfolg(anzahl > 1 ? `${anzahl} Termine „${original.titel}“ gelöscht.` : `Gelöscht: „${original.titel}“ am ${datumLang(original.datum)}.`);
 }
+
+
+// ============================================================
+// Formular
+// ============================================================
+const F = (id) => $("f-" + id);
+let fDaten = { termine: [], ablaufStandard: ABLAUF_STANDARD };
+let fOriginal = null;        // Termin, der gerade bearbeitet wird (oder null = neu)
+let fTitelAuto = true;       // Titel wurde noch nicht von Hand geändert
+let fAblaufAuto = true;      // Ablaufplan wurde noch nicht von Hand gewählt
+
+// Arten-Auswahl (Farben statt "Farbe ändern")
+Object.entries(ARTEN).forEach(([id, a]) => {
+  const l = document.createElement("label");
+  l.className = "f-art type-" + id;
+  l.innerHTML = `<input type="radio" name="f-art" value="${id}"><span>${esc(a.name)}</span>`;
+  F("arten").appendChild(l);
+});
+F("ablauf-std").innerHTML = ABLAUF_STANDARD.map(([z, w]) => `<li><span class="zeit">${esc(z)}</span><span>${esc(w)}</span></li>`).join("");
+
+const fArt = () => { const r = document.querySelector('input[name="f-art"]:checked'); return r ? r.value : ""; };
+const fUmfang = () => document.querySelector('input[name="f-umfang"]:checked').value;
+function fMeldung(text, art) { F("meldung").textContent = text; F("meldung").className = "f-meldung" + (art ? " " + art : ""); }
+
+async function formularLaden(auswahlId) {
+  try {
+    fDaten = await ladeDaten();
+  } catch (e) {
+    fMeldung("⚠️ " + fehlerMeldung(e), "fehler");
+    return;
+  }
+  const heute = heuteISO();
+  const sel = F("bearbeiten");
+  sel.innerHTML = '<option value="">➕ Neuer Termin</option>' + fDaten.termine.filter((t) => t.datum >= heute)
+    .map((t) => `<option value="${esc(t.id)}">✏️ ${esc(datumKurz(t.datum))} · ${esc(t.titel)}${t.serie ? " 🔁" : ""}</option>`).join("");
+  F("orte").innerHTML = [...new Set(fDaten.termine.map((x) => x.ort).filter(Boolean))].map((o) => `<option value="${esc(o)}">`).join("");
+  sel.value = auswahlId && fDaten.termine.some((t) => t.id === auswahlId) ? auswahlId : "";
+  fFuellen(sel.value ? fDaten.termine.find((t) => t.id === sel.value) : null);
+}
+
+function fFuellen(t) {
+  fOriginal = t;
+  document.querySelectorAll('input[name="f-art"]').forEach((r) => { r.checked = t ? r.value === t.art : false; });
+  F("titel").value = t ? t.titel : "";
+  F("datum").value = t ? t.datum : "";
+  F("beginn").value = t ? t.beginn : "";
+  F("ende").value = t && t.ende ? t.ende : "";
+  F("ort").value = t ? t.ort : "";
+  F("beschreibung").value = t && t.beschreibung ? t.beschreibung : "";
+  const hatAblauf = t && t.ablauf && t.ablauf.length;
+  const istStd = hatAblauf && JSON.stringify(t.ablauf) === JSON.stringify(ABLAUF_STANDARD);
+  F("ablauf-art").value = !hatAblauf ? "kein" : istStd ? "standard" : "eigen";
+  F("ablauf").value = ablaufAlsText(hatAblauf ? t.ablauf : ABLAUF_STANDARD);
+  F("wdh").value = "keine";
+  F("bis").value = "";
+  fTitelAuto = !t; fAblaufAuto = !t;
+  // Bearbeiten: keine neue Wiederholung, ggf. Umfang bei Serien
+  F("wdh-gruppe").hidden = !!t;
+  const folgende = t && t.serie ? betroffeneTermine(t, "folgende", fDaten.termine).length : 0;
+  F("umfang").hidden = folgende <= 1;
+  document.querySelector('input[name="f-umfang"][value="einzeln"]').checked = true;
+  F("umfang-folgende").textContent = `Diesen und alle folgenden (${folgende} Termine)`;
+  F("loeschen").hidden = !t;
+  F("speichern").textContent = t ? "✅ Änderungen speichern" : "✅ Speichern & veröffentlichen";
+  document.querySelectorAll("#formular .fehlt").forEach((el) => el.classList.remove("fehlt"));
+  fMeldung("");
+  fAktualisieren();
+}
+
+function fWdhOptionen() {
+  const datum = F("datum").value;
+  const alt = F("wdh").value || "keine";
+  F("wdh").innerHTML = ["keine", "woechentlich", "zweiwoechentlich", "monatlich"].map((r) =>
+    `<option value="${r}">${esc(/^\d{4}-\d{2}-\d{2}$/.test(datum) ? wdhText(r, datum) : { keine: "Einmalig", woechentlich: "Jede Woche", zweiwoechentlich: "Alle 2 Wochen", monatlich: "Jeden Monat (gleicher Wochentag)" }[r])}</option>`).join("");
+  F("wdh").value = alt;
+}
+
+// Liest das Formular aus (ohne Prüfung)
+function fTermin() {
+  const t = { art: fArt(), titel: F("titel").value.trim(), datum: F("datum").value, beginn: F("beginn").value, ort: F("ort").value.trim() };
+  if (F("ende").value) t.ende = F("ende").value;
+  const ab = F("ablauf-art").value;
+  if (ab === "standard") t.ablauf = ABLAUF_STANDARD.map((z) => z.slice());
+  else if (ab === "eigen") { const a = ablaufAusText(F("ablauf").value); if (a.length) t.ablauf = a; }
+  const b = F("beschreibung").value.trim();
+  if (b) t.beschreibung = b;
+  if (!fOriginal && F("wdh").value !== "keine" && F("bis").value) t.wiederholung = { regel: F("wdh").value, bis: F("bis").value };
+  return t;
+}
+
+function fAktualisieren() {
+  // Nach einem Prüf-Fehler: Markierungen und Meldung bei jeder Eingabe neu bewerten
+  if (F("meldung").classList.contains("fehler")) {
+    document.querySelectorAll("#formular .fehlt").forEach((el) => el.classList.remove("fehlt"));
+    const fehler = fPruefen(fTermin());
+    fMeldung(fehler, fehler ? "fehler" : "");
+  }
+  const art = fArt();
+  const datumOk = /^\d{4}-\d{2}-\d{2}$/.test(F("datum").value);
+  // Wiederholung
+  fWdhOptionen();
+  const wdh = F("wdh").value;
+  F("bis-reihe").hidden = wdh === "keine";
+  if (wdh !== "keine" && datumOk && (!F("bis").value || F("bis").value < F("datum").value)) F("bis").value = plusMonate(F("datum").value, 3);
+  if (wdh !== "keine" && datumOk && F("bis").value) {
+    const d = serienDaten(F("datum").value, wdh, F("bis").value);
+    F("wdh-info").textContent = `→ ${d.length} Termine: ${serieKurz(d)}` + (d.length >= MAX_SERIE ? ` (maximal ${MAX_SERIE})` : "");
+  } else F("wdh-info").textContent = "";
+  // Ablauf
+  const ab = F("ablauf-art").value;
+  F("ablauf-std").hidden = ab !== "standard";
+  F("ablauf").hidden = ab !== "eigen";
+  F("ablauf-hinweis").hidden = ab !== "eigen";
+  // Vorschau
+  if (art && datumOk && F("titel").value.trim()) {
+    const t = fTermin();
+    if (!t.beginn) t.beginn = "--:--";
+    if (!t.ort) t.ort = "…";
+    F("vorschau").innerHTML = vorschau(t);
+  } else {
+    F("vorschau").innerHTML = '<p class="f-hinweis">Wähle Art, Titel und Datum – dann erscheint hier die Vorschau.</p>';
+  }
+}
+
+// Eingaben
+document.querySelectorAll('input[name="f-art"]').forEach((r) => r.addEventListener("change", () => {
+  const a = ARTEN[fArt()];
+  if (fTitelAuto || !F("titel").value.trim()) { F("titel").value = a.name; fTitelAuto = true; }
+  if (!F("beginn").value || (!fOriginal && Object.values(ARTEN).some((x) => x.beginn === F("beginn").value))) F("beginn").value = a.beginn;
+  if (fAblaufAuto) F("ablauf-art").value = a.standardAblauf ? "standard" : "kein";
+  F("arten").closest(".f-gruppe").classList.remove("fehlt");
+  fAktualisieren();
+}));
+F("titel").addEventListener("input", () => { fTitelAuto = false; });
+F("ablauf-art").addEventListener("change", () => { fAblaufAuto = false; });
+["titel", "datum", "beginn", "ende", "wdh", "bis", "ort", "ablauf-art", "ablauf", "beschreibung"].forEach((id) =>
+  F(id).addEventListener("input", () => { F(id).classList.remove("fehlt"); fAktualisieren(); }));
+F("wdh").addEventListener("change", fAktualisieren);
+F("bearbeiten").addEventListener("change", () => fFuellen(F("bearbeiten").value ? fDaten.termine.find((t) => t.id === F("bearbeiten").value) : null));
+F("neu").addEventListener("click", () => { F("bearbeiten").value = ""; fFuellen(null); });
+
+function fPruefen(t) {
+  const fehlt = [];
+  if (!t.art) fehlt.push(["arten", "Art"]);
+  if (!t.titel) fehlt.push(["titel", "Titel"]);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(t.datum)) fehlt.push(["datum", "Datum"]);
+  if (!/^\d{2}:\d{2}$/.test(t.beginn)) fehlt.push(["beginn", "Beginn"]);
+  if (!t.ort) fehlt.push(["ort", "Ort"]);
+  fehlt.forEach(([id]) => (id === "arten" ? F("arten").closest(".f-gruppe") : F(id)).classList.add("fehlt"));
+  if (fehlt.length) return "Bitte noch ausfüllen: " + fehlt.map((f) => f[1]).join(", ");
+  if (!fOriginal && F("wdh").value !== "keine" && (!F("bis").value || F("bis").value < t.datum)) {
+    F("bis").classList.add("fehlt");
+    return "Das Enddatum der Wiederholung muss nach dem ersten Termin liegen.";
+  }
+  return "";
+}
+
+$("formular").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const t = fTermin();
+  const fehler = fPruefen(t);
+  if (fehler) { fMeldung(fehler, "fehler"); return; }
+  if (!fOriginal && t.datum < heuteISO() && !confirm(`Der ${datumLang(t.datum)} liegt in der Vergangenheit. Trotzdem speichern?`)) return;
+  F("speichern").disabled = true;
+  fMeldung("Speichere …");
+  try {
+    let anzahl;
+    if (fOriginal) {
+      const umfang = fUmfang();
+      if (umfang === "folgende") t.datum = fOriginal.datum;
+      anzahl = await speichereAenderung(fOriginal, t, umfang, fDaten.termine);
+    } else {
+      anzahl = await speichereNeu(t);
+    }
+    await formularLaden();
+    fMeldung(`✅ ${anzahl > 1 ? anzahl + " Termine" : "Termin"} „${t.titel}“ gespeichert – ab sofort online.`, "ok");
+  } catch (e) {
+    console.error(e);
+    fMeldung("⚠️ " + fehlerMeldung(e), "fehler");
+  } finally {
+    F("speichern").disabled = false;
+  }
+});
+
+F("loeschen").addEventListener("click", async () => {
+  if (!fOriginal) return;
+  const umfang = fUmfang();
+  const anzahl = betroffeneTermine(fOriginal, umfang, fDaten.termine).length;
+  if (!confirm(anzahl > 1 ? `Diese ${anzahl} Termine der Serie „${fOriginal.titel}“ wirklich löschen?` : `„${fOriginal.titel}“ am ${datumLang(fOriginal.datum)} wirklich löschen?`)) return;
+  try {
+    const titel = fOriginal.titel;
+    const n = await loescheTermine(fOriginal, umfang, fDaten.termine);
+    await formularLaden();
+    fMeldung(`🗑️ ${n > 1 ? n + " Termine" : "Termin"} „${titel}“ gelöscht.`, "ok");
+  } catch (e) {
+    console.error(e);
+    fMeldung("⚠️ " + fehlerMeldung(e), "fehler");
+  }
+});

@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Team-Bereich – Tanzkalender Bayreuth und Umgebung</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💃</text></svg>">
-  <link rel="stylesheet" href="assets/style.css?v=6">
+  <link rel="stylesheet" href="assets/style.css?v=7">
 </head>
 <body>
   <header class="site-header">
@@ -44,11 +44,101 @@
 
     <section class="card assistent" id="assistent" hidden>
       <div class="assistent-kopf">
-        <h2>Termin-Assistent</h2>
+        <h2>Termine verwalten</h2>
         <span>Angemeldet als <strong id="wer"></strong> · <button class="link" type="button" id="logout">Abmelden</button></span>
       </div>
-      <div class="chat" id="chat" aria-live="polite"></div>
-      <div class="eingabe" id="eingabe"></div>
+      <div class="modus-tabs" role="tablist" aria-label="Eingabeart">
+        <button type="button" class="modus-tab" role="tab" data-modus="chat" aria-selected="true">💬 Assistent</button>
+        <button type="button" class="modus-tab" role="tab" data-modus="formular" aria-selected="false">📝 Formular</button>
+      </div>
+
+      <div id="chat-modus">
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <div class="eingabe" id="eingabe"></div>
+      </div>
+
+      <form id="formular" class="formular" hidden novalidate>
+        <div class="f-gruppe">
+          <label for="f-bearbeiten">Neuer Termin oder bestehenden bearbeiten?</label>
+          <select id="f-bearbeiten" class="feld"><option value="">➕ Neuer Termin</option></select>
+        </div>
+
+        <fieldset class="f-gruppe">
+          <legend>Art der Veranstaltung</legend>
+          <div class="f-arten" id="f-arten"></div>
+        </fieldset>
+
+        <div class="f-gruppe">
+          <label for="f-titel">Titel</label>
+          <input id="f-titel" class="feld" maxlength="120" placeholder="z. B. Fiesta Latina – Sommerspecial">
+        </div>
+
+        <div class="f-gruppe f-zeiten">
+          <div class="f-reihe" id="f-datum-reihe">
+            <label for="f-datum"><span aria-hidden="true">📅</span> Datum</label>
+            <input id="f-datum" type="date" class="feld">
+          </div>
+          <div class="f-reihe">
+            <label for="f-beginn"><span aria-hidden="true">▶️</span> Beginn</label>
+            <input id="f-beginn" type="time" class="feld">
+          </div>
+          <div class="f-reihe">
+            <label for="f-ende"><span aria-hidden="true">⏹️</span> Ende <small>(optional)</small></label>
+            <input id="f-ende" type="time" class="feld">
+          </div>
+        </div>
+
+        <div class="f-gruppe" id="f-wdh-gruppe">
+          <label for="f-wdh"><span aria-hidden="true">🔁</span> Wie oft findet es statt?</label>
+          <select id="f-wdh" class="feld"></select>
+          <div class="f-reihe" id="f-bis-reihe" hidden>
+            <label for="f-bis">Bis einschließlich</label>
+            <input id="f-bis" type="date" class="feld">
+          </div>
+          <p class="f-hinweis" id="f-wdh-info"></p>
+        </div>
+
+        <div class="f-gruppe">
+          <label for="f-ort"><span aria-hidden="true">📍</span> Ort</label>
+          <input id="f-ort" class="feld" list="f-orte" maxlength="200" placeholder="Ort, Straße, Stadt">
+          <datalist id="f-orte"></datalist>
+        </div>
+
+        <div class="f-gruppe">
+          <label for="f-ablauf-art"><span aria-hidden="true">🕘</span> Ablaufplan</label>
+          <select id="f-ablauf-art" class="feld">
+            <option value="kein">Kein Ablaufplan</option>
+            <option value="standard">Standard-Ablauf</option>
+            <option value="eigen">Eigener Ablauf</option>
+          </select>
+          <ul class="ablauf mini" id="f-ablauf-std"></ul>
+          <textarea id="f-ablauf" class="feld" rows="5" hidden placeholder="21:00 Einlass&#10;21:15 Workshop&#10;ab 24:00 Latin Party"></textarea>
+          <p class="f-hinweis" id="f-ablauf-hinweis" hidden>Eine Zeile pro Programmpunkt, Uhrzeit vorne.</p>
+        </div>
+
+        <div class="f-gruppe">
+          <label for="f-beschreibung"><span aria-hidden="true">📝</span> Beschreibung <small>(optional)</small></label>
+          <textarea id="f-beschreibung" class="feld" rows="3" maxlength="2000" placeholder="z. B. Infos zum Eintritt oder Dresscode"></textarea>
+        </div>
+
+        <fieldset class="f-gruppe" id="f-umfang" hidden>
+          <legend>Dieser Termin gehört zu einer Serie – Änderung gilt für:</legend>
+          <label class="check"><input type="radio" name="f-umfang" value="einzeln" checked> Nur diesen Termin</label>
+          <label class="check"><input type="radio" name="f-umfang" value="folgende"> <span id="f-umfang-folgende">Diesen und alle folgenden</span></label>
+        </fieldset>
+
+        <div class="f-gruppe">
+          <span class="f-titel-klein">Vorschau</span>
+          <div id="f-vorschau" class="f-vorschau"></div>
+        </div>
+
+        <p class="f-meldung" id="f-meldung" role="status"></p>
+        <div class="knoepfe">
+          <button type="submit" class="opt primaer" id="f-speichern">✅ Speichern &amp; veröffentlichen</button>
+          <button type="button" class="opt gefahr" id="f-loeschen" hidden>🗑️ Löschen</button>
+          <button type="button" class="opt leise" id="f-neu">Zurücksetzen</button>
+        </div>
+      </form>
     </section>
   </main>
 
@@ -56,6 +146,6 @@
     <p>© 2026 Tanzkalender Bayreuth und Umgebung · Sven, Jessica &amp; Jonny</p>
     <p class="footer-links"><a class="footer-link" href="impressum.html">Impressum</a> · <a class="footer-link" href="datenschutz.html">Datenschutz</a> · <a class="footer-link" href="team-bereich.html">Team-Bereich</a></p>
   </footer>
-  <script type="module" src="assets/admin.js?v=5"></script>
+  <script type="module" src="assets/admin.js?v=6"></script>
 </body>
 </html>
