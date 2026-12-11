@@ -36,6 +36,15 @@ Projekt: `tanzkalender-163d7` – https://console.firebase.google.com/project/ta
 
 Zugang entziehen: Dokument in `team` löschen (oder Konto in Authentication deaktivieren).
 
+## Sprachen (Deutsch, Englisch, Spanisch)
+
+- Oben rechts im Menü: **DE · EN · ES**. Die Wahl wird gemerkt; ohne Wahl gilt die Sprache des Geräts.
+- Link direkt in einer Sprache: `?lang=en` bzw. `?lang=es` anhängen, z. B. `index.html?lang=es`.
+- Texte stehen in den HTML-Dateien nebeneinander: `<span data-lang="de">…</span><span data-lang="en">…</span><span data-lang="es">…</span>` – bei Textänderungen bitte alle drei anpassen.
+- Kalender-Texte (Monate, Knöpfe, Standard-Ablauf) stehen in `assets/kalender.js` unter `TEXTE` und `UEBERSETZUNG`.
+- Frei eingegebene Termintexte (Titel, Beschreibung) erscheinen so, wie das Team sie schreibt.
+- Impressum und Datenschutz sind rechtlich auf Deutsch; in EN/ES steht ein Hinweis dazu. Der Team-Bereich bleibt auf Deutsch.
+
 ## Technisches
 
 - Die Termine kommen aus Firestore. `assets/termine.json` ist nur noch eine Sicherung, die angezeigt wird, falls Firebase nicht erreichbar ist.

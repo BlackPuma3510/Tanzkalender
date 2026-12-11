@@ -6,21 +6,27 @@
   <title>Über uns – Tanzkalender Bayreuth und Umgebung</title>
   <meta name="description" content="Tanzkalender Bayreuth und Umgebung: Salsa Abende, Fiesta Latina und Tanzkurse.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💃</text></svg>">
-  <link rel="stylesheet" href="assets/style.css?v=8">
+  <link rel="stylesheet" href="assets/style.css?v=9">
+  <script src="assets/i18n.js?v=1"></script>
 </head>
 <body>
   <header class="site-header">
     <nav class="nav" aria-label="Hauptnavigation">
-      <a class="brand" href="index.html">💃 Tanzkalender Bayreuth<small>und Umgebung</small></a>
+      <a class="brand" href="index.html">💃 Tanzkalender Bayreuth<small><span data-lang="de">und Umgebung</span><span data-lang="en">and surroundings</span><span data-lang="es">y alrededores</span></small></a>
       <ul>
-        <li><a class="navlink" href="index.html">Kalender</a></li>
-        <li><a class="navlink" href="angebot.html">Angebot</a></li>
-        <li><a class="navlink active" aria-current="page" href="team.html">Über uns</a></li>
+        <li><a class="navlink" href="index.html"><span data-lang="de">Kalender</span><span data-lang="en">Calendar</span><span data-lang="es">Calendario</span></a></li>
+        <li><a class="navlink" href="angebot.html"><span data-lang="de">Angebot</span><span data-lang="en">What we offer</span><span data-lang="es">Oferta</span></a></li>
+        <li><a class="navlink active" aria-current="page" href="team.html"><span data-lang="de">Über uns</span><span data-lang="en">About us</span><span data-lang="es">Nosotros</span></a></li>
       </ul>
+      <div class="sprachen" role="group" aria-label="Sprache / Language / Idioma">
+        <button type="button" class="sprache-btn" data-sprache="de" lang="de" aria-pressed="true">DE</button>
+        <button type="button" class="sprache-btn" data-sprache="en" lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="sprache-btn" data-sprache="es" lang="es" aria-pressed="false">ES</button>
+      </div>
     </nav>
     <div class="hero">
-      <h1>Über uns</h1>
-      <p>Hinter dem Tanzkalender stehen drei Menschen, die eines verbindet: die Liebe zum Latin-Tanz.</p>
+      <h1><span data-lang="de">Über uns</span><span data-lang="en">About us</span><span data-lang="es">Sobre nosotros</span></h1>
+      <p><span data-lang="de">Hinter dem Tanzkalender stehen drei Menschen, die eines verbindet: die Liebe zum Latin-Tanz.</span><span data-lang="en">Behind the dance calendar are three people who share one thing: a love of Latin dance.</span><span data-lang="es">Detrás del calendario de baile hay tres personas a las que une una cosa: el amor por el baile latino.</span></p>
     </div>
   </header>
 
@@ -30,28 +36,21 @@
         <!-- Foto einfügen: <img class="avatar" src="assets/sven.jpg" alt="Sven"> -->
         <div class="avatar" aria-hidden="true">S</div>
         <h2>Sven</h2>
-        <p class="role">Salsa Abende &amp; Organisation</p>
-        <p>
-          Sven ist das Herz der Salsa Abende. Er sorgt dafür, dass alles rund läuft,
-          begrüßt neue Gesichter und ist meistens selbst als Erster auf der Tanzfläche.
-        </p>
-        <div class="tags"><span>Salsa</span><span>Organisation</span><span>Social Dance</span></div>
+        <p class="role"><span data-lang="de">Salsa Abende &amp; Organisation</span><span data-lang="en">Salsa nights &amp; organisation</span><span data-lang="es">Noches de salsa y organización</span></p>
+        <p><span data-lang="de">Sven ist das Herz der Salsa Abende. Er sorgt dafür, dass alles rund läuft, begrüßt neue Gesichter und ist meistens selbst als Erster auf der Tanzfläche.</span><span data-lang="en">Sven is the heart of the salsa nights. He makes sure everything runs smoothly, welcomes new faces and is usually the first one on the dance floor himself.</span><span data-lang="es">Sven es el corazón de las noches de salsa. Se encarga de que todo funcione, da la bienvenida a las caras nuevas y casi siempre es el primero en la pista de baile.</span></p>
+        <div class="tags"><span>Salsa</span><span><span data-lang="de">Organisation</span><span data-lang="en">Organisation</span><span data-lang="es">Organización</span></span><span>Social Dance</span></div>
       </article>
 
       <article class="card person">
-        <img class="avatar" src="assets/jessica.jpg" alt="Porträt von Jessica" width="140" height="140">
+        <img class="avatar" src="assets/jessica.jpg" alt="Jessica" width="140" height="140">
         <h2>Jessica</h2>
-        <p class="role">Tanzlehrerin &amp; Organisatorin</p>
+        <p class="role"><span data-lang="de">Tanzlehrerin &amp; Organisatorin</span><span data-lang="en">Dance teacher &amp; organiser</span><span data-lang="es">Profesora de baile y organizadora</span></p>
+        <p><span data-lang="de">Jessica leitet unsere Tanzkurse und organisiert unsere Veranstaltungen mit. Mit viel Geduld und einem Auge fürs Detail bringt sie Einsteiger:innen die ersten Schritte bei und zeigt Fortgeschrittenen neue Figuren.</span><span data-lang="en">Jessica leads our dance classes and helps organise our events. With lots of patience and an eye for detail, she teaches beginners their first steps and shows advanced dancers new figures.</span><span data-lang="es">Jessica dirige nuestras clases de baile y ayuda a organizar nuestros eventos. Con mucha paciencia y atención al detalle, enseña a los principiantes sus primeros pasos y muestra nuevas figuras a los avanzados.</span></p>
         <p>
-          Jessica leitet unsere Tanzkurse und organisiert unsere Veranstaltungen mit. Mit viel
-          Geduld und einem Auge fürs Detail bringt sie Einsteiger:innen die ersten Schritte bei
-          und zeigt Fortgeschrittenen neue Figuren.
-        </p>
-        <p>
-          Ihre eigene Tanzschule findet ihr hier:
+          <span data-lang="de">Ihre eigene Tanzschule findet ihr hier:</span><span data-lang="en">You can find her own dance school here:</span><span data-lang="es">Aquí encontraréis su propia escuela de baile:</span>
           <a href="https://dance-with-jessi.de" target="_blank" rel="noopener">dance-with-jessi.de</a>
         </p>
-        <div class="tags"><span>Tanzkurse</span><span>Social Dance</span></div>
+        <div class="tags"><span><span data-lang="de">Tanzkurse</span><span data-lang="en">Dance classes</span><span data-lang="es">Clases de baile</span></span><span>Social Dance</span></div>
       </article>
 
       <article class="card person">
@@ -59,26 +58,21 @@
         <div class="avatar" aria-hidden="true">J</div>
         <h2>Jonny</h2>
         <p class="role">DJ · Fiesta Latina &amp; Events</p>
-        <p>
-          Jonny ist unser DJ und bringt die Party-Stimmung: Er legt die besten Latin-Rhythmen
-          auf – von Salsa über Bachata bis Merengue – und hat immer ein Gespür dafür, was die
-          Tanzfläche gerade braucht. Außerdem plant er die Fiestas Latinas und sorgt mit
-          Specials dafür, dass jede Fiesta ein Erlebnis wird.
-        </p>
-        <div class="tags"><span>Fiesta Latina</span><span>Events</span><span>DJ</span></div>
+        <p><span data-lang="de">Jonny ist unser DJ und bringt die Party-Stimmung: Er legt die besten Latin-Rhythmen auf – von Salsa über Bachata bis Merengue – und hat immer ein Gespür dafür, was die Tanzfläche gerade braucht. Außerdem plant er die Fiestas Latinas und sorgt mit Specials dafür, dass jede Fiesta ein Erlebnis wird.</span><span data-lang="en">Jonny is our DJ and brings the party atmosphere: he plays the best Latin rhythms – from salsa and bachata to merengue – and always senses what the dance floor needs. He also plans the Fiestas Latinas and makes every fiesta an experience with special highlights.</span><span data-lang="es">Jonny es nuestro DJ y pone el ambiente de fiesta: pincha los mejores ritmos latinos – desde salsa y bachata hasta merengue – y siempre sabe lo que necesita la pista. Además planifica las Fiestas Latinas y, con sus especiales, hace que cada fiesta sea una experiencia.</span></p>
+        <div class="tags"><span>Fiesta Latina</span><span><span data-lang="de">Events</span><span data-lang="en">Events</span><span data-lang="es">Eventos</span></span><span>DJ</span></div>
       </article>
     </div>
 
     <section class="card" style="margin-top:24px;text-align:center">
-      <h2>Kontakt</h2>
-      <p>Fragen zu unseren Veranstaltungen oder Ideen für den Kalender? Schreib uns eine E-Mail!</p>
+      <h2><span data-lang="de">Kontakt</span><span data-lang="en">Contact</span><span data-lang="es">Contacto</span></h2>
+      <p><span data-lang="de">Fragen zu unseren Veranstaltungen oder Ideen für den Kalender? Schreib uns eine E-Mail!</span><span data-lang="en">Questions about our events or ideas for the calendar? Send us an email!</span><span data-lang="es">¿Preguntas sobre nuestros eventos o ideas para el calendario? ¡Escríbenos un correo!</span></p>
       <p style="margin:0">✉️ <a href="mailto:tanzkalender@outlook.de">tanzkalender@outlook.de</a></p>
     </section>
   </main>
 
   <footer>
-    <p>© 2026 Tanzkalender Bayreuth und Umgebung · Sven, Jessica &amp; Jonny</p>
-    <p class="footer-links"><a class="footer-link" href="impressum.html">Impressum</a> · <a class="footer-link" href="datenschutz.html">Datenschutz</a> · <a class="footer-link" href="team-bereich.html">Team-Bereich</a></p>
+    <p>© 2026 Tanzkalender Bayreuth <span data-lang="de">und Umgebung</span><span data-lang="en">and surroundings</span><span data-lang="es">y alrededores</span> · Sven, Jessica &amp; Jonny</p>
+    <p class="footer-links"><a class="footer-link" href="impressum.html"><span data-lang="de">Impressum</span><span data-lang="en">Legal notice</span><span data-lang="es">Aviso legal</span></a> · <a class="footer-link" href="datenschutz.html"><span data-lang="de">Datenschutz</span><span data-lang="en">Privacy</span><span data-lang="es">Privacidad</span></a> · <a class="footer-link" href="team-bereich.html"><span data-lang="de">Team-Bereich</span><span data-lang="en">Team area</span><span data-lang="es">Área del equipo</span></a></p>
   </footer>
 </body>
 </html>

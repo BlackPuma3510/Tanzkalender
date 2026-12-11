@@ -17,6 +17,11 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
+/* Mehrsprachigkeit: nur die aktive Sprache anzeigen */
+html[lang="de"] [data-lang]:not([data-lang="de"]),
+html[lang="en"] [data-lang]:not([data-lang="en"]),
+html[lang="es"] [data-lang]:not([data-lang="es"]) { display: none !important; }
+
 html { scroll-behavior: smooth; }
 
 body {
@@ -625,3 +630,13 @@ fieldset.f-gruppe.fehlt .f-art span { border-color: var(--accent); }
   border: 1px solid var(--border); background: var(--surface); color: var(--text);
   font-size: 1.4rem; line-height: 1; cursor: pointer;
 }
+
+/* ---------- Sprachwahl ---------- */
+.sprachen { display: flex; gap: 2px; background: rgba(255, 255, 255, 0.15); border-radius: 999px; padding: 3px; }
+.sprache-btn {
+  font: inherit; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.5px;
+  border: 0; border-radius: 999px; padding: 5px 10px; cursor: pointer;
+  background: transparent; color: #fff;
+}
+.sprache-btn[aria-pressed="true"] { background: #fff; color: var(--accent-dark); }
+.sprach-hinweis { background: color-mix(in srgb, var(--fiesta) 18%, transparent); border-radius: 10px; padding: 10px 12px; }

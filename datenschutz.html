@@ -5,26 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Datenschutz – Tanzkalender Bayreuth und Umgebung</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💃</text></svg>">
-  <link rel="stylesheet" href="assets/style.css?v=8">
+  <link rel="stylesheet" href="assets/style.css?v=9">
+  <script src="assets/i18n.js?v=1"></script>
 </head>
 <body>
   <header class="site-header">
     <nav class="nav" aria-label="Hauptnavigation">
-      <a class="brand" href="index.html">💃 Tanzkalender Bayreuth<small>und Umgebung</small></a>
+      <a class="brand" href="index.html">💃 Tanzkalender Bayreuth<small><span data-lang="de">und Umgebung</span><span data-lang="en">and surroundings</span><span data-lang="es">y alrededores</span></small></a>
       <ul>
-        <li><a class="navlink" href="index.html">Kalender</a></li>
-        <li><a class="navlink" href="angebot.html">Angebot</a></li>
-        <li><a class="navlink" href="team.html">Über uns</a></li>
+        <li><a class="navlink" href="index.html"><span data-lang="de">Kalender</span><span data-lang="en">Calendar</span><span data-lang="es">Calendario</span></a></li>
+        <li><a class="navlink" href="angebot.html"><span data-lang="de">Angebot</span><span data-lang="en">What we offer</span><span data-lang="es">Oferta</span></a></li>
+        <li><a class="navlink" href="team.html"><span data-lang="de">Über uns</span><span data-lang="en">About us</span><span data-lang="es">Nosotros</span></a></li>
       </ul>
+      <div class="sprachen" role="group" aria-label="Sprache / Language / Idioma">
+        <button type="button" class="sprache-btn" data-sprache="de" lang="de" aria-pressed="true">DE</button>
+        <button type="button" class="sprache-btn" data-sprache="en" lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="sprache-btn" data-sprache="es" lang="es" aria-pressed="false">ES</button>
+      </div>
     </nav>
     <div class="hero">
-      <h1>Datenschutzerklärung</h1>
-      <p>Wie wir mit deinen Daten umgehen – kurz und verständlich.</p>
+      <h1><span data-lang="de">Datenschutzerklärung</span><span data-lang="en">Privacy policy</span><span data-lang="es">Política de privacidad</span></h1>
+      <p><span data-lang="de">Wie wir mit deinen Daten umgehen – kurz und verständlich.</span><span data-lang="en">Official information in German</span><span data-lang="es">Información oficial en alemán</span></p>
     </div>
   </header>
 
   <main>
     <article class="card rechtstext">
+      <p class="sprach-hinweis" data-lang="en">This page is only available in German, as German law requires. If you have any questions, write to us at <a href="mailto:tanzkalender@outlook.de">tanzkalender@outlook.de</a>.</p>
+      <p class="sprach-hinweis" data-lang="es">Esta página solo está disponible en alemán, tal como exige la ley alemana. Si tienes alguna pregunta, escríbenos a <a href="mailto:tanzkalender@outlook.de">tanzkalender@outlook.de</a>.</p>
       <h2>1. Das Wichtigste in Kürze</h2>
       <ul>
         <li>Diese Seite verwendet <strong>keine Cookies zu Werbe- oder Analysezwecken</strong> und kein Tracking.</li>
@@ -119,8 +127,8 @@
   </main>
 
   <footer>
-    <p>© 2026 Tanzkalender Bayreuth und Umgebung · Sven, Jessica &amp; Jonny</p>
-    <p class="footer-links"><a class="footer-link" href="impressum.html">Impressum</a> · <a class="footer-link" href="datenschutz.html">Datenschutz</a> · <a class="footer-link" href="team-bereich.html">Team-Bereich</a></p>
+    <p>© 2026 Tanzkalender Bayreuth <span data-lang="de">und Umgebung</span><span data-lang="en">and surroundings</span><span data-lang="es">y alrededores</span> · Sven, Jessica &amp; Jonny</p>
+    <p class="footer-links"><a class="footer-link" href="impressum.html"><span data-lang="de">Impressum</span><span data-lang="en">Legal notice</span><span data-lang="es">Aviso legal</span></a> · <a class="footer-link" href="datenschutz.html"><span data-lang="de">Datenschutz</span><span data-lang="en">Privacy</span><span data-lang="es">Privacidad</span></a> · <a class="footer-link" href="team-bereich.html"><span data-lang="de">Team-Bereich</span><span data-lang="en">Team area</span><span data-lang="es">Área del equipo</span></a></p>
   </footer>
 </body>
 </html>

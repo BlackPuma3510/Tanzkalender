@@ -6,21 +6,27 @@
   <title>Angebot – Tanzkalender Bayreuth und Umgebung</title>
   <meta name="description" content="Tanzkalender Bayreuth und Umgebung: Salsa Abende, Fiesta Latina und Tanzkurse.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💃</text></svg>">
-  <link rel="stylesheet" href="assets/style.css?v=8">
+  <link rel="stylesheet" href="assets/style.css?v=9">
+  <script src="assets/i18n.js?v=1"></script>
 </head>
 <body>
   <header class="site-header">
     <nav class="nav" aria-label="Hauptnavigation">
-      <a class="brand" href="index.html">💃 Tanzkalender Bayreuth<small>und Umgebung</small></a>
+      <a class="brand" href="index.html">💃 Tanzkalender Bayreuth<small><span data-lang="de">und Umgebung</span><span data-lang="en">and surroundings</span><span data-lang="es">y alrededores</span></small></a>
       <ul>
-        <li><a class="navlink" href="index.html">Kalender</a></li>
-        <li><a class="navlink active" aria-current="page" href="angebot.html">Angebot</a></li>
-        <li><a class="navlink" href="team.html">Über uns</a></li>
+        <li><a class="navlink" href="index.html"><span data-lang="de">Kalender</span><span data-lang="en">Calendar</span><span data-lang="es">Calendario</span></a></li>
+        <li><a class="navlink active" aria-current="page" href="angebot.html"><span data-lang="de">Angebot</span><span data-lang="en">What we offer</span><span data-lang="es">Oferta</span></a></li>
+        <li><a class="navlink" href="team.html"><span data-lang="de">Über uns</span><span data-lang="en">About us</span><span data-lang="es">Nosotros</span></a></li>
       </ul>
+      <div class="sprachen" role="group" aria-label="Sprache / Language / Idioma">
+        <button type="button" class="sprache-btn" data-sprache="de" lang="de" aria-pressed="true">DE</button>
+        <button type="button" class="sprache-btn" data-sprache="en" lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="sprache-btn" data-sprache="es" lang="es" aria-pressed="false">ES</button>
+      </div>
     </nav>
     <div class="hero">
-      <h1>Unser Angebot</h1>
-      <p>Unsere Formate, eine Leidenschaft: Ob du zum ersten Mal tanzt oder schon jahrelang dabei bist – bei uns findest du das Passende.</p>
+      <h1><span data-lang="de">Unser Angebot</span><span data-lang="en">What we offer</span><span data-lang="es">Nuestra oferta</span></h1>
+      <p><span data-lang="de">Unsere Formate, eine Leidenschaft: Ob du zum ersten Mal tanzt oder schon jahrelang dabei bist – bei uns findest du das Passende.</span><span data-lang="en">Our formats, one passion: whether you are dancing for the very first time or have been dancing for years – you will find the right thing here.</span><span data-lang="es">Nuestros formatos, una pasión: tanto si bailas por primera vez como si llevas años bailando, aquí encontrarás lo que buscas.</span></p>
     </div>
   </header>
 
@@ -28,86 +34,70 @@
     <div class="offers">
       <article class="card offer type-salsa">
         <div class="icon" aria-hidden="true">💃</div>
-        <span class="badge">Salsa Abend</span>
-        <h2>Salsa Abend</h2>
-        <p>
-          Unser Treffpunkt für alle, die gerne Salsa tanzen. In entspannter
-          Atmosphäre wird frei getanzt – zu Salsa, Bachata und Merengue. Hier triffst du
-          bekannte Gesichter und lernst schnell neue Tanzpartner:innen kennen.
-        </p>
+        <span class="badge"><span data-lang="de">Salsa Abend</span><span data-lang="en">Salsa Night</span><span data-lang="es">Noche de Salsa</span></span>
+        <h2><span data-lang="de">Salsa Abend</span><span data-lang="en">Salsa Night</span><span data-lang="es">Noche de Salsa</span></h2>
+        <p><span data-lang="de">Unser Treffpunkt für alle, die gerne Salsa tanzen. In entspannter Atmosphäre wird frei getanzt – zu Salsa, Bachata und Merengue. Hier triffst du bekannte Gesichter und lernst schnell neue Tanzpartner:innen kennen.</span><span data-lang="en">Our meeting point for everyone who loves to dance salsa. In a relaxed atmosphere we dance freely – to salsa, bachata and merengue. You will meet familiar faces and quickly find new dance partners.</span><span data-lang="es">Nuestro punto de encuentro para todos los que disfrutan bailando salsa. En un ambiente relajado se baila libremente – salsa, bachata y merengue. Aquí te encontrarás con caras conocidas y conocerás rápidamente a nuevas parejas de baile.</span></p>
         <ul>
-          <li>Freies Tanzen (Social Dance)</li>
-          <li>Mit kostenlosem Workshop zu Beginn</li>
-          <li>Für alle Niveaus – Einsteiger:innen willkommen</li>
-          <li>Du kannst allein oder als Paar kommen</li>
+          <li><span data-lang="de">Freies Tanzen (Social Dance)</span><span data-lang="en">Social dancing</span><span data-lang="es">Baile social</span></li>
+          <li><span data-lang="de">Mit kostenlosem Workshop zu Beginn</span><span data-lang="en">Free workshop at the start</span><span data-lang="es">Taller gratuito al principio</span></li>
+          <li><span data-lang="de">Für alle Niveaus – Einsteiger:innen willkommen</span><span data-lang="en">All levels – beginners welcome</span><span data-lang="es">Para todos los niveles – principiantes bienvenidos</span></li>
+          <li><span data-lang="de">Du kannst allein oder als Paar kommen</span><span data-lang="en">Come on your own or as a couple</span><span data-lang="es">Puedes venir solo/a o en pareja</span></li>
         </ul>
-        <p class="facts">🕘 meist ab 21:00 Uhr · 📍 Bayreuth &amp; Umgebung</p>
+        <p class="facts">🕘 <span data-lang="de">meist ab 21:00 Uhr</span><span data-lang="en">usually from 9 pm</span><span data-lang="es">normalmente desde las 21:00</span> · 📍 Bayreuth <span data-lang="de">&amp; Umgebung</span><span data-lang="en">&amp; surroundings</span><span data-lang="es">y alrededores</span></p>
       </article>
 
       <article class="card offer type-fiesta">
         <div class="icon" aria-hidden="true">🎉</div>
         <span class="badge">Fiesta Latina</span>
         <h2>Fiesta Latina</h2>
-        <p>
-          Die große Latin-Party! Bei der Fiesta Latina legen DJs die heißesten Rhythmen
-          auf – von Salsa über Bachata und Merengue bis Reggaeton. Hier wird gefeiert,
-          gelacht und bis spät in die Nacht getanzt.
-        </p>
+        <p><span data-lang="de">Die große Latin-Party! Bei der Fiesta Latina legen DJs die heißesten Rhythmen auf – von Salsa über Bachata und Merengue bis Reggaeton. Hier wird gefeiert, gelacht und bis spät in die Nacht getanzt.</span><span data-lang="en">The big Latin party! At the Fiesta Latina, DJs play the hottest rhythms – from salsa, bachata and merengue to reggaeton. We celebrate, laugh and dance late into the night.</span><span data-lang="es">¡La gran fiesta latina! En la Fiesta Latina los DJs ponen los ritmos más calientes – desde salsa, bachata y merengue hasta reggaetón. Aquí se celebra, se ríe y se baila hasta altas horas de la noche.</span></p>
         <ol class="steps">
           <li>
-            <strong>Workshop</strong>
-            Kostenloser Einsteiger-Workshop – hier lernst du ganz ohne Vorkenntnisse
-            die ersten Schritte.
+            <strong><span data-lang="de">Workshop</span><span data-lang="en">Workshop</span><span data-lang="es">Taller</span></strong>
+            <span data-lang="de">Kostenloser Einsteiger-Workshop – hier lernst du ganz ohne Vorkenntnisse die ersten Schritte.</span><span data-lang="en">Free beginners’ workshop – learn your first steps, no experience needed.</span><span data-lang="es">Taller gratuito para principiantes – aprende los primeros pasos sin experiencia previa.</span>
           </li>
           <li>
-            <strong>Party</strong>
-            Freies Tanzen mit Latin-DJ und Animation.
+            <strong><span data-lang="de">Party</span><span data-lang="en">Party</span><span data-lang="es">Fiesta</span></strong>
+            <span data-lang="de">Freies Tanzen mit Latin-DJ und Animation.</span><span data-lang="en">Social dancing with a Latin DJ and entertainment.</span><span data-lang="es">Baile social con DJ latino y animación.</span>
           </li>
           <li>
-            <strong>Events &amp; Specials</strong>
-            Besondere Abende wie Silvester- oder Sommer-Fiesta.
+            <strong><span data-lang="de">Events &amp; Specials</span><span data-lang="en">Events &amp; specials</span><span data-lang="es">Eventos y especiales</span></strong>
+            <span data-lang="de">Besondere Abende wie Silvester- oder Sommer-Fiesta.</span><span data-lang="en">Special nights such as the New Year’s Eve or summer fiesta.</span><span data-lang="es">Noches especiales como la fiesta de Nochevieja o la de verano.</span>
           </li>
         </ol>
-        <p class="facts">🕘 meist ab 21:00 Uhr · 📍 Bayreuth</p>
+        <p class="facts">🕘 <span data-lang="de">meist ab 21:00 Uhr</span><span data-lang="en">usually from 9 pm</span><span data-lang="es">normalmente desde las 21:00</span> · 📍 Bayreuth</p>
       </article>
 
       <article class="card offer type-kurs">
         <div class="icon" aria-hidden="true">👣</div>
-        <span class="badge">Tanzkurs</span>
-        <h2>Tanzkurs</h2>
+        <span class="badge"><span data-lang="de">Tanzkurs</span><span data-lang="en">Dance class</span><span data-lang="es">Clase de baile</span></span>
+        <h2><span data-lang="de">Tanzkurs</span><span data-lang="en">Dance classes</span><span data-lang="es">Clases de baile</span></h2>
         <div class="soon">
           <strong>Coming soon</strong>
-          Unsere Tanzkurse sind in Planung – bald findest du hier alle Infos.
+          <span data-lang="de">Unsere Tanzkurse sind in Planung – bald findest du hier alle Infos.</span><span data-lang="en">Our dance classes are being planned – you will find all the details here soon.</span><span data-lang="es">Nuestras clases de baile están en preparación – pronto encontrarás aquí toda la información.</span>
         </div>
       </article>
 
       <article class="card offer type-extern">
         <div class="icon" aria-hidden="true">📣</div>
-        <span class="badge">Externe Veranstaltungen</span>
-        <h2>Externe Veranstaltungen</h2>
-        <p>
-          Im Kalender findest du in Grau auch Tanzveranstaltungen anderer Veranstalter
-          in Bayreuth und Umgebung.
-        </p>
-        <p>
-          Du kennst tolle Tanzveranstaltungen in Bayreuth und Umgebung und willst, dass
-          diese in den Kalender mit aufgenommen werden? Dann schreib uns gerne eine
-          Nachricht per E-Mail.
-        </p>
+        <span class="badge"><span data-lang="de">Externe Veranstaltungen</span><span data-lang="en">External events</span><span data-lang="es">Eventos externos</span></span>
+        <h2><span data-lang="de">Externe Veranstaltungen</span><span data-lang="en">External events</span><span data-lang="es">Eventos externos</span></h2>
+        <p><span data-lang="de">Im Kalender findest du in Grau auch Tanzveranstaltungen anderer Veranstalter in Bayreuth und Umgebung.</span><span data-lang="en">In grey, the calendar also shows dance events by other organisers in and around Bayreuth.</span><span data-lang="es">En gris, el calendario también muestra eventos de baile de otros organizadores en Bayreuth y alrededores.</span></p>
+        <p><span data-lang="de">Du kennst tolle Tanzveranstaltungen in Bayreuth und Umgebung und willst, dass diese in den Kalender mit aufgenommen werden? Dann schreib uns gerne eine Nachricht per E-Mail.</span><span data-lang="en">Do you know great dance events in or around Bayreuth that should be in the calendar? Just send us an email.</span><span data-lang="es">¿Conoces eventos de baile geniales en Bayreuth o alrededores que deberían estar en el calendario? Escríbenos un correo electrónico.</span></p>
         <p class="facts">✉️ <a href="mailto:tanzkalender@outlook.de">tanzkalender@outlook.de</a></p>
       </article>
     </div>
 
     <section class="card" style="margin-top:24px;text-align:center">
-      <h2>Lust bekommen?</h2>
-      <p>Alle aktuellen Termine findest du in unserem Kalender.</p>
-      <p><a class="cal-btn" style="text-decoration:none;display:inline-block" href="index.html">Zum Kalender →</a></p>
+      <h2><span data-lang="de">Lust bekommen?</span><span data-lang="en">Feel like dancing?</span><span data-lang="es">¿Te apetece bailar?</span></h2>
+      <p><span data-lang="de">Alle aktuellen Termine findest du in unserem Kalender.</span><span data-lang="en">You will find all upcoming events in our calendar.</span><span data-lang="es">Encontrarás todos los próximos eventos en nuestro calendario.</span></p>
+      <p><a class="cal-btn" style="text-decoration:none;display:inline-block" href="index.html"><span data-lang="de">Zum Kalender →</span><span data-lang="en">To the calendar →</span><span data-lang="es">Ir al calendario →</span></a></p>
     </section>
   </main>
 
   <footer>
-    <p>© 2026 Tanzkalender Bayreuth und Umgebung · Sven, Jessica &amp; Jonny</p>
-    <p class="footer-links"><a class="footer-link" href="impressum.html">Impressum</a> · <a class="footer-link" href="datenschutz.html">Datenschutz</a> · <a class="footer-link" href="team-bereich.html">Team-Bereich</a></p>
+    <p>© 2026 Tanzkalender Bayreuth <span data-lang="de">und Umgebung</span><span data-lang="en">and surroundings</span><span data-lang="es">y alrededores</span> · Sven, Jessica &amp; Jonny</p>
+    <p class="footer-links"><a class="footer-link" href="impressum.html"><span data-lang="de">Impressum</span><span data-lang="en">Legal notice</span><span data-lang="es">Aviso legal</span></a> · <a class="footer-link" href="datenschutz.html"><span data-lang="de">Datenschutz</span><span data-lang="en">Privacy</span><span data-lang="es">Privacidad</span></a> · <a class="footer-link" href="team-bereich.html"><span data-lang="de">Team-Bereich</span><span data-lang="en">Team area</span><span data-lang="es">Área del equipo</span></a></p>
   </footer>
 </body>
 </html>

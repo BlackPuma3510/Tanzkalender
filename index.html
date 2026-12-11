@@ -6,21 +6,27 @@
   <title>Kalender – Tanzkalender Bayreuth und Umgebung</title>
   <meta name="description" content="Tanzkalender Bayreuth und Umgebung: Salsa Abende, Fiesta Latina und Tanzkurse.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💃</text></svg>">
-  <link rel="stylesheet" href="assets/style.css?v=8">
+  <link rel="stylesheet" href="assets/style.css?v=9">
+  <script src="assets/i18n.js?v=1"></script>
 </head>
 <body>
   <header class="site-header">
     <nav class="nav" aria-label="Hauptnavigation">
-      <a class="brand" href="index.html">💃 Tanzkalender Bayreuth<small>und Umgebung</small></a>
+      <a class="brand" href="index.html">💃 Tanzkalender Bayreuth<small><span data-lang="de">und Umgebung</span><span data-lang="en">and surroundings</span><span data-lang="es">y alrededores</span></small></a>
       <ul>
-        <li><a class="navlink active" aria-current="page" href="index.html">Kalender</a></li>
-        <li><a class="navlink" href="angebot.html">Angebot</a></li>
-        <li><a class="navlink" href="team.html">Über uns</a></li>
+        <li><a class="navlink active" aria-current="page" href="index.html"><span data-lang="de">Kalender</span><span data-lang="en">Calendar</span><span data-lang="es">Calendario</span></a></li>
+        <li><a class="navlink" href="angebot.html"><span data-lang="de">Angebot</span><span data-lang="en">What we offer</span><span data-lang="es">Oferta</span></a></li>
+        <li><a class="navlink" href="team.html"><span data-lang="de">Über uns</span><span data-lang="en">About us</span><span data-lang="es">Nosotros</span></a></li>
       </ul>
+      <div class="sprachen" role="group" aria-label="Sprache / Language / Idioma">
+        <button type="button" class="sprache-btn" data-sprache="de" lang="de" aria-pressed="true">DE</button>
+        <button type="button" class="sprache-btn" data-sprache="en" lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="sprache-btn" data-sprache="es" lang="es" aria-pressed="false">ES</button>
+      </div>
     </nav>
     <div class="hero">
-      <h1>Salsa, Bachata, Merengue und vieles mehr</h1>
-      <p>Wann und Wo auf einen Blick – in Bayreuth und Umgebung.</p>
+      <h1><span data-lang="de">Salsa, Bachata, Merengue und vieles mehr</span><span data-lang="en">Salsa, bachata, merengue and much more</span><span data-lang="es">Salsa, bachata, merengue y mucho más</span></h1>
+      <p><span data-lang="de">Wann und Wo auf einen Blick – in Bayreuth und Umgebung.</span><span data-lang="en">When and where at a glance – in Bayreuth and the surrounding area.</span><span data-lang="es">Cuándo y dónde, de un vistazo – en Bayreuth y alrededores.</span></p>
     </div>
   </header>
 
@@ -34,12 +40,12 @@
       <div class="legend" id="legend" aria-label="Nach Art filtern"></div>
       <div class="cal-grid" id="cal-grid"></div>
       <p style="text-align:center;margin:16px 0 0">
-        <button class="cal-btn" id="cal-today" type="button">Heute</button>
+        <button class="cal-btn" id="cal-today" type="button"><span data-lang="de">Heute</span><span data-lang="en">Today</span><span data-lang="es">Hoy</span></button>
       </p>
     </section>
 
     <section class="card">
-      <h2>Nächste Termine</h2>
+      <h2><span data-lang="de">Nächste Termine</span><span data-lang="en">Upcoming events</span><span data-lang="es">Próximos eventos</span></h2>
       <ul class="event-list" id="event-list"></ul>
     </section>
   </main>
@@ -50,9 +56,9 @@
   </dialog>
 
   <footer>
-    <p>© 2026 Tanzkalender Bayreuth und Umgebung · Sven, Jessica &amp; Jonny</p>
-    <p class="footer-links"><a class="footer-link" href="impressum.html">Impressum</a> · <a class="footer-link" href="datenschutz.html">Datenschutz</a> · <a class="footer-link" href="team-bereich.html">Team-Bereich</a></p>
+    <p>© 2026 Tanzkalender Bayreuth <span data-lang="de">und Umgebung</span><span data-lang="en">and surroundings</span><span data-lang="es">y alrededores</span> · Sven, Jessica &amp; Jonny</p>
+    <p class="footer-links"><a class="footer-link" href="impressum.html"><span data-lang="de">Impressum</span><span data-lang="en">Legal notice</span><span data-lang="es">Aviso legal</span></a> · <a class="footer-link" href="datenschutz.html"><span data-lang="de">Datenschutz</span><span data-lang="en">Privacy</span><span data-lang="es">Privacidad</span></a> · <a class="footer-link" href="team-bereich.html"><span data-lang="de">Team-Bereich</span><span data-lang="en">Team area</span><span data-lang="es">Área del equipo</span></a></p>
   </footer>
-  <script src="assets/kalender.js?v=7"></script>
+  <script src="assets/kalender.js?v=9"></script>
 </body>
 </html>

@@ -1,18 +1,88 @@
 (function () {
   "use strict";
 
-  const ARTEN = {
-    salsa:  { name: "Salsa Abend" },
-    fiesta: { name: "Fiesta Latina" },
-    kurs:   { name: "Tanzkurs" },
-    extern: { name: "Externe Veranstaltung" }
-  };
+  const ARTEN = { salsa: {}, fiesta: {}, kurs: {}, extern: {} };
 
-  const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli",
-    "August", "September", "Oktober", "November", "Dezember"];
-  const MONATE_KURZ = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
-  const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
-  const TAGE_LANG = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+  // ---------- Texte in drei Sprachen ----------
+  const TEXTE = {
+    de: {
+      arten: { salsa: "Salsa Abend", fiesta: "Fiesta Latina", kurs: "Tanzkurs", extern: "Externe Veranstaltung" },
+      monate: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
+      monateKurz: ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"],
+      tage: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"],
+      tageLang: ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"],
+      datum: (wt, d, m, j) => `${wt}, ${d}. ${m} ${j}`,
+      zeit: (b, e) => (e ? `${b}–${e} Uhr` : `ab ${b} Uhr`),
+      ab: "ab ",
+      vorbei: "vorbei", vorbeiMonat: "Diesen Monat schon vorbei",
+      leer: "Aktuell sind keine kommenden Termine eingetragen.",
+      fehler: "Die Termine konnten gerade nicht geladen werden. Bitte lade die Seite neu.",
+      awJa: "Awareness-Team vor Ort", awNein: "Kein Awareness-Team",
+      seite: "Zur Seite der Veranstaltung", ics: "In Kalender speichern", google: "Google Kalender",
+      icsAblauf: "Ablauf:", icsEintritt: "Eintritt: ", icsMehr: "Mehr Infos: ", icsAlle: "Alle Termine: ",
+      zurueck: "Vorheriger Monat", weiter: "Nächster Monat", filter: "Nach Art filtern", schliessen: "Schließen", details: "Termin-Details"
+    },
+    en: {
+      arten: { salsa: "Salsa Night", fiesta: "Fiesta Latina", kurs: "Dance class", extern: "External event" },
+      monate: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+      monateKurz: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      tage: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      tageLang: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      datum: (wt, d, m, j) => `${wt}, ${d} ${m} ${j}`,
+      zeit: (b, e) => (e ? `${b}–${e}` : `from ${b}`),
+      ab: "from ",
+      vorbei: "past", vorbeiMonat: "Earlier this month",
+      leer: "There are no upcoming events at the moment.",
+      fehler: "The events could not be loaded. Please reload the page.",
+      awJa: "Awareness team on site", awNein: "No awareness team",
+      seite: "Event website", ics: "Add to calendar", google: "Google Calendar",
+      icsAblauf: "Schedule:", icsEintritt: "Entry: ", icsMehr: "More info: ", icsAlle: "All events: ",
+      zurueck: "Previous month", weiter: "Next month", filter: "Filter by type", schliessen: "Close", details: "Event details"
+    },
+    es: {
+      arten: { salsa: "Noche de Salsa", fiesta: "Fiesta Latina", kurs: "Clase de baile", extern: "Evento externo" },
+      monate: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+      monateKurz: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
+      tage: ["lu", "ma", "mi", "ju", "vi", "sá", "do"],
+      tageLang: ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"],
+      datum: (wt, d, m, j) => `${wt}, ${d} de ${m} de ${j}`,
+      zeit: (b, e) => (e ? `${b}–${e} h` : `desde las ${b} h`),
+      ab: "desde las ",
+      vorbei: "pasado", vorbeiMonat: "Ya pasados este mes",
+      leer: "Por ahora no hay próximos eventos.",
+      fehler: "No se pudieron cargar los eventos. Vuelve a cargar la página.",
+      awJa: "Equipo de awareness presente", awNein: "Sin equipo de awareness",
+      seite: "Web del evento", ics: "Añadir al calendario", google: "Google Calendar",
+      icsAblauf: "Programa:", icsEintritt: "Entrada: ", icsMehr: "Más información: ", icsAlle: "Todos los eventos: ",
+      zurueck: "Mes anterior", weiter: "Mes siguiente", filter: "Filtrar por tipo", schliessen: "Cerrar", details: "Detalles del evento"
+    }
+  };
+  const T = () => TEXTE[window.TK_SPRACHE] || TEXTE.de;
+  const artName = (id) => T().arten[id] || id;
+
+  // Häufige deutsche Standardtexte (Ablauf, Titel, Preis) automatisch übersetzen.
+  // Frei eingegebene Texte bleiben so, wie das Team sie geschrieben hat.
+  const UEBERSETZUNG = {
+    "Einlass": ["Doors open", "Apertura de puertas"],
+    "Kostenloser Workshop – ohne Vorkenntnisse": ["Free workshop – no experience needed", "Taller gratuito – sin experiencia previa"],
+    "Kostenloser Workshop": ["Free workshop", "Taller gratuito"],
+    "Freies Tanzen (Salsa, Bachata, Merengue)": ["Social dancing (salsa, bachata, merengue)", "Baile social (salsa, bachata, merengue)"],
+    "Zeit für Songwünsche & Latin Party": ["Song requests & Latin party", "Peticiones de canciones y fiesta latina"],
+    "Songwünsche & Latin Party": ["Song requests & Latin party", "Peticiones de canciones y fiesta latina"],
+    "Anstoßen aufs neue Jahr": ["Toast to the New Year", "Brindis por el Año Nuevo"],
+    "Eintritt frei": ["Free entry", "Entrada libre"],
+    "Salsa Abend": ["Salsa Night", "Noche de Salsa"],
+    "Tanzkurs": ["Dance class", "Clase de baile"],
+    "Externe Veranstaltung": ["External event", "Evento externo"]
+  };
+  function tr(text) {
+    const l = window.TK_SPRACHE;
+    if (l === "de" || !text) return text;
+    const u = UEBERSETZUNG[String(text).trim()];
+    return u ? u[l === "en" ? 0 : 1] : text;
+  }
+  const trZeit = (z) => (/^ab\s+/i.test(z || "") ? T().ab + z.replace(/^ab\s+/i, "") : z);
+  const datumText = (d) => T().datum(T().tageLang[d.getDay()], d.getDate(), T().monate[d.getMonth()], d.getFullYear());
 
   const pad = (n) => String(n).padStart(2, "0");
   const key = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -43,12 +113,15 @@
   const legende = document.getElementById("legend");
 
   // ---------- Legende / Filter ----------
-  Object.entries(ARTEN).forEach(([id, art]) => {
+  function bauLegende() {
+  legende.innerHTML = "";
+  legende.setAttribute("aria-label", T().filter);
+  Object.keys(ARTEN).forEach((id) => {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "chip type-" + id;
-    b.setAttribute("aria-pressed", "true");
-    b.innerHTML = `<span class="dot"></span>${esc(art.name)}`;
+    b.setAttribute("aria-pressed", aktiv.has(id) ? "true" : "false");
+    b.innerHTML = `<span class="dot"></span>${esc(artName(id))}`;
     b.addEventListener("click", () => {
       if (aktiv.has(id)) aktiv.delete(id); else aktiv.add(id);
       b.setAttribute("aria-pressed", aktiv.has(id) ? "true" : "false");
@@ -56,11 +129,14 @@
     });
     legende.appendChild(b);
   });
+  }
+  bauLegende();
 
   // ---------- Monatsansicht ----------
   function renderKalender() {
-    titel.textContent = `${MONATE[ansicht.getMonth()]} ${ansicht.getFullYear()}`;
-    grid.innerHTML = TAGE.map((t) => `<div class="cal-dow">${t}</div>`).join("");
+    const mn = T().monate[ansicht.getMonth()];
+    titel.textContent = `${mn.charAt(0).toUpperCase() + mn.slice(1)} ${ansicht.getFullYear()}`;
+    grid.innerHTML = T().tage.map((t) => `<div class="cal-dow">${t}</div>`).join("");
 
     const ersterWochentag = (ansicht.getDay() + 6) % 7; // Montag = 0
     const start = new Date(ansicht);
@@ -86,8 +162,8 @@
         const b = document.createElement("button");
         b.type = "button";
         b.className = "cal-event type-" + t.art;
-        b.title = `${t.titel} · ${t.beginn} Uhr · ${t.ort}`;
-        b.textContent = `${t.beginn} ${t.titel}`;
+        b.title = `${tr(t.titel)} · ${T().zeit(t.beginn, t.ende)} · ${t.ort}`;
+        b.textContent = `${t.beginn} ${tr(t.titel)}`;
         if (t.date < heute) b.classList.add("vorbei");
         b.addEventListener("click", () => oeffneDetails(t));
         zelle.appendChild(b);
@@ -101,32 +177,31 @@
 
   function infoChips(t) {
     const chips = [];
-    if (t.preis) chips.push(`<span class="info-chip">💶 ${esc(t.preis)}</span>`);
-    if (t.awareness === true) chips.push(`<span class="info-chip awareness">💜 Awareness-Team vor Ort</span>`);
-    if (t.awareness === false) chips.push(`<span class="info-chip">Kein Awareness-Team</span>`);
+    if (t.preis) chips.push(`<span class="info-chip">💶 ${esc(tr(t.preis))}</span>`);
+    if (t.awareness === true) chips.push(`<span class="info-chip awareness">💜 ${esc(T().awJa)}</span>`);
+    if (t.awareness === false) chips.push(`<span class="info-chip">${esc(T().awNein)}</span>`);
     return chips.length ? `<div class="info-chips">${chips.join("")}</div>` : "";
   }
 
   function terminInhalt(t, mitKalender) {
     const link = sichererLink(t.link);
     const titel = link
-      ? `<a class="titel-link" href="${esc(link)}" target="_blank" rel="noopener">${esc(t.titel)} <span aria-hidden="true">↗</span></a>`
-      : esc(t.titel);
+      ? `<a class="titel-link" href="${esc(link)}" target="_blank" rel="noopener">${esc(tr(t.titel))} <span aria-hidden="true">↗</span></a>`
+      : esc(tr(t.titel));
     return `
-          <span class="badge">${esc(ARTEN[t.art].name)}</span>${t.date < heute ? ' <span class="badge vorbei-badge">vorbei</span>' : ""}
+          <span class="badge">${esc(artName(t.art))}</span>${t.date < heute ? ' <span class="badge vorbei-badge">${esc(T().vorbei)}</span>' : ""}
           <h3>${titel}</h3>
           <div class="event-meta">
-            ${TAGE_LANG[t.date.getDay()]}, ${t.date.getDate()}. ${MONATE[t.date.getMonth()]} ${t.date.getFullYear()} ·
-            ${t.ende ? esc(t.beginn) + "–" + esc(t.ende) : "ab " + esc(t.beginn)} Uhr · ${esc(t.ort)}
+            ${esc(datumText(t.date))} · ${esc(T().zeit(t.beginn, t.ende))} · ${esc(t.ort)}
           </div>
           ${infoChips(t)}
           ${Array.isArray(t.ablauf) && t.ablauf.length ? `<ul class="ablauf">${t.ablauf.map(([zeit, was]) =>
-            `<li><span class="zeit">${esc(zeit)}</span><span>${esc(was)}</span></li>`).join("")}</ul>` : ""}
+            `<li><span class="zeit">${esc(trZeit(zeit))}</span><span>${esc(tr(was))}</span></li>`).join("")}</ul>` : ""}
           ${t.beschreibung ? `<p class="beschreibung">${esc(t.beschreibung)}</p>` : ""}
-          ${link ? `<p><a class="mehr-link" href="${esc(link)}" target="_blank" rel="noopener">🔗 Zur Seite der Veranstaltung</a></p>` : ""}
+          ${link ? `<p><a class="mehr-link" href="${esc(link)}" target="_blank" rel="noopener">🔗 ${esc(T().seite)}</a></p>` : ""}
           ${mitKalender ? `<div class="cal-add">
-            <button type="button" class="cal-add-btn" data-ics="${t.id}">📅 In Kalender speichern</button>
-            <a class="cal-add-btn" href="${esc(googleLink(t))}" target="_blank" rel="noopener">Google Kalender</a>
+            <button type="button" class="cal-add-btn" data-ics="${t.id}">📅 ${esc(T().ics)}</button>
+            <a class="cal-add-btn" href="${esc(googleLink(t))}" target="_blank" rel="noopener">${esc(T().google)}</a>
           </div>` : ""}`;
   }
 
@@ -134,7 +209,7 @@
       <li class="event-item type-${t.art}${t.date < heute ? " ist-vorbei" : ""}" id="${t.id}">
         <div class="event-date">
           <span class="d">${t.date.getDate()}</span>
-          <span class="m">${MONATE_KURZ[t.date.getMonth()]}</span>
+          <span class="m">${T().monateKurz[t.date.getMonth()]}</span>
         </div>
         <div>${terminInhalt(t, t.date >= heute)}
         </div>
@@ -148,14 +223,14 @@
     let html = kommend.map(terminZeile).join("");
     if (!kommend.length) {
       html = ladeFehler
-        ? `<li class="empty">Die Termine konnten gerade nicht geladen werden. Bitte lade die Seite neu.</li>`
-        : `<li class="empty">Aktuell sind keine kommenden Termine eingetragen.</li>`;
+        ? `<li class="empty">${esc(T().fehler)}</li>`
+        : `<li class="empty">${esc(T().leer)}</li>`;
     }
     if (vorbei.length) {
       html += `
       <li class="vorbei-block">
         <details>
-          <summary>Diesen Monat schon vorbei (${vorbei.length})</summary>
+          <summary>${esc(T().vorbeiMonat)} (${vorbei.length})</summary>
           <ul class="event-list">${vorbei.slice().reverse().map(terminZeile).join("")}</ul>
         </details>
       </li>`;
@@ -202,20 +277,20 @@
   function beschreibungText(t) {
     const teile = [];
     if (Array.isArray(t.ablauf) && t.ablauf.length) {
-      teile.push("Ablauf:", ...t.ablauf.map(([z, w]) => (z ? z + " " : "") + w));
+      teile.push(T().icsAblauf, ...t.ablauf.map(([z, w]) => (z ? trZeit(z) + " " : "") + tr(w)));
     }
-    if (t.preis) teile.push("", /^eintritt/i.test(t.preis) ? t.preis : "Eintritt: " + t.preis);
-    if (t.awareness === true) teile.push("Awareness-Team vor Ort");
+    if (t.preis) teile.push("", /^eintritt/i.test(t.preis) ? tr(t.preis) : T().icsEintritt + t.preis);
+    if (t.awareness === true) teile.push(T().awJa);
     if (t.beschreibung) teile.push("", t.beschreibung);
-    if (sichererLink(t.link)) teile.push("", "Mehr Infos: " + t.link);
-    teile.push("", "Alle Termine: " + location.href.split("#")[0].replace(/[^/]*$/, ""));
+    if (sichererLink(t.link)) teile.push("", T().icsMehr + t.link);
+    teile.push("", T().icsAlle + location.href.split("#")[0].replace(/[^/]*$/, ""));
     return teile.join("\n").trim();
   }
 
   function googleLink(t) {
     const { start, ende } = zeitraum(t);
     const q = new URLSearchParams({
-      action: "TEMPLATE", text: t.titel, dates: start + "/" + ende,
+      action: "TEMPLATE", text: tr(t.titel), dates: start + "/" + ende,
       ctz: "Europe/Berlin", details: beschreibungText(t), location: t.ort || ""
     });
     return "https://calendar.google.com/calendar/render?" + q.toString();
@@ -235,7 +310,7 @@
       "BEGIN:VEVENT",
       "UID:" + uid, "DTSTAMP:" + jetzt,
       "DTSTART;TZID=Europe/Berlin:" + start, "DTEND;TZID=Europe/Berlin:" + ende,
-      "SUMMARY:" + txt(t.titel), "LOCATION:" + txt(t.ort), "DESCRIPTION:" + txt(beschreibungText(t)),
+      "SUMMARY:" + txt(tr(t.titel)), "LOCATION:" + txt(t.ort), "DESCRIPTION:" + txt(beschreibungText(t)),
       ...(sichererLink(t.link) ? ["URL:" + t.link] : []),
       "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + txt(t.titel), "TRIGGER:-PT3H", "END:VALARM",
       "END:VEVENT", "END:VCALENDAR"
@@ -283,6 +358,16 @@
     ansicht = new Date(heute.getFullYear(), heute.getMonth(), 1); renderKalender();
   });
 
+  function beschriften() {
+    document.getElementById("cal-prev").setAttribute("aria-label", T().zurueck);
+    document.getElementById("cal-next").setAttribute("aria-label", T().weiter);
+    if (dialog) { dialog.setAttribute("aria-label", T().details); dialog.querySelector(".dialog-zu").setAttribute("aria-label", T().schliessen); }
+  }
+  document.addEventListener("tk-sprache", () => {
+    if (dialog && dialog.open) dialog.close();
+    bauLegende(); beschriften(); render();
+  });
+  beschriften();
   render();
 
   // Termine kommen aus der Firebase-Datenbank (immer aktuell).
