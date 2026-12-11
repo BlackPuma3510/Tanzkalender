@@ -189,7 +189,7 @@
       ? `<a class="titel-link" href="${esc(link)}" target="_blank" rel="noopener">${esc(tr(t.titel))} <span aria-hidden="true">↗</span></a>`
       : esc(tr(t.titel));
     return `
-          <span class="badge">${esc(artName(t.art))}</span>${t.date < heute ? ' <span class="badge vorbei-badge">${esc(T().vorbei)}</span>' : ""}
+          <span class="badge">${esc(artName(t.art))}</span>${t.date < heute ? ` <span class="badge vorbei-badge">${esc(T().vorbei)}</span>` : ""}
           <h3>${titel}</h3>
           <div class="event-meta">
             ${esc(datumText(t.date))} · ${esc(T().zeit(t.beginn, t.ende))} · ${esc(t.ort)}
