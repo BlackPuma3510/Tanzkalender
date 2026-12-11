@@ -588,3 +588,40 @@ footer p { margin: 4px 0; }
   .f-reihe { grid-template-columns: 1fr; gap: 4px; }
 }
 fieldset.f-gruppe.fehlt .f-art span { border-color: var(--accent); }
+
+/* ---------- Termin-Details: Link, Preis, Awareness, vergangene Termine ---------- */
+.titel-link { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--type) 60%, transparent); text-underline-offset: 3px; }
+.titel-link:hover { color: var(--accent); }
+.mehr-link { font-weight: 600; }
+.info-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.info-chip { font-size: 0.82rem; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--text); }
+.info-chip.awareness { background: #efe6fb; color: #5b2a9a; }
+.beschreibung { white-space: pre-line; }
+.badge.vorbei-badge { background: var(--muted); color: #fff; }
+
+.cal-event.vorbei { opacity: 0.55; }
+.event-item.ist-vorbei { opacity: 0.8; }
+.vorbei-block { list-style: none; padding-top: 12px; }
+.vorbei-block summary { cursor: pointer; font-weight: 600; color: var(--muted); padding: 6px 0; }
+.vorbei-block .event-list { margin-top: 4px; }
+
+.termin-dialog {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  border: 0;
+  border-radius: var(--radius);
+  padding: 0;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  background: var(--surface);
+  color: var(--text);
+}
+.termin-dialog::backdrop { background: rgba(30, 10, 15, 0.5); }
+.dialog-inhalt { padding: 22px 20px 20px; border-top: 6px solid var(--type); }
+.dialog-inhalt h3 { margin: 4px 0 2px; font-size: 1.2rem; padding-right: 32px; }
+.dialog-inhalt p { margin: 8px 0 0; }
+.dialog-zu {
+  position: absolute; top: 12px; right: 12px;
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font-size: 1.4rem; line-height: 1; cursor: pointer;
+}

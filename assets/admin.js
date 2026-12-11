@@ -101,6 +101,14 @@ function serienDaten(start, regel, bis) {
   return daten;
 }
 
+// Link normalisieren: "www.beispiel.de" → "https://www.beispiel.de"; ungültig → ""
+function linkNormal(u) {
+  u = String(u || "").trim();
+  if (!u) return "";
+  if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+  return /^https?:\/\/[^\s"<>]+\.[^\s"<>]+$/i.test(u) && u.length <= 500 ? u : "";
+}
+
 const serieKurz = (daten) => daten.slice(0, 4).map(datumKurz).join(", ") + (daten.length > 4 ? " …" : "");
 
 // ---------- Datenbank ----------
@@ -158,6 +166,9 @@ function zuFirestore(t) {
   if (t.ende) d.ende = t.ende;
   if (t.ablauf && t.ablauf.length) d.ablauf = t.ablauf.map(([zeit, was]) => ({ zeit, was }));
   if (t.beschreibung) d.beschreibung = t.beschreibung;
+  if (t.preis) d.preis = t.preis;
+  if (t.awareness === true || t.awareness === false) d.awareness = t.awareness;
+  if (t.link) d.link = t.link;
   if (t.serie) d.serie = t.serie;
   d.geaendertVon = name;
   d.geaendertAm = serverTimestamp();
@@ -327,8 +338,9 @@ function vorschau(t) {
   return `
     <div class="vorschau type-${esc(t.art)}">
       <span class="badge">${esc(art.name)}</span>
-      <h3>${esc(t.titel)}</h3>
+      <h3>${t.link ? `<a class="titel-link" href="${esc(t.link)}" target="_blank" rel="noopener">${esc(t.titel)} ↗</a>` : esc(t.titel)}</h3>
       <div class="event-meta">${esc(datumLang(t.datum))} · ${t.ende ? esc(t.beginn) + "–" + esc(t.ende) : "ab " + esc(t.beginn)} Uhr · ${esc(t.ort)}</div>
+      ${t.preis || t.awareness === true || t.awareness === false ? `<div class="info-chips">${t.preis ? `<span class="info-chip">💶 ${esc(t.preis)}</span>` : ""}${t.awareness === true ? '<span class="info-chip awareness">💜 Awareness-Team vor Ort</span>' : t.awareness === false ? '<span class="info-chip">Kein Awareness-Team</span>' : ""}</div>` : ""}
       ${t.ablauf && t.ablauf.length ? `<ul class="ablauf">${t.ablauf.map(([z, w]) =>
         `<li><span class="zeit">${esc(z)}</span><span>${esc(w)}</span></li>`).join("")}</ul>` : ""}
       ${t.beschreibung ? `<p>${esc(t.beschreibung)}</p>` : ""}
@@ -476,6 +488,34 @@ async function terminAbfragen(alt, daten, opts = {}) {
   });
   if (beschreibung) t.beschreibung = beschreibung;
 
+  const preis = await frage("Was kostet der Eintritt?", {
+    feld: "text", wert: alt && alt.preis ? alt.preis : "", pflicht: false,
+    platzhalter: "z. B. 10 €, ermäßigt 8 €",
+    knoepfe: [{ label: "Eintritt frei", wert: "Eintritt frei" }, { label: "Keine Angabe", wert: "" }]
+  });
+  if (preis) t.preis = preis;
+
+  const aw = await frage("Gibt es ein Awareness-Team?", {
+    knoepfe: [
+      { label: (alt && alt.awareness === true ? "✓ " : "") + "💜 Ja", wert: "ja", anzeige: "Ja, Awareness-Team vor Ort" },
+      { label: (alt && alt.awareness === false ? "✓ " : "") + "Nein", wert: "nein", anzeige: "Nein" },
+      { label: (alt && alt.awareness === undefined ? "✓ " : "") + "Keine Angabe", wert: "", anzeige: "Keine Angabe" }
+    ]
+  });
+  if (aw === "ja") t.awareness = true;
+  if (aw === "nein") t.awareness = false;
+
+  for (;;) {
+    const link = await frage("Gibt es eine eigene Seite zur Veranstaltung? Dann füge hier den Link ein – der Titel wird im Kalender anklickbar.", {
+      feld: "text", wert: alt && alt.link ? alt.link : "", pflicht: false, platzhalter: "https://…",
+      knoepfe: [{ label: "Kein Link", wert: "", anzeige: "Kein Link" }]
+    });
+    if (!link) break;
+    const ok = linkNormal(link);
+    if (ok) { t.link = ok; break; }
+    bot("Das sieht nicht nach einer gültigen Internetadresse aus. Bitte nochmal, z. B. https://www.beispiel.de");
+  }
+
   return t;
 }
 
@@ -618,6 +658,9 @@ function fFuellen(t) {
   F("ende").value = t && t.ende ? t.ende : "";
   F("ort").value = t ? t.ort : "";
   F("beschreibung").value = t && t.beschreibung ? t.beschreibung : "";
+  F("preis").value = t && t.preis ? t.preis : "";
+  F("awareness").value = t && t.awareness === true ? "ja" : t && t.awareness === false ? "nein" : "";
+  F("link").value = t && t.link ? t.link : "";
   const hatAblauf = t && t.ablauf && t.ablauf.length;
   const istStd = hatAblauf && JSON.stringify(t.ablauf) === JSON.stringify(ABLAUF_STANDARD);
   F("ablauf-art").value = !hatAblauf ? "kein" : istStd ? "standard" : "eigen";
@@ -655,6 +698,12 @@ function fTermin() {
   else if (ab === "eigen") { const a = ablaufAusText(F("ablauf").value); if (a.length) t.ablauf = a; }
   const b = F("beschreibung").value.trim();
   if (b) t.beschreibung = b;
+  const preis = F("preis").value.trim();
+  if (preis) t.preis = preis;
+  if (F("awareness").value === "ja") t.awareness = true;
+  if (F("awareness").value === "nein") t.awareness = false;
+  const link = linkNormal(F("link").value);
+  if (link) t.link = link;
   if (!fOriginal && F("wdh").value !== "keine" && F("bis").value) t.wiederholung = { regel: F("wdh").value, bis: F("bis").value };
   return t;
 }
@@ -704,7 +753,7 @@ document.querySelectorAll('input[name="f-art"]').forEach((r) => r.addEventListen
 }));
 F("titel").addEventListener("input", () => { fTitelAuto = false; });
 F("ablauf-art").addEventListener("change", () => { fAblaufAuto = false; });
-["titel", "datum", "beginn", "ende", "wdh", "bis", "ort", "ablauf-art", "ablauf", "beschreibung"].forEach((id) =>
+["titel", "datum", "beginn", "ende", "wdh", "bis", "ort", "ablauf-art", "ablauf", "beschreibung", "preis", "awareness", "link"].forEach((id) =>
   F(id).addEventListener("input", () => { F(id).classList.remove("fehlt"); fAktualisieren(); }));
 F("wdh").addEventListener("change", fAktualisieren);
 F("bearbeiten").addEventListener("change", () => fFuellen(F("bearbeiten").value ? fDaten.termine.find((t) => t.id === F("bearbeiten").value) : null));
@@ -717,6 +766,10 @@ function fPruefen(t) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(t.datum)) fehlt.push(["datum", "Datum"]);
   if (!/^\d{2}:\d{2}$/.test(t.beginn)) fehlt.push(["beginn", "Beginn"]);
   if (!t.ort) fehlt.push(["ort", "Ort"]);
+  if (F("link").value.trim() && !linkNormal(F("link").value)) {
+    F("link").classList.add("fehlt");
+    return "Der Link ist keine gültige Internetadresse (z. B. https://www.beispiel.de).";
+  }
   fehlt.forEach(([id]) => (id === "arten" ? F("arten").closest(".f-gruppe") : F(id)).classList.add("fehlt"));
   if (fehlt.length) return "Bitte noch ausfüllen: " + fehlt.map((f) => f[1]).join(", ");
   if (!fOriginal && F("wdh").value !== "keine" && (!F("bis").value || F("bis").value < t.datum)) {

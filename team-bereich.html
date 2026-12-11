@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Team-Bereich – Tanzkalender Bayreuth und Umgebung</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💃</text></svg>">
-  <link rel="stylesheet" href="assets/style.css?v=7">
+  <link rel="stylesheet" href="assets/style.css?v=8">
 </head>
 <body>
   <header class="site-header">
@@ -121,6 +121,26 @@
           <textarea id="f-beschreibung" class="feld" rows="3" maxlength="2000" placeholder="z. B. Infos zum Eintritt oder Dresscode"></textarea>
         </div>
 
+        <div class="f-gruppe f-zeiten">
+          <div class="f-reihe">
+            <label for="f-preis"><span aria-hidden="true">💶</span> Eintritt <small>(optional)</small></label>
+            <input id="f-preis" class="feld" maxlength="100" list="f-preise" placeholder="z. B. 10 €, ermäßigt 8 €">
+            <datalist id="f-preise"><option value="Eintritt frei"></option></datalist>
+          </div>
+          <div class="f-reihe">
+            <label for="f-awareness"><span aria-hidden="true">💜</span> Awareness-Team</label>
+            <select id="f-awareness" class="feld">
+              <option value="">Keine Angabe</option>
+              <option value="ja">Ja, vor Ort</option>
+              <option value="nein">Nein</option>
+            </select>
+          </div>
+          <div class="f-reihe">
+            <label for="f-link"><span aria-hidden="true">🔗</span> Link <small>(optional)</small></label>
+            <input id="f-link" class="feld" type="url" inputmode="url" maxlength="500" placeholder="https://… Seite der Veranstaltung">
+          </div>
+        </div>
+
         <fieldset class="f-gruppe" id="f-umfang" hidden>
           <legend>Dieser Termin gehört zu einer Serie – Änderung gilt für:</legend>
           <label class="check"><input type="radio" name="f-umfang" value="einzeln" checked> Nur diesen Termin</label>
@@ -146,6 +166,6 @@
     <p>© 2026 Tanzkalender Bayreuth und Umgebung · Sven, Jessica &amp; Jonny</p>
     <p class="footer-links"><a class="footer-link" href="impressum.html">Impressum</a> · <a class="footer-link" href="datenschutz.html">Datenschutz</a> · <a class="footer-link" href="team-bereich.html">Team-Bereich</a></p>
   </footer>
-  <script type="module" src="assets/admin.js?v=6"></script>
+  <script type="module" src="assets/admin.js?v=7"></script>
 </body>
 </html>

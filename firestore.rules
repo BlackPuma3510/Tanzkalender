@@ -18,7 +18,8 @@ service cloud.firestore {
     function gueltigerTermin(t) {
       return t.keys().hasAll(['datum', 'beginn', 'art', 'titel', 'ort'])
         && t.keys().hasOnly(['datum', 'beginn', 'ende', 'art', 'titel', 'ort',
-                             'ablauf', 'beschreibung', 'serie', 'geaendertVon', 'geaendertAm'])
+                             'ablauf', 'beschreibung', 'serie', 'preis', 'awareness', 'link',
+                             'geaendertVon', 'geaendertAm'])
         && t.datum is string && t.datum.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
         && t.beginn is string && t.beginn.matches('^[0-9]{2}:[0-9]{2}$')
         && (!('ende' in t) || (t.ende is string && t.ende.matches('^[0-9]{2}:[0-9]{2}$')))
@@ -27,7 +28,10 @@ service cloud.firestore {
         && istText(t.ort, 200)
         && (!('ablauf' in t) || (t.ablauf is list && t.ablauf.size() <= 20))
         && (!('beschreibung' in t) || istText(t.beschreibung, 2000))
-        && (!('serie' in t) || istText(t.serie, 40));
+        && (!('serie' in t) || istText(t.serie, 40))
+        && (!('preis' in t) || istText(t.preis, 100))
+        && (!('awareness' in t) || t.awareness is bool)
+        && (!('link' in t) || (istText(t.link, 500) && t.link.matches('^https?://.+')));
     }
 
     match /termine/{terminId} {
