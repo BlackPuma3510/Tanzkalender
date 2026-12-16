@@ -687,3 +687,15 @@ fieldset.f-gruppe.fehlt .f-art span { border-color: var(--accent); }
 /* Ort als Karten-Link */
 .ort-link { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--muted) 50%, transparent); text-underline-offset: 3px; }
 .ort-link:hover { color: var(--accent); }
+
+/* ---------- Startseite: Foto im Kopfbereich ---------- */
+/* Rote Farbschicht über dem Foto, damit die weiße Schrift gut lesbar bleibt */
+.site-header.mit-foto {
+  background:
+    linear-gradient(135deg, rgba(142, 11, 33, 0.9), rgba(200, 16, 46, 0.72) 55%, rgba(228, 87, 46, 0.55)),
+    url("fiesta-hero.jpg") center 60% / cover no-repeat,
+    var(--accent-dark);
+}
+@media (min-width: 701px) {
+  .site-header.mit-foto .hero { padding-top: 56px; padding-bottom: 80px; }
+}
