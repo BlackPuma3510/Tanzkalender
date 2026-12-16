@@ -522,6 +522,7 @@ textarea.feld { resize: vertical; }
 
 .eingabe { border-top: 1px solid var(--border); padding-top: 12px; display: grid; gap: 10px; }
 .eingabe:empty { display: none; }
+.eingabe.wartet { opacity: 0.5; }
 .eingabe-zeile { display: flex; gap: 8px; align-items: flex-end; }
 .eingabe-zeile .feld { flex: 1; min-width: 0; }
 .knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
