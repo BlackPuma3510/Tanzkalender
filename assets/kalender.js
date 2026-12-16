@@ -20,7 +20,8 @@
       awJa: "Awareness-Team vor Ort", awNein: "Kein Awareness-Team",
       seite: "Zur Seite der Veranstaltung", ics: "In Kalender speichern", google: "Google Kalender",
       icsAblauf: "Ablauf:", icsEintritt: "Eintritt: ", icsMehr: "Mehr Infos: ", icsAlle: "Alle Termine: ",
-      zurueck: "Vorheriger Monat", weiter: "Nächster Monat", filter: "Nach Art filtern", schliessen: "Schließen", details: "Termin-Details"
+      zurueck: "Vorheriger Monat", weiter: "Nächster Monat", filter: "Nach Art filtern", schliessen: "Schließen", details: "Termin-Details",
+      heuteAbend: "heute", morgen: "morgen", inTagen: (n) => `in ${n} Tagen`, detailsAblauf: "Details & Ablauf"
     },
     en: {
       arten: { salsa: "Salsa Night", fiesta: "Fiesta Latina", kurs: "Dance class", extern: "External event" },
@@ -37,7 +38,8 @@
       awJa: "Awareness team on site", awNein: "No awareness team",
       seite: "Event website", ics: "Add to calendar", google: "Google Calendar",
       icsAblauf: "Schedule:", icsEintritt: "Entry: ", icsMehr: "More info: ", icsAlle: "All events: ",
-      zurueck: "Previous month", weiter: "Next month", filter: "Filter by type", schliessen: "Close", details: "Event details"
+      zurueck: "Previous month", weiter: "Next month", filter: "Filter by type", schliessen: "Close", details: "Event details",
+      heuteAbend: "today", morgen: "tomorrow", inTagen: (n) => `in ${n} days`, detailsAblauf: "Details & schedule"
     },
     es: {
       arten: { salsa: "Noche de Salsa", fiesta: "Fiesta Latina", kurs: "Clase de baile", extern: "Evento externo" },
@@ -54,7 +56,8 @@
       awJa: "Equipo de awareness presente", awNein: "Sin equipo de awareness",
       seite: "Web del evento", ics: "Añadir al calendario", google: "Google Calendar",
       icsAblauf: "Programa:", icsEintritt: "Entrada: ", icsMehr: "Más información: ", icsAlle: "Todos los eventos: ",
-      zurueck: "Mes anterior", weiter: "Mes siguiente", filter: "Filtrar por tipo", schliessen: "Cerrar", details: "Detalles del evento"
+      zurueck: "Mes anterior", weiter: "Mes siguiente", filter: "Filtrar por tipo", schliessen: "Cerrar", details: "Detalles del evento",
+      heuteAbend: "hoy", morgen: "mañana", inTagen: (n) => `en ${n} días`, detailsAblauf: "Detalles y programa"
     }
   };
   const T = () => TEXTE[window.TK_SPRACHE] || TEXTE.de;
@@ -158,7 +161,8 @@
       if (d.getTime() === heute.getTime()) zelle.classList.add("today");
       zelle.innerHTML = `<span class="num">${d.getDate()}</span>`;
 
-      (proTag[key(d)] || []).forEach((t) => {
+      const tagesTermine = proTag[key(d)] || [];
+      tagesTermine.forEach((t) => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "cal-event type-" + t.art;
@@ -168,6 +172,14 @@
         b.addEventListener("click", () => oeffneDetails(t));
         zelle.appendChild(b);
       });
+      // Der ganze Tag ist antippbar (auf dem Handy sind die Termine nur schmale Striche)
+      if (tagesTermine.length) {
+        zelle.classList.add("hat-termin");
+        zelle.addEventListener("click", (ev) => {
+          if (ev.target.closest(".cal-event")) return;
+          oeffneTag(tagesTermine);
+        });
+      }
       grid.appendChild(zelle);
     }
   }
@@ -250,6 +262,47 @@
     dialog.querySelector(".dialog-zu").addEventListener("click", () => dialog.close());
     // Klick neben das Fenster schließt es
     dialog.addEventListener("click", (ev) => { if (ev.target === dialog) dialog.close(); });
+  }
+
+  // Ganzer Tag angetippt: ein Termin → Details, mehrere → alle untereinander
+  function oeffneTag(liste) {
+    if (liste.length === 1) { oeffneDetails(liste[0]); return; }
+    if (!dialog || typeof dialog.showModal !== "function") { zeige(liste[0].id); return; }
+    const inhalt = document.getElementById("dialog-inhalt");
+    inhalt.className = "dialog-inhalt type-" + liste[0].art;
+    inhalt.innerHTML = liste.map((t) =>
+      `<div class="dialog-termin type-${t.art}">${terminInhalt(t, t.date >= heute)}</div>`).join("");
+    dialog.showModal();
+  }
+
+  // ---------- Nächster Termin (ganz oben) ----------
+  const naechsterBox = document.getElementById("naechster");
+  function renderNaechster() {
+    if (!naechsterBox) return;
+    const t = termine.find((x) => x.date >= heute);
+    if (!t) { naechsterBox.hidden = true; return; }
+    const tage = Math.round((t.date - heute) / 86400000);
+    const wann = tage === 0 ? T().heuteAbend : tage === 1 ? T().morgen : T().inTagen(tage);
+    naechsterBox.className = "card naechster type-" + t.art;
+    document.getElementById("naechster-inhalt").innerHTML = `
+      <div class="naechster-zeile">
+        <div class="event-date">
+          <span class="d">${t.date.getDate()}</span>
+          <span class="m">${T().monateKurz[t.date.getMonth()]}</span>
+        </div>
+        <div>
+          <span class="badge">${esc(artName(t.art))}</span> <span class="naechster-wann">${esc(wann)}</span>
+          <h3>${esc(tr(t.titel))}</h3>
+          <div class="event-meta">${esc(datumText(t.date))} · ${esc(T().zeit(t.beginn, t.ende))} · ${esc(t.ort)}</div>
+          ${infoChips(t)}
+          <div class="cal-add">
+            <button type="button" class="cal-add-btn naechster-details">${esc(T().detailsAblauf)}</button>
+            <button type="button" class="cal-add-btn" data-ics="${t.id}">📅 ${esc(T().ics)}</button>
+          </div>
+        </div>
+      </div>`;
+    naechsterBox.querySelector(".naechster-details").addEventListener("click", () => oeffneDetails(t));
+    naechsterBox.hidden = false;
   }
 
   // ---------- Zum Kalender hinzufügen ----------
@@ -346,7 +399,7 @@
     el.classList.add("highlight");
   }
 
-  function render() { renderKalender(); renderListe(); }
+  function render() { renderNaechster(); renderKalender(); renderListe(); }
 
   document.getElementById("cal-prev").addEventListener("click", () => {
     ansicht = new Date(ansicht.getFullYear(), ansicht.getMonth() - 1, 1); renderKalender();
