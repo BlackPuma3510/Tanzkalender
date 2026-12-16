@@ -6,7 +6,7 @@
   <title>Kalender – Tanzkalender Bayreuth und Umgebung</title>
   <meta name="description" content="Tanzkalender Bayreuth und Umgebung: Salsa Abende, Fiesta Latina und Tanzkurse.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💃</text></svg>">
-  <link rel="stylesheet" href="assets/style.css?v=10">
+  <link rel="stylesheet" href="assets/style.css?v=11">
   <script src="assets/i18n.js?v=1"></script>
 </head>
 <body>
@@ -31,6 +31,11 @@
   </header>
 
   <main>
+    <section class="card naechster" id="naechster" aria-labelledby="naechster-titel" hidden>
+      <h2 class="naechster-titel" id="naechster-titel"><span data-lang="de">Nächster Termin</span><span data-lang="en">Next event</span><span data-lang="es">Próximo evento</span></h2>
+      <div id="naechster-inhalt"></div>
+    </section>
+
     <section class="card" aria-labelledby="cal-title">
       <div class="cal-head">
         <button class="cal-btn" id="cal-prev" type="button" aria-label="Vorheriger Monat">‹</button>
@@ -59,6 +64,6 @@
     <p>© 2026 Tanzkalender Bayreuth <span data-lang="de">und Umgebung</span><span data-lang="en">and surroundings</span><span data-lang="es">y alrededores</span> · Sven, Jessica &amp; Jonny</p>
     <p class="footer-links"><a class="footer-link" href="impressum.html"><span data-lang="de">Impressum</span><span data-lang="en">Legal notice</span><span data-lang="es">Aviso legal</span></a> · <a class="footer-link" href="datenschutz.html"><span data-lang="de">Datenschutz</span><span data-lang="en">Privacy</span><span data-lang="es">Privacidad</span></a> · <a class="footer-link" href="team-bereich.html"><span data-lang="de">Team-Bereich</span><span data-lang="en">Team area</span><span data-lang="es">Área del equipo</span></a></p>
   </footer>
-  <script src="assets/kalender.js?v=10"></script>
+  <script src="assets/kalender.js?v=11"></script>
 </body>
 </html>
