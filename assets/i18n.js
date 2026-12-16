@@ -28,6 +28,7 @@
     "angebot":     ["Angebot", "What we offer", "Nuestra oferta"],
     "team":        ["Über uns", "About us", "Sobre nosotros"],
     "neu":         ["Neu hier?", "New here?", "¿Primera vez?"],
+    "kontakt":     ["Kontakt", "Contact", "Contacto"],
     "impressum":   ["Impressum", "Legal notice", "Aviso legal"],
     "datenschutz": ["Datenschutz", "Privacy", "Privacidad"]
   };
