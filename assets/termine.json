@@ -95,14 +95,6 @@
       ]
     },
     {
-      "datum": "2026-12-13",
-      "beginn": "20:00",
-      "art": "extern",
-      "titel": "Beispiel: Externe Tanzveranstaltung",
-      "ort": "Bamberg",
-      "beschreibung": "Veranstaltung eines anderen Veranstalters – Infos beim Veranstalter."
-    },
-    {
       "datum": "2026-12-19",
       "beginn": "21:00",
       "ende": "02:00",
