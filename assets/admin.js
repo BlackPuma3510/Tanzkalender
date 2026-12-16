@@ -267,12 +267,35 @@ const chat = $("chat");
 const eingabe = $("eingabe");
 let menueLaeuft = 0;
 
+// Scrollt nach jeder Änderung genau einmal so, dass das Eingabefeld bzw. die Knöpfe unten sichtbar sind.
+// Früher hat jede Nachricht selbst „smooth“ gescrollt – mehrere Scrolls kurz hintereinander haben sich
+// (vor allem in Safari) gegenseitig abgebrochen, und die neuen Knöpfe lagen unterhalb des Bildschirms.
+let scrollGeplant = false;
+function nachUnten() {
+  if (scrollGeplant) return;
+  scrollGeplant = true;
+  requestAnimationFrame(() => {
+    scrollGeplant = false;
+    const ziel = eingabe.childElementCount ? eingabe : chat.lastElementChild;
+    if (!ziel) return;
+    // Sofort springen statt sanft scrollen: Das sanfte Scrollen (scroll-behavior: smooth in style.css)
+    // wurde vom Fokus auf das neue Eingabefeld mittendrin abgebrochen.
+    const html = document.documentElement;
+    const vorher = html.style.scrollBehavior;
+    html.style.scrollBehavior = "auto";
+    ziel.scrollIntoView({ block: "end" });
+    html.style.scrollBehavior = vorher;
+  });
+}
+// Wird der Eingabebereich nachträglich größer (z. B. Datumsfeld auf dem Handy), nochmal nachziehen
+if ("ResizeObserver" in window) new ResizeObserver(() => { if (eingabe.childElementCount) nachUnten(); }).observe(eingabe);
+
 function nachricht(wer, inhalt, html) {
   const div = document.createElement("div");
   div.className = "msg " + wer;
   if (html) div.innerHTML = inhalt; else div.textContent = inhalt;
   chat.appendChild(div);
-  div.scrollIntoView({ behavior: "smooth", block: "end" });
+  nachUnten();
   return div;
 }
 const bot = (text, html) => nachricht("bot", text, html);
@@ -287,8 +310,12 @@ function frage(text, { feld = null, wert = "", knoepfe = [], platzhalter = "", p
   bot(text, html);
   return new Promise((fertig) => {
     eingabe.innerHTML = "";
+    eingabe.classList.remove("wartet");
     const antworte = (w, anzeige) => {
-      eingabe.innerHTML = "";
+      // Nicht leeren, sondern nur sperren: sonst schrumpft die Seite kurz und springt nach oben.
+      // Die nächste Frage ersetzt den Inhalt.
+      eingabe.classList.add("wartet");
+      eingabe.querySelectorAll("button, input, textarea").forEach((e) => { e.disabled = true; });
       ich(anzeige);
       fertig(w);
     };
