@@ -21,7 +21,7 @@
       seite: "Zur Seite der Veranstaltung", ics: "In Kalender speichern", google: "Google Kalender",
       icsAblauf: "Ablauf:", icsEintritt: "Eintritt: ", icsMehr: "Mehr Infos: ", icsAlle: "Alle Termine: ",
       zurueck: "Vorheriger Monat", weiter: "Nächster Monat", filter: "Nach Art filtern", schliessen: "Schließen", details: "Termin-Details",
-      heuteAbend: "heute", morgen: "morgen", inTagen: (n) => `in ${n} Tagen`, detailsAblauf: "Details & Ablauf"
+      heuteAbend: "heute", morgen: "morgen", inTagen: (n) => `in ${n} Tagen`, detailsAblauf: "Details & Ablauf", detailsKurz: "Details"
     },
     en: {
       arten: { salsa: "Salsa Night", fiesta: "Fiesta Latina", kurs: "Dance class", extern: "External event" },
@@ -39,7 +39,7 @@
       seite: "Event website", ics: "Add to calendar", google: "Google Calendar",
       icsAblauf: "Schedule:", icsEintritt: "Entry: ", icsMehr: "More info: ", icsAlle: "All events: ",
       zurueck: "Previous month", weiter: "Next month", filter: "Filter by type", schliessen: "Close", details: "Event details",
-      heuteAbend: "today", morgen: "tomorrow", inTagen: (n) => `in ${n} days`, detailsAblauf: "Details & schedule"
+      heuteAbend: "today", morgen: "tomorrow", inTagen: (n) => `in ${n} days`, detailsAblauf: "Details & schedule", detailsKurz: "Details"
     },
     es: {
       arten: { salsa: "Noche de Salsa", fiesta: "Fiesta Latina", kurs: "Clase de baile", extern: "Evento externo" },
@@ -57,7 +57,7 @@
       seite: "Web del evento", ics: "Añadir al calendario", google: "Google Calendar",
       icsAblauf: "Programa:", icsEintritt: "Entrada: ", icsMehr: "Más información: ", icsAlle: "Todos los eventos: ",
       zurueck: "Mes anterior", weiter: "Mes siguiente", filter: "Filtrar por tipo", schliessen: "Cerrar", details: "Detalles del evento",
-      heuteAbend: "hoy", morgen: "mañana", inTagen: (n) => `en ${n} días`, detailsAblauf: "Detalles y programa"
+      heuteAbend: "hoy", morgen: "mañana", inTagen: (n) => `en ${n} días`, detailsAblauf: "Detalles y programa", detailsKurz: "Detalles"
     }
   };
   const T = () => TEXTE[window.TK_SPRACHE] || TEXTE.de;
@@ -217,13 +217,33 @@
           </div>` : ""}`;
   }
 
+  // Kurzfassung für die Liste: Ablauf und Beschreibung stehen erst im Detailfenster
+  function terminKurz(t) {
+    const link = sichererLink(t.link);
+    const titel = link
+      ? `<a class="titel-link" href="${esc(link)}" target="_blank" rel="noopener">${esc(tr(t.titel))} <span aria-hidden="true">↗</span></a>`
+      : esc(tr(t.titel));
+    const hatMehr = (Array.isArray(t.ablauf) && t.ablauf.length) || t.beschreibung;
+    return `
+          <span class="badge">${esc(artName(t.art))}</span>${t.date < heute ? ` <span class="badge vorbei-badge">${esc(T().vorbei)}</span>` : ""}
+          <h3>${titel}</h3>
+          <div class="event-meta">
+            ${esc(datumText(t.date))} · ${esc(T().zeit(t.beginn, t.ende))} · ${esc(t.ort)}
+          </div>
+          ${infoChips(t)}
+          <div class="cal-add">
+            <button type="button" class="cal-add-btn details-btn" data-details="${t.id}">${esc(hatMehr ? T().detailsAblauf : T().detailsKurz)}</button>
+            ${t.date >= heute ? `<button type="button" class="cal-add-btn" data-ics="${t.id}">📅 ${esc(T().ics)}</button>` : ""}
+          </div>`;
+  }
+
   const terminZeile = (t) => `
       <li class="event-item type-${t.art}${t.date < heute ? " ist-vorbei" : ""}" id="${t.id}">
         <div class="event-date">
           <span class="d">${t.date.getDate()}</span>
           <span class="m">${T().monateKurz[t.date.getMonth()]}</span>
         </div>
-        <div>${terminInhalt(t, t.date >= heute)}
+        <div>${terminKurz(t)}
         </div>
       </li>`;
 
@@ -296,12 +316,11 @@
           <div class="event-meta">${esc(datumText(t.date))} · ${esc(T().zeit(t.beginn, t.ende))} · ${esc(t.ort)}</div>
           ${infoChips(t)}
           <div class="cal-add">
-            <button type="button" class="cal-add-btn naechster-details">${esc(T().detailsAblauf)}</button>
+            <button type="button" class="cal-add-btn naechster-details" data-details="${t.id}">${esc(T().detailsAblauf)}</button>
             <button type="button" class="cal-add-btn" data-ics="${t.id}">📅 ${esc(T().ics)}</button>
           </div>
         </div>
       </div>`;
-    naechsterBox.querySelector(".naechster-details").addEventListener("click", () => oeffneDetails(t));
     naechsterBox.hidden = false;
   }
 
@@ -384,6 +403,12 @@
   }
 
   document.addEventListener("click", (ev) => {
+    const det = ev.target.closest("[data-details]");
+    if (det) {
+      const t = termine.find((x) => x.id === det.dataset.details);
+      if (t) oeffneDetails(t);
+      return;
+    }
     const btn = ev.target.closest("[data-ics]");
     if (!btn) return;
     const t = termine.find((x) => x.id === btn.dataset.ics);
