@@ -664,3 +664,25 @@ fieldset.f-gruppe.fehlt .f-art span { border-color: var(--accent); }
   .cal-day.hat-termin:active { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
   .cal-event { height: 8px; pointer-events: none; }
 }
+
+/* ---------- Neu hier? ---------- */
+.hero-link { margin-top: 14px !important; }
+@media (max-width: 420px) {
+  .nav ul { gap: 2px; }
+  .nav a.navlink { padding: 6px 9px; font-size: 0.95rem; }
+}
+.hero-link a { color: #fff; font-weight: 600; text-underline-offset: 3px; }
+.hero-link a:hover { text-decoration-thickness: 2px; }
+
+.faq { max-width: 760px; margin-left: auto; margin-right: auto; }
+.faq dl { margin: 0; }
+.faq dt { font-weight: 700; font-size: 1.05rem; margin-top: 18px; }
+.faq dt:first-child { margin-top: 4px; }
+.faq dd { margin: 4px 0 0; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+.faq dd:last-child { border-bottom: 0; padding-bottom: 0; }
+.faq dd p { margin: 0 0 8px; }
+.faq dd p:last-child { margin-bottom: 0; }
+
+/* Ort als Karten-Link */
+.ort-link { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--muted) 50%, transparent); text-underline-offset: 3px; }
+.ort-link:hover { color: var(--accent); }

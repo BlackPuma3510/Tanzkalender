@@ -187,6 +187,14 @@
   // ---------- Darstellung eines Termins ----------
   const sichererLink = (u) => (/^https?:\/\/[^\s"<>]+$/i.test(u || "") ? u : "");
 
+  // Ort als Link zur Karte (öffnet Google Maps; auf dem Handy die Karten-App)
+  const ortLink = (t) => {
+    const ort = String(t.ort || "").trim();
+    if (!ort) return "";
+    const url = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ort);
+    return `<a class="ort-link" href="${esc(url)}" target="_blank" rel="noopener">${esc(ort)}</a>`;
+  };
+
   function infoChips(t) {
     const chips = [];
     if (t.preis) chips.push(`<span class="info-chip">💶 ${esc(tr(t.preis))}</span>`);
@@ -204,7 +212,7 @@
           <span class="badge">${esc(artName(t.art))}</span>${t.date < heute ? ` <span class="badge vorbei-badge">${esc(T().vorbei)}</span>` : ""}
           <h3>${titel}</h3>
           <div class="event-meta">
-            ${esc(datumText(t.date))} · ${esc(T().zeit(t.beginn, t.ende))} · ${esc(t.ort)}
+            ${esc(datumText(t.date))} · ${esc(T().zeit(t.beginn, t.ende))} · ${ortLink(t)}
           </div>
           ${infoChips(t)}
           ${Array.isArray(t.ablauf) && t.ablauf.length ? `<ul class="ablauf">${t.ablauf.map(([zeit, was]) =>
@@ -228,7 +236,7 @@
           <span class="badge">${esc(artName(t.art))}</span>${t.date < heute ? ` <span class="badge vorbei-badge">${esc(T().vorbei)}</span>` : ""}
           <h3>${titel}</h3>
           <div class="event-meta">
-            ${esc(datumText(t.date))} · ${esc(T().zeit(t.beginn, t.ende))} · ${esc(t.ort)}
+            ${esc(datumText(t.date))} · ${esc(T().zeit(t.beginn, t.ende))} · ${ortLink(t)}
           </div>
           ${infoChips(t)}
           <div class="cal-add">
@@ -313,7 +321,7 @@
         <div>
           <span class="badge">${esc(artName(t.art))}</span> <span class="naechster-wann">${esc(wann)}</span>
           <h3>${esc(tr(t.titel))}</h3>
-          <div class="event-meta">${esc(datumText(t.date))} · ${esc(T().zeit(t.beginn, t.ende))} · ${esc(t.ort)}</div>
+          <div class="event-meta">${esc(datumText(t.date))} · ${esc(T().zeit(t.beginn, t.ende))} · ${ortLink(t)}</div>
           ${infoChips(t)}
           <div class="cal-add">
             <button type="button" class="cal-add-btn naechster-details" data-details="${t.id}">${esc(T().detailsAblauf)}</button>
