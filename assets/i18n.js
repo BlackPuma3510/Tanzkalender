@@ -27,6 +27,7 @@
     "index":       ["Kalender", "Calendar", "Calendario"],
     "angebot":     ["Angebot", "What we offer", "Nuestra oferta"],
     "team":        ["Über uns", "About us", "Sobre nosotros"],
+    "neu":         ["Neu hier?", "New here?", "¿Primera vez?"],
     "impressum":   ["Impressum", "Legal notice", "Aviso legal"],
     "datenschutz": ["Datenschutz", "Privacy", "Privacidad"]
   };

@@ -5,6 +5,7 @@ Statische Webseite (GitHub Pages):
 - `index.html` – **Kalender** mit Monatsansicht, Filter und Liste der nächsten Termine (inkl. Ablaufplan)
 - `angebot.html` – **Angebot**: Salsa Abend, Fiesta Latina, Tanzkurs, Externe Veranstaltungen
 - `team.html` – **Über uns**: Sven, Jessica und Jonny
+- `neu.html` – **Neu hier?**: Fragen und Antworten für alle, die zum ersten Mal kommen (Ort, Eintritt, Auffordern, Alter …)
 - `team-bereich.html` – **Team-Bereich** mit Termin-Assistent (Link unten in der Fußzeile)
 
 ## Termine eintragen – Termin-Assistent
@@ -49,4 +50,5 @@ Zugang entziehen: Dokument in `team` löschen (oder Konto in Authentication deak
 
 - Die Termine kommen aus Firestore. `assets/termine.json` ist nur noch eine Sicherung, die angezeigt wird, falls Firebase nicht erreichbar ist.
 - Der Standard-Ablaufplan steht in `assets/admin.js` (`ABLAUF_STANDARD`).
+- Beim Ort eines Termins am besten Name + Straße + Stadt eintragen (z. B. „Glashaus, Universitätsstraße, 95447 Bayreuth“). Der Ort wird auf der Seite automatisch zum Karten-Link.
 - Bei Änderungen an CSS/JS die Versionsnummer `?v=…` in den HTML-Dateien erhöhen, damit Browser die neuen Dateien laden.
