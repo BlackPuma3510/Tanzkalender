@@ -30,12 +30,14 @@
     "neu":         ["Neu hier?", "New here?", "¿Primera vez?"],
     "kontakt":     ["Kontakt", "Contact", "Contacto"],
     "impressum":   ["Impressum", "Legal notice", "Aviso legal"],
-    "datenschutz": ["Datenschutz", "Privacy", "Privacidad"]
+    "datenschutz": ["Datenschutz", "Privacy", "Privacidad"],
+    "404":         ["Seite nicht gefunden", "Page not found", "Página no encontrada"]
   };
   const NAME = ["Tanzkalender Bayreuth und Umgebung", "Tanzkalender Bayreuth – dance calendar", "Tanzkalender Bayreuth – calendario de baile"];
 
   function setzeTitel(l) {
-    const seite = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
+    const seite = document.documentElement.dataset.seite ||
+      (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
     const t = TITEL[seite];
     if (t) document.title = t[SPRACHEN.indexOf(l)] + " – " + NAME[SPRACHEN.indexOf(l)];
   }
@@ -49,6 +51,9 @@
     document.querySelectorAll(".sprache-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.sprache === l)));
     document.dispatchEvent(new CustomEvent("tk-sprache", { detail: l }));
   }
+
+  // Ohne diese Zeile zeigt Safari auf dem iPhone beim Antippen keine :active-Zustände
+  document.addEventListener("touchstart", function () {}, { passive: true });
 
   window.TK_SPRACHE = ermitteln();
   document.documentElement.lang = window.TK_SPRACHE;

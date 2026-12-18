@@ -705,3 +705,89 @@ fieldset.f-gruppe.fehlt .f-art span { border-color: var(--accent); }
 .kontakt .f-meldung:empty { display: none; }
 .k-falle { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .kontakt-mail { margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--border); }
+
+/* ---------- Kleine Momente: Antippen, Drüberfahren, Fokus ---------- */
+/* Eigene Rückmeldung statt grauem Aufblitzen beim Antippen (iPhone) */
+a, button, summary, label, .cal-day.hat-termin { -webkit-tap-highlight-color: transparent; }
+
+/* Sanfte Übergänge bei allem, was man anklicken kann */
+a, button, summary, .chip, .cal-day, .event-date, img.avatar, .f-art span {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease,
+              box-shadow 0.2s ease, opacity 0.2s ease, transform 0.18s ease,
+              text-decoration-color 0.2s ease;
+}
+
+/* Drücken: Knöpfe geben beim Antippen kurz nach */
+.opt:active, .cal-btn:active, .cal-add-btn:active, .chip:active, .sprache-btn:active,
+.nav a.navlink:active, .dialog-zu:active, .modus-tab:active, .f-art span:active { transform: scale(0.96); }
+.cal-day.hat-termin:active { transform: scale(0.97); }
+
+/* Tastatur: gut sichtbarer Fokus (im roten Kopfbereich weiß) */
+:focus-visible { outline: 3px solid var(--fokus, var(--accent)); outline-offset: 3px; }
+.site-header { --fokus: #fff; }
+.feld:focus-visible { outline-offset: 1px; }
+
+/* Drüberfahren – nur mit Maus, damit am Handy nichts „hängen“ bleibt */
+@media (hover: hover) and (pointer: fine) {
+  .opt:hover, .cal-add-btn:hover, .cal-btn:hover { transform: translateY(-1px); }
+  .cal-day.hat-termin:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    box-shadow: 0 8px 18px rgba(60, 20, 30, 0.12);
+  }
+  .event-item:hover .event-date { transform: rotate(-4deg) scale(1.05); }
+  .chip:hover { border-color: var(--accent); }
+  .footer-link:hover { color: var(--accent); }
+  img.avatar:hover { transform: rotate(-3deg) scale(1.04); }
+}
+
+/* Termin-Details tauchen sanft auf */
+.termin-dialog[open] { animation: tk-dialog-auf 0.22s ease-out; }
+.termin-dialog[open]::backdrop { animation: tk-einblenden 0.22s ease-out; }
+@keyframes tk-dialog-auf { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes tk-einblenden { from { opacity: 0; } to { opacity: 1; } }
+
+/* „Diesen Monat schon vorbei“: eigener Pfeil, der sich beim Öffnen dreht */
+.vorbei-block summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; }
+.vorbei-block summary::-webkit-details-marker { display: none; }
+.vorbei-block summary::before {
+  content: ""; width: 0; height: 0;
+  border-left: 7px solid currentColor; border-top: 5px solid transparent; border-bottom: 5px solid transparent;
+  transition: transform 0.2s ease;
+}
+.vorbei-block details[open] > summary::before { transform: rotate(90deg); }
+@media (hover: hover) and (pointer: fine) { .vorbei-block summary:hover { color: var(--accent); } }
+
+/* Meldungen (Kontaktformular, Team-Bereich) erscheinen sanft */
+.f-meldung.ok, .f-meldung.fehler { animation: tk-auftauchen 0.25s ease-out; }
+@keyframes tk-auftauchen { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* Wer in den Einstellungen „Bewegung reduzieren“ gewählt hat, bekommt keine */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .opt:active, .cal-btn:active, .cal-add-btn:active, .chip:active, .sprache-btn:active,
+  .nav a.navlink:active, .dialog-zu:active, .modus-tab:active, .f-art span:active,
+  .cal-day.hat-termin:active, .cal-day.hat-termin:hover, .opt:hover, .cal-add-btn:hover, .cal-btn:hover,
+  .event-item:hover .event-date, img.avatar:hover { transform: none !important; }
+}
+
+/* ---------- Fehlerseite (404) ---------- */
+.hero .fehler-code { margin: 0 0 4px; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.5px; opacity: 0.85; }
+.fehler-seite { text-align: center; max-width: 640px; margin-left: auto; margin-right: auto; }
+.schritte { display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto 14px; overflow: visible; }
+/* Fußabdrücke erscheinen nacheinander – wie Schritte, die aus dem Bild hinausführen */
+.schritt { fill: var(--accent); animation: tk-schritt 0.45s ease-out both; }
+.schritt.s2, .schritt.s4, .schritt.s6 { fill: var(--fiesta); }
+.schritt.s5 { opacity: 0.7; }
+.schritt.s6 { opacity: 0.4; }
+.s1 { animation-delay: 0.15s; } .s2 { animation-delay: 0.4s; } .s3 { animation-delay: 0.65s; }
+.s4 { animation-delay: 0.9s; } .s5 { animation-delay: 1.15s; } .s6 { animation-delay: 1.4s; }
+@keyframes tk-schritt { from { opacity: 0; } }
+.fehler-aktionen { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 8px 0 0; }
+.fehler-aktionen .opt { display: inline-block; text-align: center; text-decoration: none; }
+@media (prefers-reduced-motion: reduce) { .schritt { animation: none !important; } }
