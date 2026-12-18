@@ -2,6 +2,7 @@ rules_version = '2';
 
 // Sicherheitsregeln für den Tanzkalender
 // - Termine: alle dürfen lesen, nur Team-Mitglieder dürfen schreiben
+// - Teilnahme („Interessiert“ / „Bin dabei“): anonyme Zähler, jeder darf um genau 1 ändern
 // - Team-Liste: wird nur in der Firebase-Konsole gepflegt
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -37,6 +38,43 @@ service cloud.firestore {
     match /termine/{terminId} {
       allow read: if true;
       allow create, update: if istTeam() && gueltigerTermin(request.resource.data);
+      allow delete: if istTeam();
+    }
+
+    // ---------- Teilnahme: { interessiert, dabei } pro Termin ----------
+    // Genau diese zwei Felder, ganze Zahlen, nie unter 0.
+    function gueltigeZaehler(d) {
+      return d.keys().hasAll(['interessiert', 'dabei'])
+        && d.keys().hasOnly(['interessiert', 'dabei'])
+        && d.interessiert is int && d.dabei is int
+        && d.interessiert >= 0 && d.dabei >= 0;
+    }
+
+    // Änderung um höchstens 1 nach oben oder unten
+    function hoechstensEins(alt, neu) {
+      return neu - alt >= -1 && neu - alt <= 1;
+    }
+
+    match /teilnahme/{terminId} {
+      allow read: if true;
+
+      // Erster Tipp für einen Termin: nur 0 oder 1, und nur für eigene Formate
+      // (Termin muss existieren, keine externe Veranstaltung)
+      allow create: if gueltigeZaehler(request.resource.data)
+        && request.resource.data.interessiert <= 1
+        && request.resource.data.dabei <= 1
+        && request.resource.data.interessiert + request.resource.data.dabei <= 1
+        && exists(/databases/$(database)/documents/termine/$(terminId))
+        && get(/databases/$(database)/documents/termine/$(terminId)).data.art in ['salsa', 'fiesta', 'kurs'];
+
+      // Jeder Zähler ±1, zusammen auch höchstens ±1
+      // (dazukommen +1, zurücknehmen −1, wechseln −1/+1)
+      allow update: if gueltigeZaehler(request.resource.data)
+        && hoechstensEins(resource.data.interessiert, request.resource.data.interessiert)
+        && hoechstensEins(resource.data.dabei, request.resource.data.dabei)
+        && hoechstensEins(resource.data.interessiert + resource.data.dabei,
+                          request.resource.data.interessiert + request.resource.data.dabei);
+
       allow delete: if istTeam();
     }
 

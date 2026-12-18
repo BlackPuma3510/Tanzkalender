@@ -791,3 +791,124 @@ a, button, summary, .chip, .cal-day, .event-date, img.avatar, .f-art span {
 .fehler-aktionen { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 8px 0 0; }
 .fehler-aktionen .opt { display: inline-block; text-align: center; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .schritt { animation: none !important; } }
+
+/* ---------- Teilnahme: „Interessiert“ und „Bin dabei“ ---------- */
+/* Kräftige Farben je Art – dunkler als die Grundfarbe, damit die Schrift gut lesbar bleibt */
+.type-salsa  { --tn-voll: #c0431c; --tn-auf: #fff; --tn-text: #b23c17; --tn-funke: var(--fiesta); }
+.type-fiesta { --tn-voll: var(--fiesta); --tn-auf: #3a2a00; --tn-text: #7a5600; --tn-funke: var(--accent); }
+.type-kurs   { --tn-voll: #1f7a6f; --tn-auf: #fff; --tn-text: #1b6d63; --tn-funke: var(--fiesta); }
+
+.teilnahme {
+  --tn-grund: color-mix(in srgb, var(--type) 7%, var(--surface));
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--tn-grund);
+  border: 1px solid color-mix(in srgb, var(--type) 25%, var(--border));
+}
+.teilnahme.kurz { --tn-grund: var(--surface); margin-top: 6px; padding: 0; background: none; border: 0; }
+
+/* Nebeneinander, gleich breit – passt es nicht, rutscht ein Knopf in die nächste Zeile (statt Text umzubrechen) */
+.tn-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
+.tn-btn {
+  position: relative;
+  flex: 1 1 0; min-width: max-content; white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; padding: 8px 12px;
+  font: inherit; font-size: 0.95rem; font-weight: 700; line-height: 1.2;
+  border-radius: 999px; border: 2px solid var(--tn-voll);
+  cursor: pointer;
+}
+/* „Interessiert“: leiser Umriss-Knopf */
+.tn-interessiert { background: var(--surface); color: var(--tn-text); }
+.tn-interessiert[aria-pressed="true"] { background: color-mix(in srgb, var(--type) 22%, var(--surface)); }
+/* „Bin dabei“: kräftig in der Farbe der Termin-Art; gewählt mit Ring drumherum */
+.tn-dabei { background: var(--tn-voll); color: var(--tn-auf); box-shadow: 0 3px 10px color-mix(in srgb, var(--type) 35%, transparent); }
+.tn-dabei[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--tn-grund), 0 0 0 5px var(--tn-voll); }
+.teilnahme[aria-busy="true"] .tn-btn { cursor: progress; }
+
+/* Symbol: Stern bzw. Plus – nach dem Tippen ein Häkchen */
+.tn-icon { position: relative; width: 18px; height: 18px; flex-shrink: 0; }
+.tn-ico {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+}
+.tn-interessiert .tn-ico-aus { stroke-width: 2; }
+.tn-ico-an { opacity: 0; stroke-width: 3; }
+.tn-btn[aria-pressed="true"] .tn-ico-an { opacity: 1; }
+.tn-btn[aria-pressed="true"] .tn-ico-aus { opacity: 0; }
+
+/* Antippen: kurzes Hüpfen, Häkchen springt auf, bei „Bin dabei“ ein paar Funken */
+.tn-btn.huepft { animation: tn-huepfen 0.45s cubic-bezier(0.28, 0.84, 0.42, 1.35); }
+.tn-btn.huepft[aria-pressed="true"] .tn-ico-an { animation: tn-haken 0.35s ease-out 0.05s both; }
+@keyframes tn-huepfen {
+  0% { transform: scale(1); }
+  30% { transform: translateY(-3px) scale(1.07); }
+  60% { transform: scale(0.97); }
+  100% { transform: none; }
+}
+@keyframes tn-haken { from { opacity: 0; transform: scale(0.3) rotate(-30deg); } to { opacity: 1; transform: none; } }
+.tn-funken { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.tn-funken i {
+  position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--tn-funke); opacity: 0;
+  animation: tn-funke 0.6s ease-out 0.05s;
+}
+.tn-funken i:nth-child(odd) { background: var(--tn-auf); }
+.tn-funken i:nth-child(1) { --w: 0deg; }   .tn-funken i:nth-child(2) { --w: 60deg; }
+.tn-funken i:nth-child(3) { --w: 120deg; } .tn-funken i:nth-child(4) { --w: 180deg; }
+.tn-funken i:nth-child(5) { --w: 240deg; } .tn-funken i:nth-child(6) { --w: 300deg; }
+@keyframes tn-funke {
+  0% { opacity: 1; transform: rotate(var(--w)) translateY(0) scale(1); }
+  100% { opacity: 0; transform: rotate(var(--w)) translateY(-22px) scale(0.4); }
+}
+
+/* Zahl: kleine Gruppe aus Köpfen neben „23 sind dabei“ */
+.teilnahme .tn-zahl { display: flex; align-items: center; gap: 10px; margin: 10px 0 0; font-size: 0.92rem; line-height: 1.35; }
+.teilnahme.kurz .tn-zahl { margin: 2px 0 0; font-size: 0.85rem; }
+.tn-gruppe { display: inline-flex; flex-shrink: 0; }
+.tn-gruppe i {
+  --farbe: var(--tn-voll);
+  --figur: color-mix(in srgb, var(--tn-auf) 88%, transparent);
+  width: 20px; height: 20px; margin-left: -7px; border-radius: 50%;
+  border: 2px solid var(--tn-grund);
+  /* Kopf und Schultern */
+  background:
+    radial-gradient(circle 3px at 50% 38%, var(--figur) 0 80%, transparent 100%),
+    radial-gradient(ellipse 6.5px 5px at 50% 100%, var(--figur) 0 85%, transparent 100%),
+    var(--farbe);
+}
+.tn-gruppe i:first-child { margin-left: 0; --farbe: color-mix(in srgb, var(--type) 60%, var(--surface)); }
+.tn-gruppe i:nth-child(2) { --farbe: var(--type); }
+.tn-teil, .tn-int { white-space: nowrap; }
+.tn-n { display: inline-block; font-weight: 800; color: var(--tn-text); }
+.tn-int, .tn-punkt { color: var(--muted); }
+.tn-int .tn-n { color: inherit; font-weight: 700; }
+.tn-n.tn-neu { animation: tn-hoch 0.4s cubic-bezier(0.28, 0.84, 0.42, 1.3); }
+@keyframes tn-hoch { from { opacity: 0; transform: translateY(70%); } to { opacity: 1; transform: none; } }
+
+/* Hinweis und Bestätigung teilen sich eine Zeile – nichts springt */
+.teilnahme .tn-fuss { margin: 8px 0 0; font-size: 0.8rem; line-height: 1.4; color: var(--muted); }
+.tn-meldung:empty { display: none; }
+.tn-meldung:not(:empty) + .tn-hinweis { display: none; }
+.tn-meldung { font-weight: 700; color: var(--tn-text); }
+.tn-meldung.fehler { color: var(--accent); }
+.tn-meldung.neu { animation: tk-auftauchen 0.25s ease-out; }
+
+/* Handy: bei „Nächster Termin“ nutzt der Kasten die ganze Breite (unter dem Datum ist Platz) */
+@media (max-width: 700px) {
+  .naechster .teilnahme { margin-left: -68px; }
+}
+
+.tn-btn:active { transform: scale(0.96); }
+@media (hover: hover) and (pointer: fine) {
+  .tn-btn:hover { transform: translateY(-1px); }
+  .tn-interessiert:hover { background: color-mix(in srgb, var(--type) 12%, var(--surface)); }
+  .tn-interessiert[aria-pressed="true"]:hover { background: color-mix(in srgb, var(--type) 26%, var(--surface)); }
+  .tn-dabei:not([aria-pressed="true"]):hover { box-shadow: 0 6px 16px color-mix(in srgb, var(--type) 45%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tn-funken { display: none; }
+  .tn-btn.huepft, .tn-btn.huepft .tn-ico-an, .tn-n.tn-neu, .tn-meldung.neu { animation: none !important; }
+  .tn-btn:hover, .tn-btn:active { transform: none !important; }
+}
