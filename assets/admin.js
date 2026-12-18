@@ -8,6 +8,7 @@
  */
 import { app } from "./firebase.js?v=4";
 import { ausFirestore } from "./daten.js?v=4";
+import * as werKommt from "./wer-kommt.js?v=1";
 import {
   getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
@@ -223,7 +224,7 @@ let abgemeldet = false;
 $("logout").addEventListener("click", () => { abgemeldet = true; signOut(auth); });
 
 onAuthStateChanged(auth, async (nutzer) => {
-  if (!nutzer) { if (!$("login-fehler").textContent.includes("Nutzer-ID")) zeigeLogin(abgemeldet ? "Du bist abgemeldet." : ""); return; }
+  if (!nutzer) { werKommt.stoppen(); if (!$("login-fehler").textContent.includes("Nutzer-ID")) zeigeLogin(abgemeldet ? "Du bist abgemeldet." : ""); return; }
   try {
     const eintrag = await getDoc(doc(db, "team", nutzer.uid));
     if (!eintrag.exists()) {
@@ -255,15 +256,21 @@ function starteAssistent() {
   zeigeModus(modus);
 }
 
-// ---------- Reiter: Assistent / Formular ----------
+// ---------- Reiter: Assistent / Formular / Wer kommt? ----------
 function zeigeModus(modus) {
+  if (!["chat", "formular", "wer"].includes(modus)) modus = "chat";
   document.querySelectorAll(".modus-tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.modus === modus)));
   $("chat-modus").hidden = modus !== "chat";
   $("formular").hidden = modus !== "formular";
+  $("wer-kommt").hidden = modus !== "wer";
   try { localStorage.setItem("tk-modus", modus); } catch (e) { /* ignorieren */ }
   if (modus === "formular") formularLaden();
+  if (modus === "wer") werKommt.zeigen();
 }
 document.querySelectorAll(".modus-tab").forEach((b) => b.addEventListener("click", () => zeigeModus(b.dataset.modus)));
+
+// „Wer kommt?“ (assets/wer-kommt.js) – ohne Termine führt der Knopf direkt zum Formular
+werKommt.einrichten($("wer-kommt"), { neuerTermin: () => zeigeModus("formular") });
 
 // ---------- Chat-Oberfläche ----------
 const chat = $("chat");

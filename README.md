@@ -20,6 +20,7 @@ Statische Webseite (GitHub Pages):
 Ändern und Löschen funktioniert genauso über den Assistenten.
 
 Alternativ gibt es oben den Reiter **📝 Formular**: alles auf einer Seite ausfüllen, mit Live-Vorschau.
+Im Reiter **👥 Wer kommt?** seht ihr, wie viele Leute bei den nächsten Terminen „Bin dabei“ oder „Interessiert“ getippt haben.
 
 **Wiederholungen:** Einmalig, jede Woche, alle 2 Wochen oder jeden Monat am gleichen Wochentag (z. B. „jeden 2. Freitag“), bis zu einem Enddatum (max. 60 Termine). Jeder Termin einer Serie ist ein eigener Eintrag mit gemeinsamer `serie`-ID. Beim Ändern oder Löschen kann man wählen: nur diesen Termin oder diesen und alle folgenden.
 
@@ -46,6 +47,7 @@ Zugang entziehen: Dokument in `team` löschen (oder Konto in Authentication deak
 - Welche Wahl ein Gerät getroffen hat, merkt sich nur der Browser (`tk-teilnahme` im localStorage).
 - **Mindestzahl:** Besucher sehen die Zahlen erst ab 10 × „Bin dabei“. Ändern in `assets/teilnahme.js` (`MINDESTZAHL`, je Art einstellbar).
 - Code: Daten in `assets/teilnahme.js`, Anzeige und Texte in `assets/kalender.js` (Abschnitt „Teilnahme“).
+- **Team-Übersicht „Wer kommt?“:** dritter Reiter im Team-Bereich. Zeigt alle kommenden eigenen Termine mit „dabei“ und „interessiert“ – immer, auch unter der Mindestzahl. Die Zahlen aktualisieren sich live (Firestore `onSnapshot`), neue Termine erscheinen von selbst. Pro Termin steht dabei, ob Besucher die Zahl schon sehen; der Strich im Balken markiert die Mindestzahl. Code: `assets/wer-kommt.js`.
 - Wichtig: Nach Änderungen an `firestore.rules` die Regeln in der Firebase-Konsole neu einfügen und veröffentlichen.
 
 ## Sprachen (Deutsch, Englisch, Spanisch)
