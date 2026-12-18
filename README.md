@@ -28,7 +28,7 @@ Alternativ gibt es oben den Reiter **📝 Formular**: alles auf einer Seite ausf
 Projekt: `tanzkalender-163d7` – https://console.firebase.google.com/project/tanzkalender-163d7
 
 - **Authentication:** Anmeldung per E-Mail/Passwort. Konten werden in der Konsole unter *Authentication → Nutzer* angelegt.
-- **Firestore:** Sammlung `termine` (alle Termine) und `team` (wer Termine bearbeiten darf).
+- **Firestore:** Sammlung `termine` (alle Termine), `teilnahme` (anonyme Zähler „Interessiert“ / „Bin dabei“) und `team` (wer Termine bearbeiten darf).
 - **Sicherheitsregeln:** stehen in `firestore.rules` und werden in der Konsole unter *Firestore → Regeln* eingefügt.
 
 ### Neues Teammitglied freischalten
@@ -38,6 +38,15 @@ Projekt: `tanzkalender-163d7` – https://console.firebase.google.com/project/ta
 3. *Firestore → Daten → Sammlung `team` → Dokument hinzufügen*: Dokument-ID = UID, Feld `name` (string) = Vorname.
 
 Zugang entziehen: Dokument in `team` löschen (oder Konto in Authentication deaktivieren).
+
+## „Interessiert“ und „Bin dabei“
+
+- Bei **Salsa Abend, Fiesta Latina und Tanzkurs** (nicht bei externen Veranstaltungen) gibt es im Termin-Fenster und bei „Nächster Termin“ zwei Knöpfe. Nach Beginn des Termins verschwinden sie.
+- **Anonym:** In Firestore steht pro Termin nur ein Dokument in `teilnahme` (Dokument-ID = Termin-ID) mit zwei Zahlen: `interessiert` und `dabei`. Die Regeln erlauben nur Änderungen um ±1 und nie unter 0.
+- Welche Wahl ein Gerät getroffen hat, merkt sich nur der Browser (`tk-teilnahme` im localStorage).
+- **Mindestzahl:** Besucher sehen die Zahlen erst ab 10 × „Bin dabei“. Ändern in `assets/teilnahme.js` (`MINDESTZAHL`, je Art einstellbar).
+- Code: Daten in `assets/teilnahme.js`, Anzeige und Texte in `assets/kalender.js` (Abschnitt „Teilnahme“).
+- Wichtig: Nach Änderungen an `firestore.rules` die Regeln in der Firebase-Konsole neu einfügen und veröffentlichen.
 
 ## Sprachen (Deutsch, Englisch, Spanisch)
 
