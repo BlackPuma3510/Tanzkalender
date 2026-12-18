@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de" data-seite="404">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Die Fehlerseite kann unter jeder falschen Adresse erscheinen (auch in Unterordnern).
+       Damit Bilder, CSS und Links trotzdem stimmen, gelten alle Pfade ab hier.
+       Beim Umzug auf eine eigene Domain: href="/" eintragen. -->
+  <base href="/Tanzkalender/">
+  <title>Seite nicht gefunden – Tanzkalender Bayreuth und Umgebung</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💃</text></svg>">
+  <link rel="stylesheet" href="assets/style.css?v=16">
+  <script src="assets/i18n.js?v=4"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a class="brand" href="index.html">💃 Tanzkalender Bayreuth<small><span data-lang="de">und Umgebung</span><span data-lang="en">and surroundings</span><span data-lang="es">y alrededores</span></small></a>
+      <ul>
+        <li><a class="navlink" href="index.html"><span data-lang="de">Kalender</span><span data-lang="en">Calendar</span><span data-lang="es">Calendario</span></a></li>
+        <li><a class="navlink" href="angebot.html"><span data-lang="de">Angebot</span><span data-lang="en">What we offer</span><span data-lang="es">Oferta</span></a></li>
+        <li><a class="navlink" href="team.html"><span data-lang="de">Über uns</span><span data-lang="en">About us</span><span data-lang="es">Nosotros</span></a></li>
+        <li><a class="navlink" href="neu.html"><span data-lang="de">Neu hier?</span><span data-lang="en">New here?</span><span data-lang="es">¿Primera vez?</span></a></li>
+      </ul>
+      <div class="sprachen" role="group" aria-label="Sprache / Language / Idioma">
+        <button type="button" class="sprache-btn" data-sprache="de" lang="de" aria-pressed="true">DE</button>
+        <button type="button" class="sprache-btn" data-sprache="en" lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="sprache-btn" data-sprache="es" lang="es" aria-pressed="false">ES</button>
+      </div>
+    </nav>
+    <div class="hero">
+      <p class="fehler-code"><span data-lang="de">Fehler 404</span><span data-lang="en">Error 404</span><span data-lang="es">Error 404</span></p>
+      <h1><span data-lang="de">Hier wird gerade nicht getanzt</span><span data-lang="en">Nobody's dancing here</span><span data-lang="es">Aquí no baila nadie</span></h1>
+      <p><span data-lang="de">Diese Seite gibt es nicht – vielleicht hat sich ein Link vertanzt. Zur Tanzfläche ist es aber nur ein Schritt.</span><span data-lang="en">This page doesn't exist – maybe a link missed a step. The dance floor is just one step away.</span><span data-lang="es">Esta página no existe: quizá un enlace perdió el paso. La pista de baile está a un solo paso.</span></p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card fehler-seite">
+      <!-- Tanzschritte wie in einem Schrittdiagramm: sie führen aus dem Bild hinaus -->
+      <svg class="schritte" viewBox="0 0 340 120" aria-hidden="true" focusable="false">
+        <defs>
+          <!-- rechter Fuß, Zehen zeigen nach oben -->
+          <g id="fuss-r">
+            <path d="M-6,-14 C-12,-10 -11,2 -7,10 C-4,16 -9,24 -6,30 C-3,36 5,36 7,30 C9,24 6,16 8,8 C11,0 12,-12 6,-16 C2,-19 -3,-17 -6,-14 Z"></path>
+            <circle cx="-4" cy="-23" r="4.4"></circle>
+            <circle cx="3" cy="-25" r="3.3"></circle>
+            <circle cx="8.5" cy="-22.5" r="2.9"></circle>
+            <circle cx="12.5" cy="-18.5" r="2.5"></circle>
+            <circle cx="14.5" cy="-13.5" r="2.1"></circle>
+          </g>
+          <!-- linker Fuß = gespiegelter rechter Fuß -->
+          <use id="fuss-l" href="#fuss-r" transform="scale(-1 1)"></use>
+        </defs>
+        <!-- zwei Tanzende: oben Rot (linker Fuß), unten Gold (rechter Fuß) -->
+        <use href="#fuss-l" class="schritt s1" transform="translate(30 42) rotate(84) scale(0.62)"></use>
+        <use href="#fuss-r" class="schritt s2" transform="translate(84 80) rotate(96) scale(0.62)"></use>
+        <use href="#fuss-l" class="schritt s3" transform="translate(138 40) rotate(78) scale(0.62)"></use>
+        <use href="#fuss-r" class="schritt s4" transform="translate(192 78) rotate(104) scale(0.62)"></use>
+        <use href="#fuss-l" class="schritt s5" transform="translate(246 42) rotate(88) scale(0.62)"></use>
+        <use href="#fuss-r" class="schritt s6" transform="translate(300 80) rotate(92) scale(0.62)"></use>
+      </svg>
+
+      <h2><span data-lang="de">Wohin möchtest du?</span><span data-lang="en">Where would you like to go?</span><span data-lang="es">¿A dónde quieres ir?</span></h2>
+      <p class="fehler-aktionen">
+        <a class="opt primaer" href="index.html"><span data-lang="de">Zum Kalender</span><span data-lang="en">Go to the calendar</span><span data-lang="es">Ir al calendario</span></a>
+        <a class="opt" href="neu.html"><span data-lang="de">Neu hier?</span><span data-lang="en">New here?</span><span data-lang="es">¿Primera vez?</span></a>
+        <a class="opt" href="kontakt.html"><span data-lang="de">Kontakt</span><span data-lang="en">Contact</span><span data-lang="es">Contacto</span></a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Tanzkalender Bayreuth <span data-lang="de">und Umgebung</span><span data-lang="en">and surroundings</span><span data-lang="es">y alrededores</span> · Sven, Jessica &amp; Jonny</p>
+    <p class="footer-links"><a class="footer-link" href="kontakt.html"><span data-lang="de">Kontakt</span><span data-lang="en">Contact</span><span data-lang="es">Contacto</span></a> · <a class="footer-link" href="impressum.html"><span data-lang="de">Impressum</span><span data-lang="en">Legal notice</span><span data-lang="es">Aviso legal</span></a> · <a class="footer-link" href="datenschutz.html"><span data-lang="de">Datenschutz</span><span data-lang="en">Privacy</span><span data-lang="es">Privacidad</span></a> · <a class="footer-link" href="team-bereich.html"><span data-lang="de">Team-Bereich</span><span data-lang="en">Team area</span><span data-lang="es">Área del equipo</span></a></p>
+  </footer>
+</body>
+</html>

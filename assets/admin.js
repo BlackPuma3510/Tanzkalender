@@ -15,6 +15,9 @@ import {
   getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, writeBatch, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
+// Ohne diese Zeile zeigt Safari auf dem iPhone beim Antippen keine :active-Zustände
+document.addEventListener("touchstart", () => {}, { passive: true });
+
 const auth = getAuth(app);
 const db = getFirestore(app);
 
