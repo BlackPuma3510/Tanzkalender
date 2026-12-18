@@ -912,3 +912,142 @@ a, button, summary, .chip, .cal-day, .event-date, img.avatar, .f-art span {
   .tn-btn.huepft, .tn-btn.huepft .tn-ico-an, .tn-n.tn-neu, .tn-meldung.neu { animation: none !important; }
   .tn-btn:hover, .tn-btn:active { transform: none !important; }
 }
+
+/* ---------- Team-Bereich: Reiter ---------- */
+.modus-tab { display: inline-flex; align-items: center; justify-content: center; gap: 6px; line-height: 1.3; }
+.modus-tab .tab-icon { line-height: 1; }
+/* Handy: drei Reiter wie eine App-Leiste – Symbol über dem Wort */
+@media (max-width: 520px) {
+  .modus-tabs { border-radius: 18px; }
+  .modus-tab { flex-direction: column; gap: 3px; padding: 8px 4px 7px; border-radius: 14px; font-size: 0.82rem; }
+  .modus-tab .tab-icon { font-size: 1.25rem; }
+}
+
+/* ---------- Team-Bereich: „Wer kommt?“ ---------- */
+.wer-kommt { display: grid; gap: 10px; }
+.wk-kopfzeile { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.wk-kopfzeile h3 { margin: 0; font-size: 1.15rem; }
+.wer-kommt > .f-hinweis { margin-top: -4px; }
+
+/* „Live“-Anzeige: grüner Punkt, der sanft pulsiert */
+.wk-live {
+  display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0;
+  font-size: 0.8rem; font-weight: 700; padding: 3px 10px 3px 9px; border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--muted);
+}
+.wk-live i { position: relative; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.wk-live[data-zustand="live"] { background: #e4f4ec; color: #1d7a4f; }
+.wk-live[data-zustand="live"] i::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: currentColor;
+  animation: wk-puls 2s ease-out infinite;
+}
+@keyframes wk-puls { from { transform: scale(1); opacity: 0.6; } to { transform: scale(2.8); opacity: 0; } }
+.wk-live[data-zustand="offline"] { background: color-mix(in srgb, var(--fiesta) 22%, transparent); color: #7a5600; }
+.wk-live[data-zustand="fehler"] { background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent); }
+
+.wk-meldung {
+  margin: 0; padding: 10px 12px; border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface)); color: var(--accent-dark);
+  font-size: 0.92rem; font-weight: 600;
+}
+
+/* Eine Zeile pro Termin */
+.wk-liste { list-style: none; margin: 0; padding: 0; }
+.wk-termin {
+  --tn-grund: var(--surface);
+  position: relative;
+  display: grid; grid-template-columns: 62px 1fr; gap: 14px;
+  padding: 14px 0; border-bottom: 1px solid var(--border);
+}
+.wk-termin:last-child { border-bottom: 0; }
+.wk-inhalt { min-width: 0; }
+.wk-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.wk-kopf .badge { margin-bottom: 0; }
+.wk-wann { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+.wk-wann.bald { color: var(--accent-dark); }
+.wk-wann.laeuft { color: #1d7a4f; }
+.wk-titel { margin: 4px 0 0; font-size: 1.02rem; line-height: 1.3; overflow-wrap: anywhere; }
+.wk-termin .event-meta { font-size: 0.85rem; overflow-wrap: anywhere; }
+
+/* Der nächste Termin steht in einem eigenen, leicht getönten Kasten */
+.wk-naechster {
+  --tn-grund: color-mix(in srgb, var(--type) 8%, var(--surface));
+  background: var(--tn-grund);
+  border: 1px solid color-mix(in srgb, var(--type) 30%, var(--border));
+  border-radius: 14px; padding: 14px; margin-bottom: 6px;
+}
+.wk-naechster:last-child { border-bottom: 1px solid color-mix(in srgb, var(--type) 30%, var(--border)); }
+.wk-naechster .wk-titel { font-size: 1.15rem; }
+
+/* Zahlen: „Bin dabei“ groß, „Interessiert“ leiser daneben */
+.wk-zahlen { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 8px 0 0; font-size: 0.92rem; line-height: 1.3; }
+.wk-dabei, .wk-int { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.wk-n { display: inline-block; font-weight: 800; }
+.wk-dabei .wk-n { font-size: 1.35rem; color: var(--tn-text); }
+.wk-int { color: var(--muted); }
+.wk-int .wk-n { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+.wk-stern { width: 17px; height: 17px; fill: none; stroke: var(--tn-text); stroke-width: 2; stroke-linejoin: round; }
+.wk-keine { color: var(--muted); font-style: italic; font-size: 0.88rem; }
+.wk-n.wk-neu { animation: tn-hoch 0.45s cubic-bezier(0.28, 0.84, 0.42, 1.3); }
+
+/* Balken zum Vergleichen: kräftig = dabei, hell = interessiert, Strich = ab hier öffentlich */
+.wk-balken { position: relative; height: 8px; margin: 10px 0 0; }
+.wk-spur { position: absolute; inset: 0; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--type) 10%, var(--border)); }
+.wk-spur i {
+  position: absolute; inset: 0; transform-origin: left center;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: wk-wachsen 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.wk-b-int { transform: scaleX(var(--wk-i, 0)); background: color-mix(in srgb, var(--type) 38%, var(--surface)); }
+.wk-b-dabei { transform: scaleX(var(--wk-d, 0)); background: var(--tn-voll); }
+@keyframes wk-wachsen { from { transform: scaleX(0); } }
+.wk-marke {
+  position: absolute; top: -4px; bottom: -4px; left: calc(var(--wk-m, 1) * 100%);
+  width: 2px; margin-left: -1px; border-radius: 2px; background: var(--text); opacity: 0.3;
+}
+.wk-sicht { margin: 8px 0 0; font-size: 0.8rem; line-height: 1.4; color: var(--muted); }
+.wk-sicht.wk-oeffentlich { color: #1d7a4f; }
+.wk-still .wk-balken, .wk-still .wk-sicht { display: none; }
+
+/* Ändert sich eine Zahl, leuchtet die Zeile kurz auf */
+.wk-termin::after {
+  content: ""; position: absolute; inset: 2px -10px; border-radius: 14px; pointer-events: none;
+  background: color-mix(in srgb, var(--type) 20%, transparent); opacity: 0;
+}
+.wk-naechster::after { inset: 0; }
+.wk-termin.wk-blitz::after { animation: wk-blitz 1.4s ease-out; }
+@keyframes wk-blitz { 0% { opacity: 0; } 15% { opacity: 1; } 100% { opacity: 0; } }
+
+.wk-mehr { justify-self: center; text-align: center; }
+
+/* Keine Termine: Discokugel statt leerer Fläche */
+.wk-leer { text-align: center; padding: 18px 8px 8px; }
+.wk-leer-bild { display: inline-block; font-size: 2.6rem; line-height: 1; animation: wk-drehen 8s linear infinite; }
+@keyframes wk-drehen { to { transform: rotate(360deg); } }
+.wk-leer p { margin: 8px auto 14px; max-width: 30em; color: var(--muted); }
+.wk-leer strong { color: var(--text); }
+
+/* Platzhalter beim Laden */
+.wk-skelett { display: grid; grid-template-columns: 62px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.wk-skelett:last-child { border-bottom: 0; }
+.wk-skelett > span:first-child { height: 58px; border-radius: 10px; }
+.wk-skelett > span:last-child { display: grid; gap: 9px; align-content: start; padding-top: 2px; }
+.wk-skelett b { display: block; height: 12px; border-radius: 6px; }
+.wk-skelett b:nth-child(1) { width: 32%; }
+.wk-skelett b:nth-child(2) { width: 72%; }
+.wk-skelett b:nth-child(3) { width: 52%; }
+.wk-skelett > span:first-child, .wk-skelett b {
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  animation: wk-schimmer 0.9s ease-in-out infinite alternate;
+}
+@keyframes wk-schimmer { from { opacity: 0.45; } to { opacity: 1; } }
+
+@media (max-width: 700px) {
+  .wk-termin, .wk-skelett { grid-template-columns: 54px 1fr; gap: 12px; }
+  .wk-naechster { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wk-live i::after, .wk-termin::after { display: none; }
+  .wk-leer-bild, .wk-spur i, .wk-n.wk-neu, .wk-skelett > span:first-child, .wk-skelett b { animation: none !important; }
+  .wk-spur i { transition: none !important; }
+}

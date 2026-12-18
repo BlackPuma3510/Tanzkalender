@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Team-Bereich – Tanzkalender Bayreuth und Umgebung</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💃</text></svg>">
-  <link rel="stylesheet" href="assets/style.css?v=17">
+  <link rel="stylesheet" href="assets/style.css?v=18">
 </head>
 <body>
   <header class="site-header">
@@ -21,7 +21,7 @@
     </nav>
     <div class="hero">
       <h1>Team-Bereich</h1>
-      <p>Termine eintragen, ändern und löschen – Änderungen sind sofort für alle sichtbar.</p>
+      <p>Termine eintragen, ändern und löschen – und sehen, wer kommt. Änderungen sind sofort für alle sichtbar.</p>
     </div>
   </header>
 
@@ -48,17 +48,35 @@
         <h2>Termine verwalten</h2>
         <span>Angemeldet als <strong id="wer"></strong> · <button class="link" type="button" id="logout">Abmelden</button></span>
       </div>
-      <div class="modus-tabs" role="tablist" aria-label="Eingabeart">
-        <button type="button" class="modus-tab" role="tab" data-modus="chat" aria-selected="true">💬 Assistent</button>
-        <button type="button" class="modus-tab" role="tab" data-modus="formular" aria-selected="false">📝 Formular</button>
+      <div class="modus-tabs" role="tablist" aria-label="Ansicht">
+        <button type="button" class="modus-tab" role="tab" data-modus="chat" aria-selected="true" aria-controls="chat-modus"><span class="tab-icon" aria-hidden="true">💬</span><span>Assistent</span></button>
+        <button type="button" class="modus-tab" role="tab" data-modus="formular" aria-selected="false" aria-controls="formular"><span class="tab-icon" aria-hidden="true">📝</span><span>Formular</span></button>
+        <button type="button" class="modus-tab" role="tab" data-modus="wer" aria-selected="false" aria-controls="wer-kommt"><span class="tab-icon" aria-hidden="true">👥</span><span>Wer kommt?</span></button>
       </div>
 
-      <div id="chat-modus">
+      <section id="wer-kommt" class="wer-kommt" role="tabpanel" aria-labelledby="wk-titel" hidden>
+        <div class="wk-kopfzeile">
+          <h3 id="wk-titel">Wer kommt?</h3>
+          <span class="wk-live" id="wk-live" data-zustand="verbinde"><i aria-hidden="true"></i><span>Verbinde …</span></span>
+        </div>
+        <p class="f-hinweis" id="wk-info"></p>
+        <p class="wk-meldung" id="wk-meldung" role="alert" hidden></p>
+        <ol class="wk-liste" id="wk-liste"></ol>
+        <div class="wk-leer" id="wk-leer" hidden>
+          <span class="wk-leer-bild" aria-hidden="true">🪩</span>
+          <p><strong>Gerade ist kein eigener Termin geplant.</strong><br>
+            Sobald ihr einen Salsa Abend, eine Fiesta Latina oder einen Tanzkurs eintragt, seht ihr hier, wer kommt.</p>
+          <button type="button" class="opt primaer" id="wk-neu">➕ Termin eintragen</button>
+        </div>
+        <button type="button" class="opt leise wk-mehr" id="wk-mehr" aria-controls="wk-liste" hidden></button>
+      </section>
+
+      <div id="chat-modus" role="tabpanel">
         <div class="chat" id="chat" aria-live="polite"></div>
         <div class="eingabe" id="eingabe"></div>
       </div>
 
-      <form id="formular" class="formular" hidden novalidate>
+      <form id="formular" class="formular" role="tabpanel" hidden novalidate>
         <div class="f-gruppe">
           <label for="f-bearbeiten">Neuer Termin oder bestehenden bearbeiten?</label>
           <select id="f-bearbeiten" class="feld"><option value="">➕ Neuer Termin</option></select>
@@ -167,6 +185,6 @@
     <p>© 2026 Tanzkalender Bayreuth und Umgebung · Sven, Jessica &amp; Jonny</p>
     <p class="footer-links"><a class="footer-link" href="kontakt.html">Kontakt</a> · <a class="footer-link" href="impressum.html">Impressum</a> · <a class="footer-link" href="datenschutz.html">Datenschutz</a> · <a class="footer-link" href="team-bereich.html">Team-Bereich</a></p>
   </footer>
-  <script type="module" src="assets/admin.js?v=9"></script>
+  <script type="module" src="assets/admin.js?v=10"></script>
 </body>
 </html>

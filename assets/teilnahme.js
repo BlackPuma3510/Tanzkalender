@@ -8,7 +8,7 @@
 //   getroffen hat – damit sie angezeigt und nicht doppelt gezählt wird.
 import { app } from "./firebase.js?v=4";
 import {
-  getFirestore, collection, doc, getDocs, setDoc, increment, query, where, documentId
+  getFirestore, collection, doc, getDocs, setDoc, increment, query, where, documentId, onSnapshot
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 // Ab wie vielen „Bin dabei“ sehen Besucher die Zahlen? (Das Team sieht sie immer.)
@@ -37,6 +37,32 @@ export async function ladeZahlen(ids) {
     ergebnis.set(d.id, { interessiert: zahl(daten.interessiert), dabei: zahl(daten.dabei) });
   }));
   return ergebnis;
+}
+
+// Für den Team-Bereich: Zahlen laufend beobachten. Tippt jemand auf der Seite,
+// wird melde(zahlen) sofort mit dem neuen Stand aufgerufen (zahlen: Map Termin-ID → Zahlen).
+// Gibt eine Funktion zurück, die das Beobachten beendet.
+export function beobachteZahlen(ids, melde, fehler) {
+  const liste = [...new Set(ids)].filter(Boolean);
+  const ergebnis = new Map(liste.map((id) => [id, { interessiert: 0, dabei: 0 }]));
+  const pakete = [];
+  for (let i = 0; i < liste.length; i += 30) pakete.push(liste.slice(i, i + 30));
+  if (!pakete.length) { melde(new Map()); return () => {}; }
+  const angekommen = new Set(); // erst melden, wenn alle Pakete einmal da waren
+  const stopps = pakete.map((teil, nr) => onSnapshot(
+    query(collection(db, SAMMLUNG), where(documentId(), "in", teil)),
+    (snap) => {
+      teil.forEach((id) => ergebnis.set(id, { interessiert: 0, dabei: 0 })); // gelöscht = wieder 0
+      snap.forEach((d) => {
+        const daten = d.data() || {};
+        ergebnis.set(d.id, { interessiert: zahl(daten.interessiert), dabei: zahl(daten.dabei) });
+      });
+      angekommen.add(nr);
+      if (angekommen.size === pakete.length) melde(new Map(ergebnis));
+    },
+    (e) => { if (fehler) fehler(e); }
+  ));
+  return () => stopps.forEach((stopp) => stopp());
 }
 
 // Zähler ändern, z. B. { interessiert: -1, dabei: 1 } beim Wechseln.

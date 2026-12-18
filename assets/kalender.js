@@ -469,7 +469,7 @@
     const neu = ids.filter((id) => !tnAngefragt.has(id));
     if (!neu.length) return;
     neu.forEach((id) => tnAngefragt.add(id));
-    if (!tnModul) tnModul = import("./teilnahme.js?v=1").catch((e) => { tnModul = null; throw e; });
+    if (!tnModul) tnModul = import("./teilnahme.js?v=2").catch((e) => { tnModul = null; throw e; });
     tnModul
       .then((m) => { tn = m; return m.ladeZahlen(neu); })
       .then((zahlen) => zahlen.forEach((z, id) => {
