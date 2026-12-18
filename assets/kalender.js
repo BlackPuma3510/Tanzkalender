@@ -16,6 +16,7 @@
       ab: "ab ",
       vorbei: "vorbei", vorbeiMonat: "Diesen Monat schon vorbei",
       leer: "Aktuell sind keine kommenden Termine eingetragen.",
+      weitereBald: "Weitere Termine folgen bald.",
       fehler: "Die Termine konnten gerade nicht geladen werden. Bitte lade die Seite neu.",
       awJa: "Awareness-Team vor Ort", awNein: "Kein Awareness-Team",
       seite: "Zur Seite der Veranstaltung", ics: "In Kalender speichern", google: "Google Kalender",
@@ -34,6 +35,7 @@
       ab: "from ",
       vorbei: "past", vorbeiMonat: "Earlier this month",
       leer: "There are no upcoming events at the moment.",
+      weitereBald: "More events coming soon.",
       fehler: "The events could not be loaded. Please reload the page.",
       awJa: "Awareness team on site", awNein: "No awareness team",
       seite: "Event website", ics: "Add to calendar", google: "Google Calendar",
@@ -52,6 +54,7 @@
       ab: "desde las ",
       vorbei: "pasado", vorbeiMonat: "Ya pasados este mes",
       leer: "Por ahora no hay próximos eventos.",
+      weitereBald: "Pronto habrá más eventos.",
       fehler: "No se pudieron cargar los eventos. Vuelve a cargar la página.",
       awJa: "Equipo de awareness presente", awNein: "Sin equipo de awareness",
       seite: "Web del evento", ics: "Añadir al calendario", google: "Google Calendar",
@@ -257,11 +260,15 @@
 
   // ---------- Liste: kommende Termine + diesen Monat schon vorbei ----------
   function renderListe() {
-    const kommend = termine.filter((t) => aktiv.has(t.art) && t.date >= heute);
+    // Der nächste Termin steht schon ganz oben – hier nicht noch einmal zeigen
+    const oben = naechsterBox && !naechsterBox.hidden ? termine.find((x) => x.date >= heute) : null;
+    const kommend = termine.filter((t) => aktiv.has(t.art) && t.date >= heute && t !== oben);
     const monatsAnfang = new Date(heute.getFullYear(), heute.getMonth(), 1);
     const vorbei = termine.filter((t) => aktiv.has(t.art) && t.date < heute && t.date >= monatsAnfang);
     let html = kommend.map(terminZeile).join("");
-    if (!kommend.length) {
+    if (!kommend.length && oben) {
+      html = `<li class="empty">${esc(T().weitereBald)}</li>`;
+    } else if (!kommend.length) {
       html = ladeFehler
         ? `<li class="empty">${esc(T().fehler)}</li>`
         : `<li class="empty">${esc(T().leer)}</li>`;

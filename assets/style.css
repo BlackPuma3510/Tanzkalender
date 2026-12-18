@@ -705,3 +705,10 @@ fieldset.f-gruppe.fehlt .f-art span { border-color: var(--accent); }
 .kontakt .f-meldung:empty { display: none; }
 .k-falle { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .kontakt-mail { margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--border); }
+
+/* ---------- Startseite am Handy: erst die Termine, dann der Kalender ---------- */
+@media (max-width: 700px) {
+  main.startseite { display: flex; flex-direction: column; }
+  main.startseite .termine-karte { order: 1; }
+  main.startseite .kalender-karte { order: 2; }
+}
