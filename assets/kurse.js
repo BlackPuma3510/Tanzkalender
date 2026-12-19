@@ -25,7 +25,7 @@
       abende: (n) => (n === 1 ? "1 Abend" : `${n} Abende`),
       laedt: "Kurse werden geladen …", liste: "Kommende Tanzkurse",
       leerTitel: "Der nächste Kurs ist in Planung",
-      leerText: 'Tipp beim <a href="index.html">nächsten Salsa Abend</a> auf „Interessiert“ – oder schreib Jessica, dann erfährst du als Erste:r vom neuen Kurs.',
+      leerText: "Sobald der Kurs hier steht, kannst du auf „Interessiert“ tippen – oder schreib Jessica schon jetzt, dann erfährst du als Erste:r, wann es losgeht.",
       fehler: 'Die Kurstermine konnten gerade nicht geladen werden. Im <a href="index.html">Kalender</a> findest du alle Termine – oder frag direkt bei Jessica nach.'
     },
     en: {
@@ -41,7 +41,7 @@
       abende: (n) => (n === 1 ? "1 session" : `${n} sessions`),
       laedt: "Loading classes …", liste: "Upcoming dance classes",
       leerTitel: "The next class is being planned",
-      leerText: 'Tap “Interested” at the <a href="index.html">next Salsa Night</a> – or write to Jessica and be the first to hear about the new class.',
+      leerText: "As soon as the class is listed here, you can tap “Interested” – or write to Jessica now and be the first to know when it starts.",
       fehler: 'The class dates could not be loaded right now. You will find all events in the <a href="index.html">calendar</a> – or just ask Jessica.'
     },
     es: {
@@ -57,7 +57,7 @@
       abende: (n) => (n === 1 ? "1 clase" : `${n} clases`),
       laedt: "Cargando cursos …", liste: "Próximos cursos de baile",
       leerTitel: "Estamos preparando el próximo curso",
-      leerText: 'Toca «Me interesa» en la <a href="index.html">próxima Noche de Salsa</a>, o escribe a Jessica y serás de los primeros en enterarte del nuevo curso.',
+      leerText: "En cuanto el curso aparezca aquí, podrás tocar «Me interesa», o escribe ya a Jessica y serás de los primeros en saber cuándo empieza.",
       fehler: 'No se pudieron cargar las fechas de los cursos. En el <a href="index.html">calendario</a> encontrarás todos los eventos, o pregúntale directamente a Jessica.'
     }
   };
