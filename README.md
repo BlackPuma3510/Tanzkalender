@@ -3,7 +3,7 @@
 Statische Webseite (GitHub Pages):
 
 - `index.html` – **Kalender** mit Monatsansicht, Filter und Liste der nächsten Termine (inkl. Ablaufplan)
-- `angebot.html` – **Angebot**: Salsa Abend, Fiesta Latina, Tanzkurs, Externe Veranstaltungen
+- `angebot.html` – **Angebot**: Salsa Abend, Fiesta Latina, Tanzkurs (mit allen kommenden Kursen und Kontakt zu Jessica), Externe Veranstaltungen
 - `team.html` – **Über uns**: Sven, Jessica und Jonny
 - `neu.html` – **Neu hier?**: Fragen und Antworten für alle, die zum ersten Mal kommen (Ort, Eintritt, Auffordern, Alter …)
 - `kontakt.html` – **Kontakt**: Kontaktformular (über Form.taxi, Nachrichten kommen in tanzkalender@outlook.de an). Der Formular-Code steht im `action`-Link des Formulars.
@@ -21,6 +21,8 @@ Statische Webseite (GitHub Pages):
 
 Alternativ gibt es oben den Reiter **📝 Formular**: alles auf einer Seite ausfüllen, mit Live-Vorschau.
 Im Reiter **👥 Wer kommt?** seht ihr, wie viele Leute bei den nächsten Terminen „Bin dabei“ oder „Interessiert“ getippt haben.
+
+**Tanzkurse:** Als Art „Tanzkurs“ eintragen. Dann gibt es zusätzlich (freiwillig) **Niveau** (z. B. Einsteiger) und **Anzahl Abende**; der Preis heißt dann „Kurspreis“. Mehrere Kursabende am besten als **Serie** eintragen (z. B. jede Woche) – auf der Seite „Angebot“ erscheint der Kurs dann als **eine** Karte mit Start, Niveau, Abenden, Preis, allen Terminen und den Knöpfen „Interessiert“ / „Bin dabei“ (gezählt beim ersten Abend). Ohne Angabe bei „Anzahl Abende“ zählt die Seite die Termine der Serie. Ist kein Kurs eingetragen, steht dort ein Hinweis „Der nächste Kurs ist in Planung“. Der Knopf „Kontakt zu Jessica“ führt zur Kontaktseite ihrer Tanzschule (https://www.dance-with-jessi.de/kontakt/) – die Adresse steht in `angebot.html` und für die Kurs-Termine im Kalender in `assets/kalender.js` (`KURS_KONTAKT`).
 
 **Wiederholungen:** Einmalig, jede Woche, alle 2 Wochen oder jeden Monat am gleichen Wochentag (z. B. „jeden 2. Freitag“), bis zu einem Enddatum (max. 60 Termine). Jeder Termin einer Serie ist ein eigener Eintrag mit gemeinsamer `serie`-ID. Beim Ändern oder Löschen kann man wählen: nur diesen Termin oder diesen und alle folgenden.
 
@@ -46,7 +48,7 @@ Zugang entziehen: Dokument in `team` löschen (oder Konto in Authentication deak
 - **Anonym:** In Firestore steht pro Termin nur ein Dokument in `teilnahme` (Dokument-ID = Termin-ID) mit zwei Zahlen: `interessiert` und `dabei`. Die Regeln erlauben nur Änderungen um ±1 und nie unter 0.
 - Welche Wahl ein Gerät getroffen hat, merkt sich nur der Browser (`tk-teilnahme` im localStorage).
 - **Mindestzahl:** Besucher sehen die Zahlen erst ab 10 × „Bin dabei“. Ändern in `assets/teilnahme.js` (`MINDESTZAHL`, je Art einstellbar).
-- Code: Daten in `assets/teilnahme.js`, Anzeige und Texte in `assets/kalender.js` (Abschnitt „Teilnahme“).
+- Code: Daten in `assets/teilnahme.js`, Knöpfe, Zahlen und Texte in `assets/teilnahme-knoepfe.js` (gemeinsam für Kalender und „Angebot“).
 - **Team-Übersicht „Wer kommt?“:** dritter Reiter im Team-Bereich. Zeigt alle kommenden eigenen Termine mit „dabei“ und „interessiert“ – immer, auch unter der Mindestzahl. Die Zahlen aktualisieren sich live (Firestore `onSnapshot`), neue Termine erscheinen von selbst. Pro Termin steht dabei, ob Besucher die Zahl schon sehen; der Strich im Balken markiert die Mindestzahl. Code: `assets/wer-kommt.js`.
 - Wichtig: Nach Änderungen an `firestore.rules` die Regeln in der Firebase-Konsole neu einfügen und veröffentlichen.
 
@@ -55,7 +57,8 @@ Zugang entziehen: Dokument in `team` löschen (oder Konto in Authentication deak
 - Oben rechts im Menü: **DE · EN · ES**. Die Wahl wird gemerkt; ohne Wahl gilt die Sprache des Geräts.
 - Link direkt in einer Sprache: `?lang=en` bzw. `?lang=es` anhängen, z. B. `index.html?lang=es`.
 - Texte stehen in den HTML-Dateien nebeneinander: `<span data-lang="de">…</span><span data-lang="en">…</span><span data-lang="es">…</span>` – bei Textänderungen bitte alle drei anpassen.
-- Kalender-Texte (Monate, Knöpfe, Standard-Ablauf) stehen in `assets/kalender.js` unter `TEXTE` und `UEBERSETZUNG`.
+- Kalender-Texte (Monate, Knöpfe, Standard-Ablauf) stehen in `assets/kalender.js` unter `TEXTE` und `UEBERSETZUNG`, die Texte der Tanzkurse auf „Angebot“ in `assets/kurse.js`, die Texte der Knöpfe „Interessiert“ / „Bin dabei“ in `assets/teilnahme-knoepfe.js`.
+- Die Niveau-Vorschläge (Einsteiger, Mittelstufe, Fortgeschrittene, Alle Niveaus) werden auf der Seite automatisch übersetzt; frei eingegebene Niveaus erscheinen so, wie das Team sie schreibt.
 - Frei eingegebene Termintexte (Titel, Beschreibung) erscheinen so, wie das Team sie schreibt.
 - Impressum und Datenschutz sind rechtlich auf Deutsch; in EN/ES steht ein Hinweis dazu. Der Team-Bereich bleibt auf Deutsch.
 

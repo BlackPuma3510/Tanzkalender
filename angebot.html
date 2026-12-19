@@ -17,7 +17,7 @@
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💃</text></svg>">
-  <link rel="stylesheet" href="assets/style.css?v=18">
+  <link rel="stylesheet" href="assets/style.css?v=19">
   <script src="assets/i18n.js?v=4"></script>
 </head>
 <body>
@@ -78,12 +78,22 @@
         <p class="facts">🕘 <span data-lang="de">meist ab 21:00 Uhr</span><span data-lang="en">usually from 9 pm</span><span data-lang="es">normalmente desde las 21:00</span> · 📍 Bayreuth</p>
       </article>
 
-      <article class="card offer type-kurs">
+      <article class="card offer type-kurs" id="tanzkurse">
         <div class="icon" aria-hidden="true">👣</div>
         <h2><span data-lang="de">Tanzkurs</span><span data-lang="en">Dance classes</span><span data-lang="es">Clases de baile</span></h2>
-        <div class="soon">
-          <strong>Coming soon</strong>
-          <span data-lang="de">Unsere Tanzkurse sind in Planung – bald findest du hier alle Infos.</span><span data-lang="en">Our dance classes are being planned – you will find all the details here soon.</span><span data-lang="es">Nuestras clases de baile están en preparación – pronto encontrarás aquí toda la información.</span>
+        <p><span data-lang="de">Schritt für Schritt tanzen lernen: Jessica leitet unsere Tanzkurse – mit viel Geduld für Einsteiger:innen und neuen Figuren für alle, die schon tanzen.</span><span data-lang="en">Learn to dance step by step: Jessica leads our dance classes – with lots of patience for beginners and new figures for everyone who already dances.</span><span data-lang="es">Aprende a bailar paso a paso: Jessica dirige nuestras clases de baile, con mucha paciencia para principiantes y figuras nuevas para quienes ya bailan.</span></p>
+
+        <!-- Kurse kommen aus dem Team-Bereich (Art „Tanzkurs“) – gefüllt von assets/kurse.js -->
+        <ul class="kurs-liste" id="kurs-liste" aria-live="polite"></ul>
+
+        <div class="kurs-kontakt">
+          <img class="kurs-kontakt-foto" src="assets/jessica.jpg" alt="" width="56" height="56" loading="lazy">
+          <div>
+            <p><strong><span data-lang="de">Lust auf einen Kurs oder Fragen dazu?</span><span data-lang="en">Fancy a class or have questions?</span><span data-lang="es">¿Te apetece un curso o tienes preguntas?</span></strong><br>
+              <span data-lang="de">Schreib Jessica direkt – sie freut sich auf deine Nachricht.</span><span data-lang="en">Write to Jessica directly – she’s looking forward to hearing from you.</span><span data-lang="es">Escribe directamente a Jessica: le encantará recibir tu mensaje.</span></p>
+            <a class="kurs-kontakt-btn" href="https://www.dance-with-jessi.de/kontakt/" target="_blank" rel="noopener"><span aria-hidden="true">✉️</span> <span data-lang="de">Kontakt zu Jessica</span><span data-lang="en">Contact Jessica</span><span data-lang="es">Contactar con Jessica</span> <span class="kurs-kontakt-pfeil" aria-hidden="true">↗</span></a>
+            <p class="kurs-kontakt-hinweis"><span data-lang="de">Öffnet die Kontaktseite ihrer Tanzschule „Dance with Jessi“.</span><span data-lang="en">Opens the contact page of her dance school “Dance with Jessi”.</span><span data-lang="es">Abre la página de contacto de su escuela de baile «Dance with Jessi».</span></p>
+          </div>
         </div>
       </article>
 
@@ -107,5 +117,7 @@
     <p>© 2026 Tanzkalender Bayreuth <span data-lang="de">und Umgebung</span><span data-lang="en">and surroundings</span><span data-lang="es">y alrededores</span> · Sven, Jessica &amp; Jonny</p>
     <p class="footer-links"><a class="footer-link" href="kontakt.html"><span data-lang="de">Kontakt</span><span data-lang="en">Contact</span><span data-lang="es">Contacto</span></a> · <a class="footer-link" href="impressum.html"><span data-lang="de">Impressum</span><span data-lang="en">Legal notice</span><span data-lang="es">Aviso legal</span></a> · <a class="footer-link" href="datenschutz.html"><span data-lang="de">Datenschutz</span><span data-lang="en">Privacy</span><span data-lang="es">Privacidad</span></a> · <a class="footer-link" href="team-bereich.html"><span data-lang="de">Team-Bereich</span><span data-lang="en">Team area</span><span data-lang="es">Área del equipo</span></a></p>
   </footer>
+  <script src="assets/teilnahme-knoepfe.js?v=1"></script>
+  <script src="assets/kurse.js?v=1"></script>
 </body>
 </html>

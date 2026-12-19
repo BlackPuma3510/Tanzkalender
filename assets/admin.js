@@ -39,6 +39,11 @@ const ABLAUF_STANDARD = [
 
 const TAGE_KURZ = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 
+// Tanzkurse: Vorschläge fürs Niveau (diese werden auf der Seite auch übersetzt – EN/ES)
+const NIVEAUS = ["Einsteiger", "Mittelstufe", "Fortgeschrittene", "Alle Niveaus"];
+const MAX_ABENDE = 60;
+const abendeOk = (n) => Number.isInteger(n) && n >= 1 && n <= MAX_ABENDE;
+
 // ---------- Hilfsfunktionen ----------
 const $ = (id) => document.getElementById(id);
 const pad = (n) => String(n).padStart(2, "0");
@@ -116,10 +121,12 @@ function linkNormal(u) {
 const serieKurz = (daten) => daten.slice(0, 4).map(datumKurz).join(", ") + (daten.length > 4 ? " …" : "");
 
 // ---------- Datenbank ----------
+let zuletztGeladen = []; // für die Vorschau (z. B. wie viele Termine eine Kurs-Serie hat)
 async function ladeDaten() {
   const snap = await getDocs(collection(db, "termine"));
   const termine = snap.docs.map((d) => ausFirestore(d.id, d.data()))
     .sort((a, b) => (a.datum + (a.beginn || "")).localeCompare(b.datum + (b.beginn || "")));
+  zuletztGeladen = termine;
   return { termine, ablaufStandard: ABLAUF_STANDARD };
 }
 
@@ -132,8 +139,23 @@ async function inPaketen(eintraege, schreibe) {
   }
 }
 
+// Fehlen in Firebase noch die neuen Regeln für die Kurs-Felder, gibt es eine klare Meldung
+async function mitKursHinweis(t, aufgabe) {
+  try {
+    return await aufgabe();
+  } catch (e) {
+    if (e && /permission-denied/.test(e.code || "") && t.art === "kurs" && (t.niveau || t.abende)) {
+      const f = new Error("Kurs-Felder ohne passende Regeln");
+      f.code = "kurs-regeln";
+      throw f;
+    }
+    throw e;
+  }
+}
+
 // Speichert einen neuen Termin – bei Wiederholung als Serie (ein Eintrag pro Datum)
-async function speichereNeu(t) {
+const speichereNeu = (t) => mitKursHinweis(t, () => speichereNeuOhneHinweis(t));
+async function speichereNeuOhneHinweis(t) {
   const daten = t.wiederholung ? serienDaten(t.datum, t.wiederholung.regel, t.wiederholung.bis) : [t.datum];
   if (daten.length === 1) {
     await addDoc(collection(db, "termine"), zuFirestore({ ...t, datum: daten[0] }));
@@ -149,7 +171,9 @@ const betroffeneTermine = (original, umfang, alle) => umfang === "folgende" && o
   ? alle.filter((x) => x.serie === original.serie && x.datum >= original.datum)
   : [original];
 
-async function speichereAenderung(original, t, umfang, alle) {
+const speichereAenderung = (original, t, umfang, alle) =>
+  mitKursHinweis(t, () => speichereAenderungOhneHinweis(original, t, umfang, alle));
+async function speichereAenderungOhneHinweis(original, t, umfang, alle) {
   const liste = betroffeneTermine(original, umfang, alle);
   if (liste.length === 1) {
     await setDoc(doc(db, "termine", original.id), zuFirestore({ ...t, serie: original.serie }));
@@ -174,6 +198,11 @@ function zuFirestore(t) {
   if (t.awareness === true || t.awareness === false) d.awareness = t.awareness;
   if (t.link) d.link = t.link;
   if (t.serie) d.serie = t.serie;
+  // Nur bei Tanzkursen: Niveau und Anzahl Abende
+  if (t.art === "kurs") {
+    if (t.niveau) d.niveau = String(t.niveau).slice(0, 60);
+    if (abendeOk(t.abende)) d.abende = t.abende;
+  }
   d.geaendertVon = name;
   d.geaendertAm = serverTimestamp();
   return d;
@@ -370,14 +399,31 @@ function frage(text, { feld = null, wert = "", knoepfe = [], platzhalter = "", p
   });
 }
 
+// Anzahl der Termine einer (geplanten oder bestehenden) Serie – 0, wenn keine Serie
+function serienAnzahl(t, alle) {
+  if (t.wiederholung) return serienDaten(t.datum, t.wiederholung.regel, t.wiederholung.bis).length;
+  if (t.serie && alle) return alle.filter((x) => x.serie === t.serie).length;
+  return 0;
+}
+
+function kursChips(t) {
+  if (t.art !== "kurs") return "";
+  const chips = [];
+  if (t.niveau) chips.push(`<span class="info-chip">🎓 ${esc(t.niveau)}</span>`);
+  const n = abendeOk(t.abende) ? t.abende : serienAnzahl(t, zuletztGeladen);
+  if (n > 1 || abendeOk(t.abende)) chips.push(`<span class="info-chip">🗓️ ${n} ${n === 1 ? "Abend" : "Abende"}</span>`);
+  return chips.join("");
+}
+
 function vorschau(t) {
   const art = ARTEN[t.art] || { name: t.art };
+  const kurs = kursChips(t);
   return `
     <div class="vorschau type-${esc(t.art)}">
       <span class="badge">${esc(art.name)}</span>
       <h3>${t.link ? `<a class="titel-link" href="${esc(t.link)}" target="_blank" rel="noopener">${esc(t.titel)} ↗</a>` : esc(t.titel)}</h3>
       <div class="event-meta">${esc(datumLang(t.datum))} · ${t.ende ? esc(t.beginn) + "–" + esc(t.ende) : "ab " + esc(t.beginn)} Uhr · ${esc(t.ort)}</div>
-      ${t.preis || t.awareness === true || t.awareness === false ? `<div class="info-chips">${t.preis ? `<span class="info-chip">💶 ${esc(t.preis)}</span>` : ""}${t.awareness === true ? '<span class="info-chip awareness">💜 Awareness-Team vor Ort</span>' : t.awareness === false ? '<span class="info-chip">Kein Awareness-Team</span>' : ""}</div>` : ""}
+      ${kurs || t.preis || t.awareness === true || t.awareness === false ? `<div class="info-chips">${kurs}${t.preis ? `<span class="info-chip">💶 ${esc(t.preis)}</span>` : ""}${t.awareness === true ? '<span class="info-chip awareness">💜 Awareness-Team vor Ort</span>' : t.awareness === false ? '<span class="info-chip">Kein Awareness-Team</span>' : ""}</div>` : ""}
       ${t.ablauf && t.ablauf.length ? `<ul class="ablauf">${t.ablauf.map(([z, w]) =>
         `<li><span class="zeit">${esc(z)}</span><span>${esc(w)}</span></li>`).join("")}</ul>` : ""}
       ${t.beschreibung ? `<p>${esc(t.beschreibung)}</p>` : ""}
@@ -401,6 +447,8 @@ function ablaufAusText(text) {
 
 function fehlerMeldung(e) {
   const c = (e && e.code) || "";
+  if (c === "kurs-regeln") return "Speichern ging nicht: Für die neuen Kurs-Felder (Niveau, Anzahl Abende) fehlen in Firebase noch die neuen Sicherheitsregeln. "
+    + "Bitte firestore.rules in der Firebase-Konsole einfügen – oder die Kurs-Felder vorerst leer lassen.";
   if (/permission-denied/.test(c)) return "Keine Berechtigung zum Speichern. Ist dein Konto im Team freigeschaltet?";
   if (/unauthenticated/.test(c)) return "Du bist nicht mehr angemeldet. Bitte lade die Seite neu.";
   if (/not-found/.test(c)) return "Der Termin existiert nicht mehr – vielleicht hat ihn jemand gelöscht.";
@@ -525,10 +573,35 @@ async function terminAbfragen(alt, daten, opts = {}) {
   });
   if (beschreibung) t.beschreibung = beschreibung;
 
-  const preis = await frage("Was kostet der Eintritt?", {
+  if (t.art === "kurs") {
+    const niveau = await frage("Für welches Niveau ist der Kurs?", {
+      feld: "text", wert: alt && alt.niveau ? alt.niveau : "", pflicht: false, platzhalter: "z. B. Einsteiger",
+      knoepfe: NIVEAUS.map((n) => ({ label: (alt && alt.niveau === n ? "✓ " : "") + n, wert: n, anzeige: n }))
+        .concat([{ label: "Keine Angabe", wert: "", anzeige: "Keine Angabe" }])
+    });
+    if (niveau) t.niveau = niveau.slice(0, 60);
+
+    const serie = serienAnzahl({ ...t, serie: alt && alt.serie }, daten.termine);
+    for (;;) {
+      const knoepfe = serie > 1 ? [{ label: `${serie} – wie die Serie`, wert: String(serie), anzeige: `${serie} Abende` }] : [];
+      knoepfe.push({ label: "Keine Angabe", wert: "", anzeige: "Keine Angabe" });
+      const antwort = await frage("Wie viele Abende hat der Kurs?", {
+        feld: "number", wert: alt && abendeOk(alt.abende) ? String(alt.abende) : "", pflicht: false, platzhalter: "z. B. 6", knoepfe
+      });
+      if (!antwort) break;
+      const n = Number(antwort);
+      if (abendeOk(n)) { t.abende = n; break; }
+      bot(`Bitte eine ganze Zahl von 1 bis ${MAX_ABENDE} eingeben – oder „Keine Angabe“ antippen.`);
+    }
+  }
+
+  const istKurs = t.art === "kurs";
+  const preis = await frage(istKurs ? "Was kostet der Kurs?" : "Was kostet der Eintritt?", {
     feld: "text", wert: alt && alt.preis ? alt.preis : "", pflicht: false,
-    platzhalter: "z. B. 10 €, ermäßigt 8 €",
-    knoepfe: [{ label: "Eintritt frei", wert: "Eintritt frei" }, { label: "Keine Angabe", wert: "" }]
+    platzhalter: istKurs ? "z. B. 120 € für 6 Abende" : "z. B. 10 €, ermäßigt 8 €",
+    knoepfe: istKurs
+      ? [{ label: "Kostenlos", wert: "Kostenlos" }, { label: "Keine Angabe", wert: "" }]
+      : [{ label: "Eintritt frei", wert: "Eintritt frei" }, { label: "Keine Angabe", wert: "" }]
   });
   if (preis) t.preis = preis;
 
@@ -664,6 +737,15 @@ Object.entries(ARTEN).forEach(([id, a]) => {
   l.innerHTML = `<input type="radio" name="f-art" value="${id}"><span>${esc(a.name)}</span>`;
   F("arten").appendChild(l);
 });
+F("niveau-vorschlaege").innerHTML = NIVEAUS.map((n) =>
+  `<button type="button" class="f-vorschlag" data-niveau="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join("");
+F("niveau-vorschlaege").addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-niveau]");
+  if (!b) return;
+  // nochmal antippen = wieder leeren
+  F("niveau").value = F("niveau").value === b.dataset.niveau ? "" : b.dataset.niveau;
+  F("niveau").dispatchEvent(new Event("input"));
+});
 F("ablauf-std").innerHTML = ABLAUF_STANDARD.map(([z, w]) => `<li><span class="zeit">${esc(z)}</span><span>${esc(w)}</span></li>`).join("");
 
 const fArt = () => { const r = document.querySelector('input[name="f-art"]:checked'); return r ? r.value : ""; };
@@ -698,6 +780,8 @@ function fFuellen(t) {
   F("preis").value = t && t.preis ? t.preis : "";
   F("awareness").value = t && t.awareness === true ? "ja" : t && t.awareness === false ? "nein" : "";
   F("link").value = t && t.link ? t.link : "";
+  F("niveau").value = t && t.niveau ? t.niveau : "";
+  F("abende").value = t && abendeOk(t.abende) ? String(t.abende) : "";
   const hatAblauf = t && t.ablauf && t.ablauf.length;
   const istStd = hatAblauf && JSON.stringify(t.ablauf) === JSON.stringify(ABLAUF_STANDARD);
   F("ablauf-art").value = !hatAblauf ? "kein" : istStd ? "standard" : "eigen";
@@ -741,6 +825,12 @@ function fTermin() {
   if (F("awareness").value === "nein") t.awareness = false;
   const link = linkNormal(F("link").value);
   if (link) t.link = link;
+  if (t.art === "kurs") {
+    const niveau = F("niveau").value.trim();
+    if (niveau) t.niveau = niveau;
+    const abende = Number(F("abende").value);
+    if (F("abende").value !== "" && abendeOk(abende)) t.abende = abende;
+  }
   if (!fOriginal && F("wdh").value !== "keine" && F("bis").value) t.wiederholung = { regel: F("wdh").value, bis: F("bis").value };
   return t;
 }
@@ -763,6 +853,19 @@ function fAktualisieren() {
     const d = serienDaten(F("datum").value, wdh, F("bis").value);
     F("wdh-info").textContent = `→ ${d.length} Termine: ${serieKurz(d)}` + (d.length >= MAX_SERIE ? ` (maximal ${MAX_SERIE})` : "");
   } else F("wdh-info").textContent = "";
+  // Tanzkurs: eigene Felder, „Kurspreis“ statt „Eintritt“
+  const istKurs = art === "kurs";
+  F("kurs-gruppe").hidden = !istKurs;
+  F("preis-name").textContent = istKurs ? "Kurspreis" : "Eintritt";
+  F("preis").placeholder = istKurs ? "z. B. 120 € für 6 Abende" : "z. B. 10 €, ermäßigt 8 €";
+  F("niveau-vorschlaege").querySelectorAll("[data-niveau]").forEach((b) =>
+    b.setAttribute("aria-pressed", String(b.dataset.niveau === F("niveau").value.trim())));
+  const serie = istKurs ? (fOriginal
+    ? serienAnzahl(fOriginal, fDaten.termine)
+    : wdh !== "keine" && datumOk && F("bis").value ? serienDaten(F("datum").value, wdh, F("bis").value).length : 0) : 0;
+  F("abende-info").textContent = istKurs && serie > 1 && F("abende").value === ""
+    ? `Leer gelassen zeigt die Seite die ${serie} Termine der Serie als ${serie} Abende.`
+    : istKurs ? "Mehrere Kursabende am besten als Serie eintragen (z. B. jede Woche) – dann erscheint der Kurs auf „Angebot“ als eine Karte mit allen Terminen." : "";
   // Ablauf
   const ab = F("ablauf-art").value;
   F("ablauf-std").hidden = ab !== "standard";
@@ -771,6 +874,7 @@ function fAktualisieren() {
   // Vorschau
   if (art && datumOk && F("titel").value.trim()) {
     const t = fTermin();
+    if (fOriginal && fOriginal.serie) t.serie = fOriginal.serie; // nur für die Vorschau
     if (!t.beginn) t.beginn = "--:--";
     if (!t.ort) t.ort = "…";
     F("vorschau").innerHTML = vorschau(t);
@@ -790,7 +894,7 @@ document.querySelectorAll('input[name="f-art"]').forEach((r) => r.addEventListen
 }));
 F("titel").addEventListener("input", () => { fTitelAuto = false; });
 F("ablauf-art").addEventListener("change", () => { fAblaufAuto = false; });
-["titel", "datum", "beginn", "ende", "wdh", "bis", "ort", "ablauf-art", "ablauf", "beschreibung", "preis", "awareness", "link"].forEach((id) =>
+["titel", "datum", "beginn", "ende", "wdh", "bis", "ort", "niveau", "abende", "ablauf-art", "ablauf", "beschreibung", "preis", "awareness", "link"].forEach((id) =>
   F(id).addEventListener("input", () => { F(id).classList.remove("fehlt"); fAktualisieren(); }));
 F("wdh").addEventListener("change", fAktualisieren);
 F("bearbeiten").addEventListener("change", () => fFuellen(F("bearbeiten").value ? fDaten.termine.find((t) => t.id === F("bearbeiten").value) : null));
@@ -806,6 +910,10 @@ function fPruefen(t) {
   if (F("link").value.trim() && !linkNormal(F("link").value)) {
     F("link").classList.add("fehlt");
     return "Der Link ist keine gültige Internetadresse (z. B. https://www.beispiel.de).";
+  }
+  if (t.art === "kurs" && F("abende").value !== "" && !abendeOk(Number(F("abende").value))) {
+    F("abende").classList.add("fehlt");
+    return `Anzahl Abende: bitte eine ganze Zahl von 1 bis ${MAX_ABENDE} – oder leer lassen.`;
   }
   fehlt.forEach(([id]) => (id === "arten" ? F("arten").closest(".f-gruppe") : F(id)).classList.add("fehlt"));
   if (fehlt.length) return "Bitte noch ausfüllen: " + fehlt.map((f) => f[1]).join(", ");

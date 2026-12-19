@@ -16,10 +16,12 @@ service cloud.firestore {
       return wert is string && wert.size() > 0 && wert.size() <= maxLaenge;
     }
 
+    // Niveau und Anzahl Abende gibt es nur bei Tanzkursen (art 'kurs')
     function gueltigerTermin(t) {
       return t.keys().hasAll(['datum', 'beginn', 'art', 'titel', 'ort'])
         && t.keys().hasOnly(['datum', 'beginn', 'ende', 'art', 'titel', 'ort',
                              'ablauf', 'beschreibung', 'serie', 'preis', 'awareness', 'link',
+                             'niveau', 'abende',
                              'geaendertVon', 'geaendertAm'])
         && t.datum is string && t.datum.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
         && t.beginn is string && t.beginn.matches('^[0-9]{2}:[0-9]{2}$')
@@ -32,7 +34,9 @@ service cloud.firestore {
         && (!('serie' in t) || istText(t.serie, 40))
         && (!('preis' in t) || istText(t.preis, 100))
         && (!('awareness' in t) || t.awareness is bool)
-        && (!('link' in t) || (istText(t.link, 500) && t.link.matches('^https?://.+')));
+        && (!('link' in t) || (istText(t.link, 500) && t.link.matches('^https?://.+')))
+        && (!('niveau' in t) || (t.art == 'kurs' && istText(t.niveau, 60)))
+        && (!('abende' in t) || (t.art == 'kurs' && t.abende is int && t.abende >= 1 && t.abende <= 60));
     }
 
     match /termine/{terminId} {
