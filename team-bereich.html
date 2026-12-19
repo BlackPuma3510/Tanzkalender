@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Team-Bereich – Tanzkalender Bayreuth und Umgebung</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💃</text></svg>">
-  <link rel="stylesheet" href="assets/style.css?v=18">
+  <link rel="stylesheet" href="assets/style.css?v=19">
 </head>
 <body>
   <header class="site-header">
@@ -123,6 +123,23 @@
           <datalist id="f-orte"></datalist>
         </div>
 
+        <!-- Nur bei „Tanzkurs“: erscheint auf der Seite „Angebot“ als Kurs-Karte -->
+        <div class="f-gruppe f-zeiten f-kurs" id="f-kurs-gruppe" hidden>
+          <span class="f-titel-klein"><span aria-hidden="true">👣</span> Kurs-Angaben <small>(optional – stehen auf „Angebot“ und im Kalender)</small></span>
+          <div class="f-reihe">
+            <label for="f-niveau"><span aria-hidden="true">🎓</span> Niveau</label>
+            <div class="f-mit-vorschlag">
+              <input id="f-niveau" class="feld" maxlength="60" placeholder="z. B. Einsteiger" autocomplete="off">
+              <div class="f-vorschlaege" id="f-niveau-vorschlaege" role="group" aria-label="Niveau auswählen"></div>
+            </div>
+          </div>
+          <div class="f-reihe">
+            <label for="f-abende"><span aria-hidden="true">🗓️</span> Anzahl Abende</label>
+            <input id="f-abende" class="feld" type="number" inputmode="numeric" min="1" max="60" step="1" placeholder="z. B. 6">
+          </div>
+          <p class="f-hinweis" id="f-abende-info"></p>
+        </div>
+
         <div class="f-gruppe">
           <label for="f-ablauf-art"><span aria-hidden="true">🕘</span> Ablaufplan</label>
           <select id="f-ablauf-art" class="feld">
@@ -142,7 +159,7 @@
 
         <div class="f-gruppe f-zeiten">
           <div class="f-reihe">
-            <label for="f-preis"><span aria-hidden="true">💶</span> Eintritt <small>(optional)</small></label>
+            <label for="f-preis"><span aria-hidden="true">💶</span> <span id="f-preis-name">Eintritt</span> <small>(optional)</small></label>
             <input id="f-preis" class="feld" maxlength="100" list="f-preise" placeholder="z. B. 10 €, ermäßigt 8 €">
             <datalist id="f-preise"><option value="Eintritt frei"></option></datalist>
           </div>
@@ -185,6 +202,6 @@
     <p>© 2026 Tanzkalender Bayreuth und Umgebung · Sven, Jessica &amp; Jonny</p>
     <p class="footer-links"><a class="footer-link" href="kontakt.html">Kontakt</a> · <a class="footer-link" href="impressum.html">Impressum</a> · <a class="footer-link" href="datenschutz.html">Datenschutz</a> · <a class="footer-link" href="team-bereich.html">Team-Bereich</a></p>
   </footer>
-  <script type="module" src="assets/admin.js?v=10"></script>
+  <script type="module" src="assets/admin.js?v=11"></script>
 </body>
 </html>
