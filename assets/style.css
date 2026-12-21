@@ -156,10 +156,11 @@ h2 { margin-top: 0; }
   flex-shrink: 0;
 }
 
-.type-salsa { --type: var(--salsa); }
-.type-fiesta { --type: var(--fiesta); }
-.type-kurs { --type: var(--kurs); }
-.type-extern { --type: var(--extern); }
+/* --etikett: dunklerer Ton für Etiketten mit weißer Schrift (Kontrast mind. 4,5:1) */
+.type-salsa { --type: var(--salsa); --etikett: #c0431c; }
+.type-fiesta { --type: var(--fiesta); --etikett: var(--fiesta); }
+.type-kurs { --type: var(--kurs); --etikett: #1f7a6f; }
+.type-extern { --type: var(--extern); --etikett: #6b6b6b; }
 .dot { background: var(--type); }
 
 /* ---------- Kalender ---------- */
@@ -268,7 +269,7 @@ h2 { margin-top: 0; }
   font-weight: 600;
   padding: 2px 8px;
   border-radius: 999px;
-  background: var(--type);
+  background: var(--etikett, var(--type));
   color: #fff;
   margin-bottom: 4px;
 }
