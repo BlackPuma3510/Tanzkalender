@@ -1140,3 +1140,15 @@ a, button, summary, .chip, .cal-day, .event-date, img.avatar, .f-art span {
   .kurs-skelett > span:first-child, .kurs-skelett b { animation: none !important; }
   .wk-spur i { transition: none !important; }
 }
+
+/* ---------- Kopfbereich am Handy: Sprachwahl rechts neben dem Titel ---------- */
+/* Nur die Reihenfolge ändert sich (HTML bleibt gleich): Titel + Sprachwahl in einer Zeile, Menü darunter.
+   Ist es zu schmal (z. B. 320 px), rutscht die Sprachwahl in eine eigene Zeile. */
+@media (max-width: 700px) {
+  .nav { column-gap: 8px; }
+  .nav .brand { order: 1; }
+  .nav .sprachen { order: 2; margin-left: auto; }
+  .nav ul { order: 3; flex-basis: 100%; }
+  /* etwas schmalere Knöpfe, damit Titel + Sprachwahl bei 390 px in eine Zeile passen */
+  .sprache-btn { padding-left: 7px; padding-right: 7px; }
+}
