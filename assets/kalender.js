@@ -186,7 +186,7 @@
         b.title = `${tr(t.titel)} · ${T().zeit(t.beginn, t.ende)} · ${t.ort}`;
         b.textContent = `${t.beginn} ${tr(t.titel)}`;
         if (t.date < heute) b.classList.add("vorbei");
-        b.addEventListener("click", () => oeffneDetails(t));
+        b.addEventListener("click", () => oeffneDetails(t, zelle));
         zelle.appendChild(b);
       });
       // Der ganze Tag ist antippbar (auf dem Handy sind die Termine nur schmale Striche)
@@ -194,7 +194,7 @@
         zelle.classList.add("hat-termin");
         zelle.addEventListener("click", (ev) => {
           if (ev.target.closest(".cal-event")) return;
-          oeffneTag(tagesTermine);
+          oeffneTag(tagesTermine, zelle);
         });
       }
       grid.appendChild(zelle);
@@ -317,29 +317,85 @@
 
   // ---------- Detailfenster (auch für vergangene Termine) ----------
   const dialog = document.getElementById("termin-dialog");
-  function oeffneDetails(t) {
+
+  // Wachsen: Die angetippte Karte bzw. der Kalendertag wird zum Fenster und beim Schließen
+  // wieder zurück (View Transitions). Der Browser verbindet dabei zwei Bilder, die nacheinander
+  // denselben Namen tragen. Aussehen und Dauer stehen in style.css unter „tk-termin“.
+  // Kann der Browser das nicht oder ist „Bewegung reduzieren“ an, blendet das Fenster nur ein.
+  const WACHS_NAME = "tk-termin";
+  const wenigBewegung = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let herkunft = null; // Karte oder Tag, aus dem das Fenster gewachsen ist
+  let wechselNr = 0;   // nur der neueste Wechsel darf Namen vergeben und aufräumen
+
+  function imBild(el) {
+    if (!el || !el.isConnected) return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight;
+  }
+  const kannWachsen = (el) =>
+    typeof document.startViewTransition === "function" && !wenigBewegung.matches && imBild(el);
+
+  function wachse(von, nach, aendern) {
+    const nr = ++wechselNr;
+    [herkunft, dialog, von, nach].forEach((el) => { if (el) el.style.viewTransitionName = ""; });
+    von.style.viewTransitionName = WACHS_NAME;
+    const wechsel = document.startViewTransition(() => {
+      von.style.viewTransitionName = "";
+      aendern();
+      if (nr === wechselNr) nach.style.viewTransitionName = WACHS_NAME;
+    });
+    const fertig = () => { if (nr === wechselNr) nach.style.viewTransitionName = ""; };
+    wechsel.ready.catch(() => {}); // übersprungen, z. B. durch schnelles Tippen: Fenster ist trotzdem da
+    wechsel.finished.then(fertig, fertig);
+  }
+
+  // fuellen() schreibt den Inhalt ins Fenster, el ist die angetippte Karte bzw. der Tag
+  function oeffneFenster(fuellen, el) {
+    const auf = () => { fuellen(); if (!dialog.open) dialog.showModal(); };
+    const waechst = kannWachsen(el);
+    dialog.classList.toggle("waechst", waechst); // schaltet das einfache Einblenden aus
+    if (waechst) wachse(el, dialog, auf); else auf();
+    herkunft = el || null;
+  }
+
+  function schliesseFenster() {
+    if (!dialog.open) return;
+    if (kannWachsen(herkunft)) wachse(dialog, herkunft, () => dialog.close());
+    else dialog.close();
+  }
+
+  function oeffneDetails(t, el) {
     if (!dialog || typeof dialog.showModal !== "function") { zeige(t.id); return; }
-    document.getElementById("dialog-inhalt").className = "dialog-inhalt type-" + t.art;
-    document.getElementById("dialog-inhalt").innerHTML = terminInhalt(t, t.date >= heute);
-    tnVorbereiten(document.getElementById("dialog-inhalt"));
-    dialog.showModal();
+    oeffneFenster(() => {
+      const inhalt = document.getElementById("dialog-inhalt");
+      inhalt.className = "dialog-inhalt type-" + t.art;
+      inhalt.innerHTML = terminInhalt(t, t.date >= heute);
+      tnVorbereiten(inhalt);
+    }, el);
   }
   if (dialog) {
-    dialog.querySelector(".dialog-zu").addEventListener("click", () => dialog.close());
+    dialog.querySelector(".dialog-zu").addEventListener("click", schliesseFenster);
     // Klick neben das Fenster schließt es
-    dialog.addEventListener("click", (ev) => { if (ev.target === dialog) dialog.close(); });
+    dialog.addEventListener("click", (ev) => { if (ev.target === dialog) schliesseFenster(); });
+    // Esc-Taste bzw. Zurück-Geste
+    dialog.addEventListener("cancel", (ev) => {
+      if (ev.target !== dialog || !ev.cancelable) return;
+      ev.preventDefault();
+      schliesseFenster();
+    });
   }
 
   // Ganzer Tag angetippt: ein Termin → Details, mehrere → alle untereinander
-  function oeffneTag(liste) {
-    if (liste.length === 1) { oeffneDetails(liste[0]); return; }
+  function oeffneTag(liste, el) {
+    if (liste.length === 1) { oeffneDetails(liste[0], el); return; }
     if (!dialog || typeof dialog.showModal !== "function") { zeige(liste[0].id); return; }
-    const inhalt = document.getElementById("dialog-inhalt");
-    inhalt.className = "dialog-inhalt type-" + liste[0].art;
-    inhalt.innerHTML = liste.map((t) =>
-      `<div class="dialog-termin type-${t.art}">${terminInhalt(t, t.date >= heute)}</div>`).join("");
-    tnVorbereiten(inhalt);
-    dialog.showModal();
+    oeffneFenster(() => {
+      const inhalt = document.getElementById("dialog-inhalt");
+      inhalt.className = "dialog-inhalt type-" + liste[0].art;
+      inhalt.innerHTML = liste.map((t) =>
+        `<div class="dialog-termin type-${t.art}">${terminInhalt(t, t.date >= heute)}</div>`).join("");
+      tnVorbereiten(inhalt);
+    }, el);
   }
 
   // ---------- Nächster Termin (ganz oben) ----------
@@ -462,7 +518,7 @@
     const det = ev.target.closest("[data-details]");
     if (det) {
       const t = termine.find((x) => x.id === det.dataset.details);
-      if (t) oeffneDetails(t);
+      if (t) oeffneDetails(t, det.closest(".event-item, .naechster"));
       return;
     }
     const btn = ev.target.closest("[data-ics]");
