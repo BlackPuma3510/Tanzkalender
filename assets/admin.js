@@ -8,7 +8,7 @@
  */
 import { app } from "./firebase.js?v=4";
 import { ausFirestore } from "./daten.js?v=4";
-import * as werKommt from "./wer-kommt.js?v=1";
+import * as werKommt from "./wer-kommt.js?v=2";
 import {
   getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";

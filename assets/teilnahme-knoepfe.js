@@ -11,6 +11,10 @@
  *   TKTeilnahme.block(termin, kurz)  – Platzhalter-HTML in einen Termin einbauen
  *   TKTeilnahme.vorbereiten(bereich) – Platzhalter in einem Bereich füllen und Zahlen laden
  * Das Antippen wird hier selbst erkannt (ein Klick-Empfänger für die ganze Seite).
+ *
+ * Tanzkurse: „Interessiert“ ist ein echter Link (neuer Tab) zur Seite des Kurses
+ * (Feld „link“ des Termins, sonst KURS_ZIEL). Gezählt wird beim Tippen; erneutes Tippen
+ * öffnet nur den Link und nimmt die Stimme nicht zurück. „Bin dabei“ zählt ohne Weiterleitung.
  */
 (function () {
   "use strict";
@@ -20,6 +24,7 @@
       tnFrage: "Kommst du?", tnInteressiert: "Interessiert", tnDabei: "Bin dabei",
       tnHinweis: "Unverbindlich und anonym – hilft uns bei der Planung.",
       tnOkDabei: "Schön, dass du dabei bist!", tnOkInteressiert: "Gemerkt – wir freuen uns, wenn du kommst.",
+      tnOkKurs: "Gemerkt – die Kursseite hat sich in einem neuen Tab geöffnet.", tnNeuerTab: "(öffnet die Kursseite in einem neuen Tab)",
       tnSind: () => "{n} sind dabei", tnInt: () => "{n} interessiert", tnWaren: () => "{n} waren dabei",
       tnFehler: "Das hat gerade nicht geklappt. Versuch es bitte noch einmal."
     },
@@ -27,6 +32,7 @@
       tnFrage: "Are you coming?", tnInteressiert: "Interested", tnDabei: "I’m in",
       tnHinweis: "No commitment, anonymous – it helps us plan.",
       tnOkDabei: "Great, see you there!", tnOkInteressiert: "Noted – we’d love to see you.",
+      tnOkKurs: "Noted – the class page has opened in a new tab.", tnNeuerTab: "(opens the class page in a new tab)",
       tnSind: () => "{n} going", tnInt: () => "{n} interested", tnWaren: () => "{n} were there",
       tnFehler: "That didn’t work. Please try again."
     },
@@ -34,6 +40,7 @@
       tnFrage: "¿Vienes?", tnInteressiert: "Me interesa", tnDabei: "Me apunto",
       tnHinweis: "Sin compromiso y anónimo: nos ayuda a planificar.",
       tnOkDabei: "¡Genial, nos vemos allí!", tnOkInteressiert: "Anotado: nos encantaría verte.",
+      tnOkKurs: "Anotado: la página del curso se ha abierto en una pestaña nueva.", tnNeuerTab: "(abre la página del curso en una pestaña nueva)",
       tnSind: () => "{n} se apuntan", tnInt: (n) => (n === 1 ? "{n} interesado" : "{n} interesados"), tnWaren: () => "{n} estuvieron",
       tnFehler: "No ha funcionado. Inténtalo de nuevo."
     }
@@ -45,6 +52,11 @@
   const parse = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
 
   const TN_ARTEN = ["kurs", "fiesta", "salsa"];
+  // Tanzkurse: wohin „Interessiert“ führt, wenn beim Termin kein Link eingetragen ist
+  const KURS_ZIEL = "https://www.dance-with-jessi.de/kontakt/";
+  const sichererLink = (u) => (/^https?:\/\/[^\s"<>]+$/i.test(u || "") ? u : "");
+  const kursZiel = (t) => sichererLink(t.link) || KURS_ZIEL;
+  const istKursLink = (t, w) => t.art === "kurs" && w === "interessiert";
   const TN_WAHLEN = ["interessiert", "dabei"];
   let tn = null;                 // Modul teilnahme.js, sobald geladen
   let tnModul = null;            // Ladevorgang des Moduls
@@ -90,24 +102,34 @@
           </div>`;
   }
 
-  // Zahlen freundlich statt als Statistik – erst ab der Mindestzahl „Bin dabei“
+  // Zahlen freundlich statt als Statistik – ab der Mindestzahl (assets/teilnahme.js),
+  // gezählt werden „Bin dabei“ oder „Interessiert“
   function tnZahlHtml(t, z, vorbei, geaendert) {
-    if (z.dabei < tn.mindestzahl(t.art)) return "";
+    const m = tn.mindestzahl(t.art);
+    const zeigeDabei = z.dabei > 0 && (vorbei || z.dabei >= m || z.interessiert >= m);
+    const zeigeInt = !vorbei && z.interessiert > 0 && (z.dabei >= m || z.interessiert >= m);
+    if (vorbei ? z.dabei < m : !zeigeDabei && !zeigeInt) return "";
     const zahl = (vorlage, n, feld) => esc(vorlage).replace("{n}",
       `<strong class="tn-n${geaendert.includes(feld) ? " tn-neu" : ""}">${n}</strong>`);
-    let text = `<span class="tn-teil">${vorbei ? zahl(T().tnWaren(z.dabei), z.dabei, "") : zahl(T().tnSind(z.dabei), z.dabei, "dabei")}</span>`;
-    if (!vorbei && z.interessiert > 0) {
-      text += `<span class="tn-punkt" aria-hidden="true"> · </span><span class="tn-int">${zahl(T().tnInt(z.interessiert), z.interessiert, "interessiert")}</span>`;
-    }
+    const teile = [];
+    if (zeigeDabei) teile.push(`<span class="tn-teil">${vorbei ? zahl(T().tnWaren(z.dabei), z.dabei, "") : zahl(T().tnSind(z.dabei), z.dabei, "dabei")}</span>`);
+    if (zeigeInt) teile.push(`<span class="tn-int">${zahl(T().tnInt(z.interessiert), z.interessiert, "interessiert")}</span>`);
+    const text = teile.join('<span class="tn-punkt" aria-hidden="true"> · </span>');
     return `<p class="tn-zahl"><span class="tn-gruppe" aria-hidden="true"><i></i><i></i><i></i></span><span>${text}</span></p>`;
   }
 
-  function tnKnopf(w, gewaehlt, effekt) {
+  function tnKnopf(t, w, gewaehlt, effekt) {
     const huepft = effekt && effekt.huepft === w;
     const text = w === "dabei" ? T().tnDabei : T().tnInteressiert;
-    return `<button type="button" class="tn-btn tn-${w}${huepft ? " huepft" : ""}" data-tn-wahl="${w}" aria-pressed="${gewaehlt}">` +
-      `<span class="tn-icon">${TN_ICON[w]}${TN_HAKEN}${huepft && gewaehlt && w === "dabei" ? TN_FUNKEN : ""}</span>` +
-      `<span>${esc(text)}</span></button>`;
+    const innen = `<span class="tn-icon">${TN_ICON[w]}${TN_HAKEN}${huepft && gewaehlt && w === "dabei" ? TN_FUNKEN : ""}</span>` +
+      `<span>${esc(text)}</span>`;
+    if (istKursLink(t, w)) {
+      // Echter Link, damit Safari den neuen Tab nicht blockiert; „gewählt“ steht in data-gewaehlt
+      return `<a class="tn-btn tn-${w} tn-link${huepft ? " huepft" : ""}" data-tn-wahl="${w}" data-gewaehlt="${gewaehlt}"` +
+        ` href="${esc(kursZiel(t))}" target="_blank" rel="noopener">${innen}` +
+        `<span class="tn-pfeil" aria-hidden="true">↗</span><span class="nur-vorlesen"> ${esc(T().tnNeuerTab)}</span></a>`;
+    }
+    return `<button type="button" class="tn-btn tn-${w}${huepft ? " huepft" : ""}" data-tn-wahl="${w}" aria-pressed="${gewaehlt}">${innen}</button>`;
   }
 
   // Einen Block auf den aktuellen Stand bringen (effekt: Hüpfen / Hochzählen nach eigenem Tipp)
@@ -125,7 +147,7 @@
 
     // Nur neu zeichnen, wenn sich etwas geändert hat – sonst würde z. B. das Hüpfen
     // abgeschnitten, sobald Firestore das Speichern bestätigt.
-    const stand = [window.TK_SPRACHE, vorbei, z.interessiert, z.dabei, wahl].join("|");
+    const stand = [window.TK_SPRACHE, vorbei, z.interessiert, z.dabei, wahl, t.art === "kurs" ? kursZiel(t) : ""].join("|");
     if (!effekt && el.dataset.stand === stand) return;
     el.dataset.stand = stand;
 
@@ -138,7 +160,7 @@
       return;
     }
     const fokus = el.contains(document.activeElement) && document.activeElement.dataset.tnWahl;
-    knoepfe.innerHTML = TN_WAHLEN.map((w) => tnKnopf(w, wahl === w, effekt)).join("");
+    knoepfe.innerHTML = TN_WAHLEN.map((w) => tnKnopf(t, w, wahl === w, effekt)).join("");
     if (fokus) knoepfe.querySelector(`[data-tn-wahl="${fokus}"]`).focus({ preventScroll: true });
     el.hidden = false;
   }
@@ -162,7 +184,7 @@
     const neu = ids.filter((id) => !tnAngefragt.has(id));
     if (!neu.length) return;
     neu.forEach((id) => tnAngefragt.add(id));
-    if (!tnModul) tnModul = import("./teilnahme.js?v=2").catch((e) => { tnModul = null; throw e; });
+    if (!tnModul) tnModul = import("./teilnahme.js?v=3").catch((e) => { tnModul = null; throw e; });
     tnModul
       .then((m) => { tn = m; return m.ladeZahlen(neu); })
       .then((zahlen) => zahlen.forEach((z, id) => {
@@ -188,13 +210,17 @@
     if (lauf) { if (lauf.abgelaufen) tnMeldung(el, T().tnFehler, true); return; }
     if (navigator.onLine === false) { tnMeldung(el, T().tnFehler, true); return; }
 
-    // Gleicher Knopf nochmal = zurücknehmen, anderer Knopf = wechseln
+    // Gleicher Knopf nochmal = zurücknehmen, anderer Knopf = wechseln.
+    // Ausnahme Tanzkurs „Interessiert“: öffnet den Link und nimmt die Stimme nie zurück.
     const gewaehlt = btn.dataset.tnWahl;
     const alt = tnWahl(id);
-    const neu = alt === gewaehlt ? null : gewaehlt;
+    const kursLink = istKursLink(t, gewaehlt);
+    const neu = alt === gewaehlt ? (kursLink ? gewaehlt : null) : gewaehlt;
     const aenderung = { interessiert: 0, dabei: 0 };
-    if (alt && tnZahlen.get(id)[alt] > 0) aenderung[alt] = -1;
-    if (neu) aenderung[neu] = 1;
+    if (alt !== neu) { // gleiche Wahl (Kurs-Link erneut getippt) ändert nichts
+      if (alt && tnZahlen.get(id)[alt] > 0) aenderung[alt] = -1;
+      if (neu) aenderung[neu] = 1;
+    }
     const geaendert = TN_WAHLEN.filter((w) => aenderung[w]);
 
     // Sofort zeigen, damit es sich schnell anfühlt – bei einem Fehler wird es zurückgesetzt
@@ -203,7 +229,8 @@
     tnZahlen.set(id, tnPlus(tnZahlen.get(id), aenderung));
     tnAnzeige.set(id, neu);
     tnFuellenAlle(id, el, { huepft: gewaehlt, geaendert });
-    tnMeldung(el, neu === "dabei" ? T().tnOkDabei : neu === "interessiert" ? T().tnOkInteressiert : "", false);
+    const okText = (w) => (w === "dabei" ? T().tnOkDabei : w === "interessiert" ? (kursLink ? T().tnOkKurs : T().tnOkInteressiert) : "");
+    tnMeldung(el, okText(neu), false);
     if (!geaendert.length) { tn.merke(id, neu); tnAnzeige.delete(id); return; }
 
     const speichern = tn.speichern(id, aenderung);
@@ -236,13 +263,17 @@
       tn.merke(id, neu);
       tnLaeuft.delete(id);
       tnFuellenAlle(id);
-      tnMeldung(el, neu === "dabei" ? T().tnOkDabei : neu === "interessiert" ? T().tnOkInteressiert : "", false);
+      tnMeldung(el, okText(neu), false);
     }, () => { tnLaeuft.delete(id); tnFuellenAlle(id); });
   }
 
   document.addEventListener("click", (ev) => {
     const btn = ev.target.closest("[data-tn-wahl]");
-    if (btn) tnTippen(btn);
+    if (!btn) return;
+    // Kurs-Link: der Browser öffnet den neuen Tab selbst (kein preventDefault). Gezählt wird
+    // direkt danach, damit das Neuzeichnen den Link nicht mitten im Klick ersetzt.
+    if (btn.tagName === "A") { setTimeout(() => tnTippen(btn), 0); return; }
+    tnTippen(btn);
   });
 
   window.TKTeilnahme = { merke, block, vorbereiten, hatBegonnen };

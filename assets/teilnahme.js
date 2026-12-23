@@ -11,10 +11,10 @@ import {
   getFirestore, collection, doc, getDocs, setDoc, increment, query, where, documentId, onSnapshot
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-// Ab wie vielen „Bin dabei“ sehen Besucher die Zahlen? (Das Team sieht sie immer.)
-// Hier ändern – z. B. für Tanzkurse eine kleinere Zahl eintragen.
-export const MINDESTZAHL = { salsa: 10, fiesta: 10, kurs: 10 };
-export const mindestzahl = (art) => MINDESTZAHL[art] ?? 10;
+// Ab wie vielen Rückmeldungen („Bin dabei“ oder „Interessiert“) sehen Besucher die Zahlen?
+// (Das Team sieht sie immer.) Hier je Art ändern; 1 = sichtbar ab der ersten Person.
+export const MINDESTZAHL = { salsa: 1, fiesta: 1, kurs: 1 };
+export const mindestzahl = (art) => MINDESTZAHL[art] ?? 1;
 
 const db = getFirestore(app);
 const SAMMLUNG = "teilnahme";
