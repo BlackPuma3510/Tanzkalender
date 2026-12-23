@@ -11,7 +11,7 @@
  */
 import { app } from "./firebase.js?v=4";
 import { ausFirestore } from "./daten.js?v=4";
-import { beobachteZahlen, mindestzahl } from "./teilnahme.js?v=2";
+import { beobachteZahlen, mindestzahl } from "./teilnahme.js?v=3";
 import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const db = getFirestore(app);
@@ -127,8 +127,9 @@ function zeigeFehler(e, quelle) {
 // ---------- Anzeige ----------
 function infoText() {
   const werte = [...new Set(Object.keys(EIGENE_ARTEN).map(mindestzahl))];
-  $("#wk-info").textContent = "Anonyme Klicks auf „Bin dabei“ und „Interessiert“. Ihr seht die Zahlen immer – Besucher erst ab "
-    + (werte.length === 1 ? `${werte[0]} × „Bin dabei“.` : "der Mindestzahl (je Art verschieden).");
+  $("#wk-info").textContent = "Anonyme Klicks auf „Bin dabei“ und „Interessiert“. Ihr seht die Zahlen immer – Besucher "
+    + (werte.length === 1 && werte[0] === 1 ? "ab der ersten Rückmeldung."
+      : werte.length === 1 ? `ab ${werte[0]} Rückmeldungen („Bin dabei“ oder „Interessiert“).` : "ab der Mindestzahl (je Art verschieden).");
 }
 
 function wann(t) {
@@ -153,14 +154,18 @@ function zahlenHtml(z, geaendert) {
 
 // Was Besucher auf der Seite sehen – damit das Team weiß, ob die Zahl schon öffentlich ist
 function sichtText(t, z, begonnen) {
+  // Gleiche Regel wie auf der Seite (assets/teilnahme-knoepfe.js): ab der Mindestzahl
+  // „Bin dabei“ ODER „Interessiert“; nach Beginn zählt nur noch „Bin dabei“.
   const m = mindestzahl(t.art);
-  if (z.dabei >= m) {
-    const oeffentlich = begonnen ? `${z.dabei} waren dabei`
-      : `${z.dabei} sind dabei` + (z.interessiert ? ` · ${z.interessiert} interessiert` : "");
-    return { text: `👀 Auf der Seite steht: „${oeffentlich}“`, offen: true };
+  const sichtbar = begonnen ? z.dabei >= m : (z.dabei >= m || z.interessiert >= m);
+  if (sichtbar) {
+    const teile = begonnen ? [`${z.dabei} waren dabei`]
+      : [z.dabei ? `${z.dabei} sind dabei` : "", z.interessiert ? `${z.interessiert} interessiert` : ""].filter(Boolean);
+    return { text: `👀 Auf der Seite steht: „${teile.join(" · ")}“`, offen: true };
   }
-  const fehlen = m - z.dabei;
-  return { text: `🔒 Für Besucher noch verborgen – sichtbar ab ${m} × „Bin dabei“ (${fehlen === 1 ? "noch 1" : `noch ${fehlen}`})`, offen: false };
+  if (!z.dabei && !z.interessiert && m === 1) return { text: "🔒 Für Besucher sichtbar ab der ersten Rückmeldung", offen: false };
+  const fehlen = m - Math.max(begonnen ? z.dabei : Math.max(z.dabei, z.interessiert), 0);
+  return { text: `🔒 Für Besucher noch verborgen – sichtbar ab ${m} Rückmeldungen (${fehlen === 1 ? "noch 1" : `noch ${fehlen}`})`, offen: false };
 }
 
 function zeileBauen(id) {
@@ -207,7 +212,7 @@ function zeileFuellen(li, t, massstab, naechster) {
   li.style.setProperty("--wk-d", (z.dabei / massstab).toFixed(4));
   li.style.setProperty("--wk-i", ((z.dabei + z.interessiert) / massstab).toFixed(4));
   li.style.setProperty("--wk-m", Math.min(1, mindestzahl(t.art) / massstab).toFixed(4));
-  li.querySelector(".wk-marke").title = `Ab ${mindestzahl(t.art)} × „Bin dabei“ sehen Besucher die Zahlen`;
+  li.querySelector(".wk-marke").title = `Ab ${mindestzahl(t.art)} Rückmeldung(en) sehen Besucher die Zahlen`;
 
   const sicht = sichtText(t, z, w.klasse === "laeuft");
   const sichtEl = li.querySelector(".wk-sicht");

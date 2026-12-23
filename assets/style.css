@@ -1152,3 +1152,23 @@ a, button, summary, .chip, .cal-day, .event-date, img.avatar, .f-art span {
   /* etwas schmalere Knöpfe, damit Titel + Sprachwahl bei 390 px in eine Zeile passen */
   .sprache-btn { padding-left: 7px; padding-right: 7px; }
 }
+
+/* ---------- Tanzkurs: „Interessiert“ als Link zur Kursseite ---------- */
+/* Sieht aus wie der Knopf; „gewählt“ steht hier in data-gewaehlt (Links haben kein aria-pressed) */
+a.tn-btn { text-decoration: none; -webkit-user-select: none; user-select: none; }
+.tn-interessiert[data-gewaehlt="true"] { background: color-mix(in srgb, var(--type) 22%, var(--surface)); }
+.tn-btn[data-gewaehlt="true"] .tn-ico-an { opacity: 1; }
+.tn-btn[data-gewaehlt="true"] .tn-ico-aus { opacity: 0; }
+.tn-btn.huepft[data-gewaehlt="true"] .tn-ico-an { animation: tn-haken 0.35s ease-out 0.05s both; }
+.tn-pfeil { font-weight: 700; opacity: 0.75; margin-left: -2px; }
+@media (hover: hover) and (pointer: fine) {
+  .tn-interessiert[data-gewaehlt="true"]:hover { background: color-mix(in srgb, var(--type) 26%, var(--surface)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tn-btn.huepft[data-gewaehlt="true"] .tn-ico-an { animation: none !important; }
+}
+/* Nur für Bildschirmleser */
+.nur-vorlesen {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
