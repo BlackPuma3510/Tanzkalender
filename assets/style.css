@@ -777,7 +777,11 @@ fieldset.f-gruppe.fehlt .f-art span { border-color: var(--accent); }
 
 /* ---------- Startseite: Foto im Kopfbereich ---------- */
 /* Rote Farbschicht über dem Foto, damit die weiße Schrift gut lesbar bleibt */
-.site-header.mit-foto {
+/* Das Foto liegt als eigene Ebene hinter dem Text, damit es allein aufgedeckt werden kann */
+.site-header.mit-foto { position: relative; isolation: isolate; }
+.site-header.mit-foto + main { position: relative; } /* erste Karte ragt weiter über das Foto */
+.site-header.mit-foto::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
   background:
     linear-gradient(135deg, rgba(142, 11, 33, 0.9), rgba(200, 16, 46, 0.72) 55%, rgba(228, 87, 46, 0.55)),
     url("fiesta-hero.jpg") center 60% / cover no-repeat,
@@ -1207,7 +1211,7 @@ body{line-height:1.55}
 h1,h2,h3{letter-spacing:0}
 .brand{font-weight:600;letter-spacing:0}
 .site-header{background:#4d0915}
-.site-header.mit-foto{background:linear-gradient(180deg,rgba(28,6,12,.55),rgba(28,6,12,.35) 40%,rgba(28,6,12,.82)),url("fiesta-hero.jpg") center 60%/cover no-repeat,#4d0915}
+.site-header.mit-foto::before{background:linear-gradient(180deg,rgba(28,6,12,.55),rgba(28,6,12,.35) 40%,rgba(28,6,12,.82)),url("fiesta-hero.jpg") center 60%/cover no-repeat,#4d0915}
 .hero h1{font-weight:600;text-wrap:balance;max-width:16em}
 .nav a.navlink{border-radius:10px}
 .nav a.navlink.active{color:var(--text)}
@@ -1241,3 +1245,15 @@ h1,h2,h3{letter-spacing:0}
 .kurs-kontakt-btn{border-radius:10px;font-weight:600;box-shadow:none}
 .steps li::before{font-weight:600}
 @media(max-width:700px){.cal-day{min-height:52px;text-align:center}.cal-day .num{margin:0 auto 4px}.cal-event{width:16px;margin:0 auto 2px}}
+
+/* ---------- Fotos beim Erscheinen einmal aufdecken (gestartet in fotos.js) ---------- */
+/* Versteckt wird nur mit JavaScript und nur, wenn Bewegung erwünscht ist */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .fotos-aufdecken .mit-foto:not(.foto-da)::before,
+  .fotos-aufdecken img.avatar:not(.foto-da) { opacity: 0; }
+  .fotos-aufdecken .mit-foto.foto-da::before { animation: tk-foto-wischen 0.8s cubic-bezier(0.3, 0.7, 0.2, 1) backwards; }
+  .fotos-aufdecken img.avatar.foto-da { animation: tk-foto-kreis 0.6s cubic-bezier(0.3, 0.7, 0.2, 1) backwards; }
+  .fotos-aufdecken .person:nth-child(3) img.avatar.foto-da { animation-delay: 0.12s; }
+}
+@keyframes tk-foto-wischen { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes tk-foto-kreis { from { clip-path: circle(0%); } to { clip-path: circle(72%); } }
