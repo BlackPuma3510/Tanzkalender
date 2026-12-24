@@ -146,10 +146,10 @@
       ? `<a class="titel-link" href="${esc(link)}" target="_blank" rel="noopener">${esc(tr(t.titel))} <span aria-hidden="true">↗</span></a>`
       : esc(tr(t.titel));
     const chips = [];
-    if (t.niveau) chips.push(`<span class="info-chip">🎓 ${esc(tr(t.niveau))}</span>`);
+    if (t.niveau) chips.push(`<span class="info-chip"><span class="ic ic-niveau" aria-hidden="true"></span>${esc(tr(t.niveau))}</span>`);
     const n = anzahlAbende(k);
-    if (n) chips.push(`<span class="info-chip">🗓️ ${esc(T().abende(n))}</span>`);
-    if (t.preis) chips.push(`<span class="info-chip">💶 ${esc(tr(t.preis))}</span>`);
+    if (n) chips.push(`<span class="info-chip"><span class="ic ic-cal" aria-hidden="true"></span>${esc(T().abende(n))}</span>`);
+    if (t.preis) chips.push(`<span class="info-chip"><span class="ic ic-geld" aria-hidden="true"></span>${esc(tr(t.preis))}</span>`);
     const heute = key(new Date());
     const termine = k.abende.length > 1
       ? `<p class="kurs-termine"><span class="kurs-termine-titel">${esc(T().termine)}:</span> ${k.abende.map((a) => {

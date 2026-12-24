@@ -1190,3 +1190,54 @@ a.tn-btn { text-decoration: none; -webkit-user-select: none; user-select: none; 
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
 }
+
+/* ---------- Aufgeräumt (Unslop) ---------- */
+:root{--accent:#b30f2a;--accent-dark:#7c0a1d;--border:#eae3e0;--bg:#faf8f7;--text:#231a1c;--muted:#6a5e61;--radius:16px;--shadow:none}
+.ic{display:inline-block;width:16px;height:16px;margin-right:8px;vertical-align:-3px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.ic-cal{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.75%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%274%27%20width%3D%2718%27%20height%3D%2717%27%20rx%3D%272%27/%3E%3Cpath%20d%3D%27M8%202v4M16%202v4M3%2010h18%27/%3E%3C/svg%3E")}
+.ic-uhr{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.75%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%279%27/%3E%3Cpath%20d%3D%27M12%207v5l3%202%27/%3E%3C/svg%3E")}
+.ic-ort{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.75%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%2021s7-6%207-11a7%207%200%201%200-14%200c0%205%207%2011%207%2011z%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2710%27%20r%3D%272.5%27/%3E%3C/svg%3E")}
+.ic-geld{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.75%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%276%27%20width%3D%2718%27%20height%3D%2712%27%20rx%3D%272%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%272.5%27/%3E%3C/svg%3E")}
+.ic-niveau{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.75%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%2020v-5M12%2020V10M19%2020V4%27/%3E%3C/svg%3E")}
+.ic-herz{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.75%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%2020s-8-5-8-11a4%204%200%200%201%208-2%204%204%200%200%201%208%202c0%206-8%2011-8%2011z%27/%3E%3C/svg%3E")}
+.ic-link{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.75%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M9%2015l6-6M11%206l1-1a5%205%200%200%201%207%207l-1%201M13%2018l-1%201a5%205%200%200%201-7-7l1-1%27/%3E%3C/svg%3E")}
+.ic-post{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.75%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%275%27%20width%3D%2718%27%20height%3D%2714%27%20rx%3D%272%27/%3E%3Cpath%20d%3D%27M3%207l9%206%209-6%27/%3E%3C/svg%3E")}
+
+body{line-height:1.55}
+h1,h2,h3{letter-spacing:0}
+.brand{font-weight:600;letter-spacing:0}
+.site-header{background:#4d0915}
+.site-header.mit-foto{background:linear-gradient(180deg,rgba(28,6,12,.55),rgba(28,6,12,.35) 40%,rgba(28,6,12,.82)),url("fiesta-hero.jpg") center 60%/cover no-repeat,#4d0915}
+.hero h1{font-weight:600;text-wrap:balance;max-width:16em}
+.nav a.navlink{border-radius:10px}
+.nav a.navlink.active{color:var(--text)}
+.card{box-shadow:none}
+.naechster{border-top:1px solid var(--border);box-shadow:0 8px 24px rgba(35,26,28,.08)}
+.offer{border-top:1px solid var(--border)}
+.offer h2::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--type);margin-right:12px;vertical-align:2px}
+.naechster-titel{font-weight:500}
+.badge,.type-fiesta .badge{background:none;color:var(--muted);padding:0;font-size:.82rem;font-weight:500;border-radius:0}
+.badge::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--type);margin-right:8px}
+.badge.vorbei-badge{background:none;color:var(--muted)}
+.badge.vorbei-badge::before{display:none}
+.event-date{border-top:0;border-radius:12px;padding:8px 4px}
+.event-date .d{font-weight:600}
+.event-date .m{text-transform:none;font-size:.82rem}
+.event-item h3,.naechster h3{font-weight:600}
+.cal-add-btn,.cal-btn,.chip{border-radius:10px}
+.cal-add-btn{min-height:40px;display:inline-flex;align-items:center}
+.cal-btn{min-width:44px;min-height:44px}
+.chip{border:0;background:transparent;padding:8px 4px;margin-right:12px;min-height:40px}
+.legend{gap:0 8px}
+.chip[aria-pressed="false"]{text-decoration:line-through}
+.cal-grid{gap:0}
+.cal-dow{font-weight:500}
+.cal-day{border:0;border-top:1px solid var(--border);border-radius:0;padding:6px 4px;background:transparent}
+.cal-day.today{border:0;border-top:1px solid var(--border)}
+.cal-day .num{font-weight:500;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;font-variant-numeric:tabular-nums}
+.cal-day.today .num{background:var(--accent);color:#fff}
+.info-chip,.info-chip.awareness{background:none;padding:0;color:var(--muted)}
+.info-chips{gap:4px 16px}
+.kurs-kontakt-btn{border-radius:10px;font-weight:600;box-shadow:none}
+.steps li::before{font-weight:600}
+@media(max-width:700px){.cal-day{min-height:52px;text-align:center}.cal-day .num{margin:0 auto 4px}.cal-event{width:16px;margin:0 auto 2px}}
