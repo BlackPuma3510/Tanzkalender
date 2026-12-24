@@ -228,11 +228,11 @@
 
   function infoChips(t) {
     const chips = [];
-    if (t.art === "kurs" && t.niveau) chips.push(`<span class="info-chip">🎓 ${esc(tr(t.niveau))}</span>`);
+    if (t.art === "kurs" && t.niveau) chips.push(`<span class="info-chip"><span class="ic ic-niveau" aria-hidden="true"></span>${esc(tr(t.niveau))}</span>`);
     const abend = abendText(t);
-    if (abend) chips.push(`<span class="info-chip">🗓️ ${esc(abend)}</span>`);
-    if (t.preis) chips.push(`<span class="info-chip">💶 ${esc(tr(t.preis))}</span>`);
-    if (t.awareness === true) chips.push(`<span class="info-chip awareness">💜 ${esc(T().awJa)}</span>`);
+    if (abend) chips.push(`<span class="info-chip"><span class="ic ic-cal" aria-hidden="true"></span>${esc(abend)}</span>`);
+    if (t.preis) chips.push(`<span class="info-chip"><span class="ic ic-geld" aria-hidden="true"></span>${esc(tr(t.preis))}</span>`);
+    if (t.awareness === true) chips.push(`<span class="info-chip awareness"><span class="ic ic-herz" aria-hidden="true"></span>${esc(T().awJa)}</span>`);
     if (t.awareness === false) chips.push(`<span class="info-chip">${esc(T().awNein)}</span>`);
     return chips.length ? `<div class="info-chips">${chips.join("")}</div>` : "";
   }
@@ -253,10 +253,10 @@
           ${Array.isArray(t.ablauf) && t.ablauf.length ? `<ul class="ablauf">${t.ablauf.map(([zeit, was]) =>
             `<li><span class="zeit">${esc(trZeit(zeit))}</span><span>${esc(tr(was))}</span></li>`).join("")}</ul>` : ""}
           ${t.beschreibung ? `<p class="beschreibung">${esc(t.beschreibung)}</p>` : ""}
-          ${link ? `<p><a class="mehr-link" href="${esc(link)}" target="_blank" rel="noopener">🔗 ${esc(T().seite)}</a></p>` : ""}
-          ${t.art === "kurs" && t.date >= heute ? `<p><a class="mehr-link" href="${KURS_KONTAKT}" target="_blank" rel="noopener">✉️ ${esc(T().kursKontakt)} <span aria-hidden="true">↗</span></a></p>` : ""}
+          ${link ? `<p><a class="mehr-link" href="${esc(link)}" target="_blank" rel="noopener"><span class="ic ic-link" aria-hidden="true"></span>${esc(T().seite)}</a></p>` : ""}
+          ${t.art === "kurs" && t.date >= heute ? `<p><a class="mehr-link" href="${KURS_KONTAKT}" target="_blank" rel="noopener"><span class="ic ic-post" aria-hidden="true"></span>${esc(T().kursKontakt)} <span aria-hidden="true">↗</span></a></p>` : ""}
           ${mitKalender ? `<div class="cal-add">
-            <button type="button" class="cal-add-btn" data-ics="${t.id}">📅 ${esc(T().ics)}</button>
+            <button type="button" class="cal-add-btn" data-ics="${t.id}"><span class="ic ic-cal" aria-hidden="true"></span>${esc(T().ics)}</button>
             <a class="cal-add-btn" href="${esc(googleLink(t))}" target="_blank" rel="noopener">${esc(T().google)}</a>
           </div>` : ""}`;
   }
@@ -278,7 +278,7 @@
           ${tnBlock(t, true)}
           <div class="cal-add">
             <button type="button" class="cal-add-btn details-btn" data-details="${t.id}">${esc(hatMehr ? T().detailsAblauf : T().detailsKurz)}</button>
-            ${t.date >= heute ? `<button type="button" class="cal-add-btn" data-ics="${t.id}">📅 ${esc(T().ics)}</button>` : ""}
+            ${t.date >= heute ? `<button type="button" class="cal-add-btn" data-ics="${t.id}"><span class="ic ic-cal" aria-hidden="true"></span>${esc(T().ics)}</button>` : ""}
           </div>`;
   }
 
@@ -421,7 +421,7 @@
           ${tnBlock(t)}
           <div class="cal-add">
             <button type="button" class="cal-add-btn naechster-details" data-details="${t.id}">${esc(T().detailsAblauf)}</button>
-            <button type="button" class="cal-add-btn" data-ics="${t.id}">📅 ${esc(T().ics)}</button>
+            <button type="button" class="cal-add-btn" data-ics="${t.id}"><span class="ic ic-cal" aria-hidden="true"></span>${esc(T().ics)}</button>
           </div>
         </div>
       </div>`;
