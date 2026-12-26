@@ -7,6 +7,7 @@
   const TEXTE = {
     de: {
       arten: { salsa: "Salsa Abend", fiesta: "Fiesta Latina", kurs: "Tanzkurs", extern: "Externe Veranstaltung" },
+      kuerzel: { salsa: "S", fiesta: "F", kurs: "K", extern: "E" },
       monate: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
       monateKurz: ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"],
       tage: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"],
@@ -16,6 +17,7 @@
       ab: "ab ",
       vorbei: "vorbei", vorbeiMonat: "Diesen Monat schon vorbei",
       leer: "Aktuell sind keine kommenden Termine eingetragen.",
+      leerAuswahl: "Keine weiteren Termine in dieser Auswahl.",
       fehler: "Die Termine konnten gerade nicht geladen werden. Bitte lade die Seite neu.",
       awJa: "Awareness-Team vor Ort", awNein: "Kein Awareness-Team",
       seite: "Zur Seite der Veranstaltung", ics: "In Kalender speichern", google: "Google Kalender",
@@ -28,6 +30,7 @@
     },
     en: {
       arten: { salsa: "Salsa Night", fiesta: "Fiesta Latina", kurs: "Dance class", extern: "External event" },
+      kuerzel: { salsa: "S", fiesta: "F", kurs: "C", extern: "E" },
       monate: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
       monateKurz: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
       tage: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
@@ -37,6 +40,7 @@
       ab: "from ",
       vorbei: "past", vorbeiMonat: "Earlier this month",
       leer: "There are no upcoming events at the moment.",
+      leerAuswahl: "No more events in this selection.",
       fehler: "The events could not be loaded. Please reload the page.",
       awJa: "Awareness team on site", awNein: "No awareness team",
       seite: "Event website", ics: "Add to calendar", google: "Google Calendar",
@@ -49,6 +53,7 @@
     },
     es: {
       arten: { salsa: "Noche de Salsa", fiesta: "Fiesta Latina", kurs: "Clase de baile", extern: "Evento externo" },
+      kuerzel: { salsa: "S", fiesta: "F", kurs: "C", extern: "E" },
       monate: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
       monateKurz: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
       tage: ["lu", "ma", "mi", "ju", "vi", "sá", "do"],
@@ -58,6 +63,7 @@
       ab: "desde las ",
       vorbei: "pasado", vorbeiMonat: "Ya pasados este mes",
       leer: "Por ahora no hay próximos eventos.",
+      leerAuswahl: "No hay más eventos en esta selección.",
       fehler: "No se pudieron cargar los eventos. Vuelve a cargar la página.",
       awJa: "Equipo de awareness presente", awNein: "Sin equipo de awareness",
       seite: "Web del evento", ics: "Añadir al calendario", google: "Google Calendar",
@@ -71,6 +77,8 @@
   };
   const T = () => TEXTE[window.TK_SPRACHE] || TEXTE.de;
   const artName = (id) => T().arten[id] || id;
+  // Buchstabe je Art (Legende und Kalender) – so sind die Arten auch ohne Farbe unterscheidbar
+  const kuerzel = (id) => `<span class="kuerzel" aria-hidden="true">${esc(T().kuerzel[id] || "")}</span>`;
 
   // Häufige deutsche Standardtexte (Ablauf, Titel, Preis) automatisch übersetzen.
   // Frei eingegebene Texte bleiben so, wie das Team sie geschrieben hat.
@@ -111,6 +119,7 @@
   // Termine werden aus assets/termine.json geladen – immer frisch, ohne Browser-Zwischenspeicher,
   // damit Änderungen aus dem Team-Bereich sofort für alle sichtbar sind.
   let termine = [];
+  let geladen = false;    // vorher steht in der Liste noch kein „keine Termine“
   let ladeFehler = false;
 
   function uebernehmen(liste) {
@@ -120,6 +129,7 @@
       .map((t, i) => ({ ...t, fsId: typeof t.id === "string" && t.id ? t.id : null, id: "termin-" + i, date: parse(t.datum) }))
       .sort((a, b) => a.date - b.date || (a.beginn || "").localeCompare(b.beginn || ""));
     TN.merke(termine);
+    geladen = true;
   }
 
   const aktiv = new Set(Object.keys(ARTEN));
@@ -141,7 +151,7 @@
     b.type = "button";
     b.className = "chip type-" + id;
     b.setAttribute("aria-pressed", aktiv.has(id) ? "true" : "false");
-    b.innerHTML = `<span class="dot"></span>${esc(artName(id))}`;
+    b.innerHTML = `${kuerzel(id)}${esc(artName(id))}`;
     b.addEventListener("click", () => {
       if (aktiv.has(id)) aktiv.delete(id); else aktiv.add(id);
       b.setAttribute("aria-pressed", aktiv.has(id) ? "true" : "false");
@@ -184,12 +194,12 @@
         b.type = "button";
         b.className = "cal-event type-" + t.art;
         b.title = `${tr(t.titel)} · ${T().zeit(t.beginn, t.ende)} · ${t.ort}`;
-        b.textContent = `${t.beginn} ${tr(t.titel)}`;
+        b.innerHTML = `${kuerzel(t.art)}<span class="nur-vorlesen">${esc(artName(t.art))}: </span><span class="cal-event-text">${esc(t.beginn)} ${esc(tr(t.titel))}</span>`;
         if (t.date < heute) b.classList.add("vorbei");
         b.addEventListener("click", () => oeffneDetails(t, zelle));
         zelle.appendChild(b);
       });
-      // Der ganze Tag ist antippbar (auf dem Handy sind die Termine nur schmale Striche)
+      // Der ganze Tag ist antippbar (auf dem Handy steht dort nur der Buchstabe der Art)
       if (tagesTermine.length) {
         zelle.classList.add("hat-termin");
         zelle.addEventListener("click", (ev) => {
@@ -294,15 +304,25 @@
 
   // ---------- Liste: kommende Termine + diesen Monat schon vorbei ----------
   function renderListe() {
-    const kommend = termine.filter((t) => aktiv.has(t.art) && t.date >= heute);
+    // Der nächste Termin steht schon groß oben und wird hier nicht wiederholt. Verglichen wird
+    // genau dieser Termin: Passt er nicht zum Filter, fehlt in der Liste deshalb nichts.
+    const oben = naechsterTermin();
+    const kommend = termine.filter((t) => aktiv.has(t.art) && t.date >= heute && t !== oben);
     const monatsAnfang = new Date(heute.getFullYear(), heute.getMonth(), 1);
     const vorbei = termine.filter((t) => aktiv.has(t.art) && t.date < heute && t.date >= monatsAnfang);
     let html = kommend.map(terminZeile).join("");
     if (!kommend.length) {
-      html = ladeFehler
-        ? `<li class="empty">${esc(T().fehler)}</li>`
-        : `<li class="empty">${esc(T().leer)}</li>`;
+      const gefiltert = aktiv.size < Object.keys(ARTEN).length;
+      const text = ladeFehler ? T().fehler
+        : !geladen ? ""
+        : !oben ? T().leer               // es gibt gar keinen kommenden Termin
+        : gefiltert ? T().leerAuswahl    // nur in dieser Auswahl gibt es keinen weiteren
+        : "";                            // der einzige Termin steht oben
+      html = text ? `<li class="empty">${esc(text)}</li>` : "";
     }
+    // Überschrift nur, wenn darunter auch kommende Termine oder ein Hinweis dazu stehen
+    document.getElementById("liste-titel").hidden = !!oben || !html;
+    document.getElementById("liste-titel-weitere").hidden = !oben || !html;
     if (vorbei.length) {
       html += `
       <li class="vorbei-block">
@@ -313,6 +333,7 @@
       </li>`;
     }
     liste.innerHTML = html;
+    document.getElementById("termine").hidden = !html;
   }
 
   // ---------- Detailfenster (auch für vergangene Termine) ----------
@@ -400,9 +421,11 @@
 
   // ---------- Nächster Termin (ganz oben) ----------
   const naechsterBox = document.getElementById("naechster");
+  // Unabhängig vom Filter: oben steht immer der wirklich nächste Termin
+  function naechsterTermin() { return termine.find((x) => x.date >= heute); }
   function renderNaechster() {
     if (!naechsterBox) return;
-    const t = termine.find((x) => x.date >= heute);
+    const t = naechsterTermin();
     if (!t) { naechsterBox.hidden = true; return; }
     const tage = Math.round((t.date - heute) / 86400000);
     const wann = tage === 0 ? T().heuteAbend : tage === 1 ? T().morgen : T().inTagen(tage);
@@ -418,12 +441,12 @@
           <h3>${esc(tr(t.titel))}</h3>
           <div class="event-meta">${esc(datumText(t.date))} · ${esc(T().zeit(t.beginn, t.ende))} · ${ortLink(t)}</div>
           ${infoChips(t)}
-          ${tnBlock(t)}
-          <div class="cal-add">
-            <button type="button" class="cal-add-btn naechster-details" data-details="${t.id}">${esc(T().detailsAblauf)}</button>
-            <button type="button" class="cal-add-btn" data-ics="${t.id}"><span class="ic ic-cal" aria-hidden="true"></span>${esc(T().ics)}</button>
-          </div>
         </div>
+      </div>
+      ${tnBlock(t)}
+      <div class="cal-add">
+        <button type="button" class="cal-add-btn naechster-details" data-details="${t.id}">${esc(T().detailsAblauf)}</button>
+        <button type="button" class="cal-add-btn" data-ics="${t.id}"><span class="ic ic-cal" aria-hidden="true"></span>${esc(T().ics)}</button>
       </div>`;
     naechsterBox.hidden = false;
   }
@@ -528,7 +551,9 @@
   });
 
   function zeige(id) {
-    const el = document.getElementById(id);
+    // Der nächste Termin steht nicht in der Liste, sondern oben
+    const oben = naechsterTermin();
+    const el = document.getElementById(id) || (oben && oben.id === id ? naechsterBox : null);
     if (!el) return;
     el.scrollIntoView({ behavior: "smooth", block: "center" });
     el.classList.remove("highlight");

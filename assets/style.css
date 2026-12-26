@@ -443,9 +443,7 @@ h2 { margin-top: 0; }
   .kurs:hover .event-date { transform: rotate(-4deg) scale(1.05); }
 }
 @media (max-width: 700px) {
-  .kurs { grid-template-columns: 54px 1fr; gap: 12px; }
-  /* Handy: die Knöpfe nutzen die ganze Breite (unter dem Datum ist Platz) – so passen sie nebeneinander */
-  .kurs .teilnahme { margin-left: -66px; }
+  .kurs { gap: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .kurs-schritt { animation: none !important; }
@@ -507,14 +505,6 @@ footer {
 @media (max-width: 700px) {
   .card { padding: 16px; }
   .cal-day { min-height: 54px; padding: 2px; }
-  .cal-event {
-    font-size: 0;
-    height: 6px;
-    padding: 0;
-    border-left: 0;
-    background: var(--type);
-    border-radius: 3px;
-  }
   .event-item { grid-template-columns: 56px 1fr; gap: 12px; }
   .ablauf li { grid-template-columns: 1fr; gap: 0; }
 }
@@ -750,7 +740,6 @@ fieldset.f-gruppe.fehlt .f-art span { border-color: var(--accent); }
   .naechster h3 { font-size: 1.15rem; }
   .cal-day.hat-termin { background: color-mix(in srgb, var(--accent) 5%, var(--surface)); }
   .cal-day.hat-termin:active { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
-  .cal-event { height: 8px; pointer-events: none; }
 }
 
 /* ---------- Neu hier? ---------- */
@@ -1004,11 +993,6 @@ a, button, summary, .chip, .cal-day, .event-date, img.avatar, .f-art span {
 .tn-meldung.fehler { color: var(--accent); }
 .tn-meldung.neu { animation: tk-auftauchen 0.25s ease-out; }
 
-/* Handy: bei „Nächster Termin“ nutzt der Kasten die ganze Breite (unter dem Datum ist Platz) */
-@media (max-width: 700px) {
-  .naechster .teilnahme { margin-left: -68px; }
-}
-
 .tn-btn:active { transform: scale(0.96); }
 @media (hover: hover) and (pointer: fine) {
   .tn-btn:hover { transform: translateY(-1px); }
@@ -1244,7 +1228,7 @@ h1,h2,h3{letter-spacing:0}
 .info-chips{gap:4px 16px}
 .kurs-kontakt-btn{border-radius:10px;font-weight:600;box-shadow:none}
 .steps li::before{font-weight:600}
-@media(max-width:700px){.cal-day{min-height:52px;text-align:center}.cal-day .num{margin:0 auto 4px}.cal-event{width:16px;margin:0 auto 2px}}
+@media(max-width:700px){.cal-day{min-height:52px;text-align:center}.cal-day .num{margin:0 auto 4px}}
 
 /* ---------- Fotos beim Erscheinen einmal aufdecken (gestartet in fotos.js) ---------- */
 /* Versteckt wird nur mit JavaScript und nur, wenn Bewegung erwünscht ist */
@@ -1257,3 +1241,90 @@ h1,h2,h3{letter-spacing:0}
 }
 @keyframes tk-foto-wischen { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes tk-foto-kreis { from { clip-path: circle(0%); } to { clip-path: circle(72%); } }
+
+/* ---------- Übersicht: Kalender, Kopfbereich, große Schrift ---------- */
+/* „.seite“ steht am <body> aller öffentlichen Seiten – der Team-Bereich bleibt davon unberührt */
+
+/* Buchstabe je Art: gleich in Legende und Kalender, auch ohne Farbe unterscheidbar */
+.kuerzel {
+  flex: none; display: inline-grid; place-items: center;
+  width: 1.25rem; height: 1.25rem; max-width: 100%;
+  border-radius: 6px; background: var(--etikett); color: #fff;
+  font-size: 0.8rem; font-weight: 700; line-height: 1;
+}
+.type-fiesta .kuerzel { color: #3a2a00; }
+.type-kurs .kuerzel { border-radius: 50%; }
+.type-extern .kuerzel { background: var(--surface); color: #5b5b5b; box-shadow: inset 0 0 0 2px #6b6b6b; }
+.seite .chip { min-height: 44px; text-align: left; }
+
+.cal-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.cal-event { display: flex; align-items: center; gap: 6px; }
+.cal-event .kuerzel { width: 1.05rem; height: 1.05rem; font-size: 0.7rem; border-radius: 4px; }
+.cal-event.type-kurs .kuerzel { border-radius: 50%; }
+.cal-event-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+@media (max-width: 700px) {
+  /* Kalender über die ganze Bildschirmbreite: So ist ein Tag auch bei 320 px noch 44 px breit */
+  .kalender { margin-left: -16px; margin-right: -16px; border-left: 0; border-right: 0; border-radius: 0; }
+  .kalender .cal-grid { margin: 0 -10px; }
+  .cal-day {
+    min-height: 60px; padding: 6px 2px;
+    display: flex; flex-wrap: wrap; align-content: flex-start; justify-content: center; gap: 3px;
+  }
+  .cal-day .num { flex: 0 0 100%; width: auto; height: auto; min-height: 24px; margin: 0; white-space: nowrap; border-radius: 0; }
+  .cal-day.today .num { flex: none; min-width: 24px; margin: 0 20%; border-radius: 999px; }
+  .seite .naechster .cal-add-btn { padding-left: 10px; padding-right: 10px; }
+  /* Getippt wird auf den ganzen Tag, der Buchstabe ist nur die Markierung */
+  .cal-event { width: auto; max-width: 100%; margin: 0; padding: 0; border: 0; background: none; overflow: visible; pointer-events: none; }
+  .cal-event .kuerzel { width: 1.15rem; height: 1.15rem; font-size: 0.75rem; }
+  .cal-event.vorbei { opacity: 0.7; }
+  .cal-event-text { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* Kopffoto: Der obere Teil (Zeltgiebel mit Firmenschild) liegt über dem sichtbaren Rand.
+   Die Ebene ist nach oben um 79 % höher als der Kopfbereich, damit bleiben die oberen 44 % des Fotos
+   immer verdeckt – bei jeder Fensterbreite. Die Farbschicht deckt nur den sichtbaren Teil (100 / 179). */
+.site-header.mit-foto { overflow: hidden; }
+.site-header.mit-foto::before {
+  top: -79%;
+  background:
+    linear-gradient(180deg, rgba(28,6,12,.55), rgba(28,6,12,.35) 40%, rgba(28,6,12,.82)) bottom / 100% 55.9% no-repeat,
+    url("fiesta-hero.jpg") center 45% / cover no-repeat,
+    #4d0915;
+}
+
+/* Kopfbereich am Handy: weniger Höhe, damit der nächste Termin weiter oben steht */
+@media (max-width: 700px) {
+  .seite .nav { padding: 10px 16px 6px; row-gap: 6px; }
+  .seite .brand { font-size: 1.05rem; line-height: 1.3; }
+  .seite .hero { padding: 12px 16px 40px; }
+  .seite .hero h1 { font-size: 1.5rem; margin-bottom: 4px; }
+  .seite .hero p { font-size: 0.95rem; line-height: 1.45; }
+  .seite .hero-link { margin-top: 6px !important; }
+}
+@media (max-width: 359px) {
+  .seite .brand { font-size: 1rem; }
+  .seite .sprache-btn { padding-left: 5px; padding-right: 5px; }
+  .seite .nav ul { gap: 0; }
+  .seite .nav a.navlink { padding: 6px 6px; font-size: 0.84rem; }
+  .seite .hero h1 { font-size: 1.35rem; }
+}
+
+/* Große Schrift auf schmalen Bildschirmen: Text rutscht unter das Datum, statt seitlich herauszulaufen */
+.seite { overflow-wrap: break-word; }
+.seite h1, .seite h2, .seite h3, .seite a:not(.tn-btn) { overflow-wrap: anywhere; }
+.seite .event-item, .seite .naechster-zeile, .seite .kurs, .seite .kurs-kontakt { display: flex; flex-wrap: wrap; }
+.seite .event-date { flex: none; min-width: 70px; }
+.seite .event-item > :last-child, .seite .naechster-zeile > :last-child,
+.seite .kurs-inhalt, .seite .kurs-kontakt > :last-child { flex: 1 1 9rem; min-width: 0; }
+.seite .kurs > .teilnahme { flex: 1 1 100%; min-width: 0; margin-top: 0; }
+.seite .cal-head h2 { min-width: 0; font-size: min(1.4rem, 8vw); text-align: center; }
+.seite .cal-btn { flex: none; max-width: 100%; }
+.seite .tn-btn { min-width: fit-content; white-space: normal; overflow-wrap: anywhere; }
+.seite .termin-dialog { overflow-wrap: anywhere; }
+.seite .tn-teil, .seite .tn-int { white-space: normal; }
+.seite .ablauf .zeit { white-space: normal; }
+.seite .ablauf li > * { min-width: 0; }
+@media (max-width: 700px) {
+  .seite .event-date { min-width: 56px; }
+}

@@ -170,8 +170,8 @@
             ${chips.length ? `<div class="info-chips">${chips.join("")}</div>` : ""}
             ${termine}
             ${t.beschreibung ? `<p class="beschreibung">${esc(t.beschreibung)}</p>` : ""}
-            ${TN.block(t)}
           </div>
+          ${TN.block(t)}
         </li>`;
   }
 
