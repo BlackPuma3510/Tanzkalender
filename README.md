@@ -68,5 +68,6 @@ Zugang entziehen: Dokument in `team` löschen (oder Konto in Authentication deak
 - Der Standard-Ablaufplan steht in `assets/admin.js` (`ABLAUF_STANDARD`).
 - Beim Ort eines Termins am besten Name + Straße + Stadt eintragen (z. B. „Glashaus, Universitätsstraße, 95447 Bayreuth“). Der Ort wird auf der Seite automatisch zum Karten-Link.
 - Der nächste Termin steht nur oben in der großen Karte, nicht noch einmal in der Liste „Weitere Termine“.
+- Überschriften: Schrift „Bricolage Grotesque“, liegt lokal in `assets/schrift/` (Lizenz: `OFL.txt`). Keine Schriften von fremden Servern laden.
 - Im Kalender und in der Legende hat jede Art einen Buchstaben (z. B. S = Salsa Abend). Er steht je Sprache in `assets/kalender.js` unter `kuerzel`.
 - Bei Änderungen an CSS/JS die Versionsnummer `?v=…` in den HTML-Dateien erhöhen, damit Browser die neuen Dateien laden.
