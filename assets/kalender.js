@@ -23,7 +23,7 @@
       seite: "Zur Seite der Veranstaltung", ics: "In Kalender speichern", google: "Google Kalender",
       icsAblauf: "Ablauf:", icsEintritt: "Eintritt: ", icsMehr: "Mehr Infos: ", icsAlle: "Alle Termine: ",
       zurueck: "Vorheriger Monat", weiter: "Nächster Monat", filter: "Nach Art filtern", schliessen: "Schließen", details: "Termin-Details",
-      heuteAbend: "heute", morgen: "morgen", inTagen: (n) => `in ${n} Tagen`, detailsAblauf: "Details & Ablauf", detailsKurz: "Details",
+      heute: "Heute", morgen: "Morgen", nochTage: (n) => `Noch ${n} Tage`, detailsAblauf: "Details & Ablauf", detailsKurz: "Details",
       icsPreis: "Preis: ",
       abende: (n) => (n === 1 ? "1 Abend" : `${n} Abende`), abendVon: (i, n) => `Abend ${i} von ${n}`,
       kursKontakt: "Fragen zum Kurs? Schreib Jessica"
@@ -46,7 +46,7 @@
       seite: "Event website", ics: "Add to calendar", google: "Google Calendar",
       icsAblauf: "Schedule:", icsEintritt: "Entry: ", icsMehr: "More info: ", icsAlle: "All events: ",
       zurueck: "Previous month", weiter: "Next month", filter: "Filter by type", schliessen: "Close", details: "Event details",
-      heuteAbend: "today", morgen: "tomorrow", inTagen: (n) => `in ${n} days`, detailsAblauf: "Details & schedule", detailsKurz: "Details",
+      heute: "Today", morgen: "Tomorrow", nochTage: (n) => `${n} days to go`, detailsAblauf: "Details & schedule", detailsKurz: "Details",
       icsPreis: "Price: ",
       abende: (n) => (n === 1 ? "1 session" : `${n} sessions`), abendVon: (i, n) => `Session ${i} of ${n}`,
       kursKontakt: "Questions about the class? Write to Jessica"
@@ -69,7 +69,7 @@
       seite: "Web del evento", ics: "Añadir al calendario", google: "Google Calendar",
       icsAblauf: "Programa:", icsEintritt: "Entrada: ", icsMehr: "Más información: ", icsAlle: "Todos los eventos: ",
       zurueck: "Mes anterior", weiter: "Mes siguiente", filter: "Filtrar por tipo", schliessen: "Cerrar", details: "Detalles del evento",
-      heuteAbend: "hoy", morgen: "mañana", inTagen: (n) => `en ${n} días`, detailsAblauf: "Detalles y programa", detailsKurz: "Detalles",
+      heute: "Hoy", morgen: "Mañana", nochTage: (n) => `Faltan ${n} días`, detailsAblauf: "Detalles y programa", detailsKurz: "Detalles",
       icsPreis: "Precio: ",
       abende: (n) => (n === 1 ? "1 clase" : `${n} clases`), abendVon: (i, n) => `Clase ${i} de ${n}`,
       kursKontakt: "¿Preguntas sobre el curso? Escribe a Jessica"
@@ -428,21 +428,20 @@
     const t = naechsterTermin();
     if (!t) { naechsterBox.hidden = true; return; }
     const tage = Math.round((t.date - heute) / 86400000);
-    const wann = tage === 0 ? T().heuteAbend : tage === 1 ? T().morgen : T().inTagen(tage);
-    naechsterBox.className = "card naechster type-" + t.art;
-    document.getElementById("naechster-inhalt").innerHTML = `
-      <div class="naechster-zeile">
-        <div class="event-date">
-          <span class="d">${t.date.getDate()}</span>
-          <span class="m">${T().monateKurz[t.date.getMonth()]}</span>
-        </div>
-        <div>
-          <span class="badge">${esc(artName(t.art))}</span> <span class="naechster-wann">${esc(wann)}</span>
-          <h3>${esc(tr(t.titel))}</h3>
-          <div class="event-meta">${esc(datumText(t.date))} · ${esc(T().zeit(t.beginn, t.ende))} · ${ortLink(t)}</div>
-          ${infoChips(t)}
-        </div>
+    const wann = tage === 0 ? T().heute : tage === 1 ? T().morgen : T().nochTage(tage);
+    naechsterBox.className = "naechster type-" + t.art;
+    // Das vollständige Datum steht auch im Text daneben, deshalb wird das große nicht vorgelesen
+    document.getElementById("naechster-datum").innerHTML = `
+      <div class="karte-datum" aria-hidden="true">
+        <span class="karte-tag">${t.date.getDate()}</span>
+        <span class="karte-monat">${esc(T().monate[t.date.getMonth()])}<small>${esc(T().tageLang[t.date.getDay()])}</small></span>
       </div>
+      <span class="naechster-wann">${esc(wann)}</span>`;
+    document.getElementById("naechster-inhalt").innerHTML = `
+      <span class="badge">${esc(artName(t.art))}</span>
+      <h3>${esc(tr(t.titel))}</h3>
+      <div class="event-meta">${esc(datumText(t.date))} · ${esc(T().zeit(t.beginn, t.ende))} · ${ortLink(t)}</div>
+      ${infoChips(t)}
       ${tnBlock(t)}
       <div class="cal-add">
         <button type="button" class="cal-add-btn naechster-details" data-details="${t.id}">${esc(T().detailsAblauf)}</button>
