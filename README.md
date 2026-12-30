@@ -64,7 +64,7 @@ Zugang entziehen: Dokument in `team` löschen (oder Konto in Authentication deak
 
 ## Technisches
 
-- Die Termine kommen aus Firestore. `assets/termine.json` ist nur noch eine Sicherung, die angezeigt wird, falls Firebase nicht erreichbar ist.
+- Die Termine kommen aus Firestore. `assets/termine.json` ist nur eine Sicherung, die angezeigt wird, falls Firebase nicht erreichbar ist. Sie wird nicht automatisch aktualisiert (Stand: 30.12.2026) und sollte nach größeren Terminänderungen erneuert werden.
 - Der Standard-Ablaufplan steht in `assets/admin.js` (`ABLAUF_STANDARD`).
 - Beim Ort eines Termins am besten Name + Straße + Stadt eintragen (z. B. „Glashaus, Universitätsstraße, 95447 Bayreuth“). Der Ort wird auf der Seite automatisch zum Karten-Link.
 - Der nächste Termin steht nur oben in der großen Karte, nicht noch einmal in der Liste „Weitere Termine“.

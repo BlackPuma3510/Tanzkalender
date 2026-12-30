@@ -620,7 +620,7 @@
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((daten) => daten.termine);
 
-  import("./daten.js?v=4")
+  import("./daten.js?v=5")
     .then((m) => m.ladeTermine())
     .catch(ausDatei)
     .then(uebernehmen)

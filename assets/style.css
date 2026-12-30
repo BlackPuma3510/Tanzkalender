@@ -1493,3 +1493,9 @@ h1,h2,h3{letter-spacing:0}
 .monat-block { padding: 0; border-bottom: 1px solid var(--border); }
 .monat-block:last-child { border-bottom: 0; }
 .monat-block summary { display: flex; min-height: 52px; font-size: 1.1rem; color: var(--text); }
+
+/* ---------- Menü und Sprachwahl: unsichtbar größere Tippfläche am Handy ---------- */
+@media (pointer: coarse) {
+  .nav a.navlink, .sprache-btn { position: relative; }
+  .nav a.navlink::after, .sprache-btn::after { content: ""; position: absolute; inset: -7px 0; }
+}
