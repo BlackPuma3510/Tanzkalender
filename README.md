@@ -7,7 +7,7 @@ Statische Webseite (GitHub Pages):
 - `team.html` – **Über uns**: Sven, Jessica und Jonny
 - `neu.html` – **Neu hier?**: Fragen und Antworten für alle, die zum ersten Mal kommen (Ort, Eintritt, Auffordern, Alter …)
 - `kontakt.html` – **Kontakt**: Kontaktformular (über Form.taxi, Nachrichten kommen in tanzkalender@outlook.de an). Der Formular-Code steht im `action`-Link des Formulars.
-- `404.html` – **Fehlerseite** für falsche Adressen (GitHub Pages zeigt sie automatisch). Wichtig beim Umzug auf eine eigene Domain: im `<base href="/Tanzkalender/">` den Pfad auf `/` ändern.
+- `404.html` – **Fehlerseite** für falsche Adressen (GitHub Pages zeigt sie automatisch). Der Pfad im `<base href="/">` passt zur eigenen Domain latin-tanzkalender.de.
 - `team-bereich.html` – **Team-Bereich** mit Termin-Assistent (Link unten in der Fußzeile)
 
 ## Termine eintragen – Termin-Assistent
