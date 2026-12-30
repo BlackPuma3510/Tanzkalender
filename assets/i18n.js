@@ -33,7 +33,7 @@
     "datenschutz": ["Datenschutz", "Privacy", "Privacidad"],
     "404":         ["Seite nicht gefunden", "Page not found", "Página no encontrada"]
   };
-  const NAME = ["Tanzkalender Bayreuth und Umgebung", "Tanzkalender Bayreuth – dance calendar", "Tanzkalender Bayreuth – calendario de baile"];
+  const NAME = ["Latin-Tanzkalender Bayreuth und Umgebung", "Latin-Tanzkalender Bayreuth – Latin dance calendar", "Latin-Tanzkalender Bayreuth – calendario de baile latino"];
 
   function setzeTitel(l) {
     const seite = document.documentElement.dataset.seite ||

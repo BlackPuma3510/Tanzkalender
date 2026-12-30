@@ -1,4 +1,4 @@
-# Tanzkalender Bayreuth und Umgebung
+# Latin-Tanzkalender Bayreuth und Umgebung
 
 Statische Webseite (GitHub Pages):
 
