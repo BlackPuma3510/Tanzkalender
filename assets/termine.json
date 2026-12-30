@@ -1,205 +1,1390 @@
 {
-  "ablaufStandard": [
-    [
-      "21:00",
-      "Einlass"
-    ],
-    [
-      "21:15",
-      "Kostenloser Workshop – ohne Vorkenntnisse"
-    ],
-    [
-      "22:00–24:00",
-      "Freies Tanzen (Salsa, Bachata, Merengue)"
-    ],
-    [
-      "ab 24:00",
-      "Zeit für Songwünsche & Latin Party"
-    ]
+ "ablaufStandard": [
+  [
+   "21:00",
+   "Einlass"
   ],
-  "termine": [
-    {
-      "datum": "2026-11-27",
-      "beginn": "21:00",
-      "art": "salsa",
-      "titel": "Salsa Abend",
-      "ort": "Glashaus, Universitätsstraße, 95447 Bayreuth",
-      "ablauf": [
-        [
-          "21:00",
-          "Einlass"
-        ],
-        [
-          "21:15",
-          "Kostenloser Workshop – ohne Vorkenntnisse"
-        ],
-        [
-          "22:00–24:00",
-          "Freies Tanzen (Salsa, Bachata, Merengue)"
-        ],
-        [
-          "ab 24:00",
-          "Zeit für Songwünsche & Latin Party"
-        ]
-      ]
-    },
-    {
-      "datum": "2026-12-05",
-      "beginn": "21:00",
-      "ende": "02:00",
-      "art": "fiesta",
-      "titel": "Fiesta Latina",
-      "ort": "Bayreuth",
-      "ablauf": [
-        [
-          "21:00",
-          "Einlass"
-        ],
-        [
-          "21:15",
-          "Kostenloser Workshop – ohne Vorkenntnisse"
-        ],
-        [
-          "22:00–24:00",
-          "Freies Tanzen (Salsa, Bachata, Merengue)"
-        ],
-        [
-          "ab 24:00",
-          "Zeit für Songwünsche & Latin Party"
-        ]
-      ]
-    },
-    {
-      "datum": "2026-12-11",
-      "beginn": "21:00",
-      "art": "salsa",
-      "titel": "Salsa Abend",
-      "ort": "Glashaus, Universitätsstraße, 95447 Bayreuth",
-      "ablauf": [
-        [
-          "21:00",
-          "Einlass"
-        ],
-        [
-          "21:15",
-          "Kostenloser Workshop – ohne Vorkenntnisse"
-        ],
-        [
-          "22:00–24:00",
-          "Freies Tanzen (Salsa, Bachata, Merengue)"
-        ],
-        [
-          "ab 24:00",
-          "Zeit für Songwünsche & Latin Party"
-        ]
-      ]
-    },
-    {
-      "datum": "2026-12-19",
-      "beginn": "21:00",
-      "ende": "02:00",
-      "art": "fiesta",
-      "titel": "Fiesta Latina – Weihnachtsspecial",
-      "ort": "Bayreuth",
-      "ablauf": [
-        [
-          "21:00",
-          "Einlass"
-        ],
-        [
-          "21:15",
-          "Kostenloser Workshop – ohne Vorkenntnisse"
-        ],
-        [
-          "22:00–24:00",
-          "Freies Tanzen (Salsa, Bachata, Merengue)"
-        ],
-        [
-          "ab 24:00",
-          "Zeit für Songwünsche & Latin Party"
-        ]
-      ]
-    },
-    {
-      "datum": "2026-12-31",
-      "beginn": "21:00",
-      "ende": "03:00",
-      "art": "fiesta",
-      "titel": "Silvester Fiesta Latina",
-      "ort": "Bayreuth",
-      "ablauf": [
-        [
-          "21:00",
-          "Einlass"
-        ],
-        [
-          "21:15",
-          "Kostenloser Workshop – ohne Vorkenntnisse"
-        ],
-        [
-          "22:00–24:00",
-          "Freies Tanzen (Salsa, Bachata, Merengue)"
-        ],
-        [
-          "24:00",
-          "Anstoßen aufs neue Jahr"
-        ],
-        [
-          "ab 00:15",
-          "Songwünsche & Latin Party"
-        ]
-      ]
-    },
-    {
-      "datum": "2027-01-08",
-      "beginn": "21:00",
-      "art": "salsa",
-      "titel": "Salsa Abend",
-      "ort": "Glashaus, Universitätsstraße, 95447 Bayreuth",
-      "ablauf": [
-        [
-          "21:00",
-          "Einlass"
-        ],
-        [
-          "21:15",
-          "Kostenloser Workshop – ohne Vorkenntnisse"
-        ],
-        [
-          "22:00–24:00",
-          "Freies Tanzen (Salsa, Bachata, Merengue)"
-        ],
-        [
-          "ab 24:00",
-          "Zeit für Songwünsche & Latin Party"
-        ]
-      ]
-    },
-    {
-      "datum": "2027-01-23",
-      "beginn": "21:00",
-      "ende": "02:00",
-      "art": "fiesta",
-      "titel": "Fiesta Latina",
-      "ort": "Bayreuth",
-      "ablauf": [
-        [
-          "21:00",
-          "Einlass"
-        ],
-        [
-          "21:15",
-          "Kostenloser Workshop – ohne Vorkenntnisse"
-        ],
-        [
-          "22:00–24:00",
-          "Freies Tanzen (Salsa, Bachata, Merengue)"
-        ],
-        [
-          "ab 24:00",
-          "Zeit für Songwünsche & Latin Party"
-        ]
-      ]
-    }
+  [
+   "21:15",
+   "Kostenloser Workshop – ohne Vorkenntnisse"
+  ],
+  [
+   "22:00–24:00",
+   "Freies Tanzen (Salsa, Bachata, Merengue)"
+  ],
+  [
+   "ab 24:00",
+   "Zeit für Songwünsche & Latin Party"
   ]
+ ],
+ "termine": [
+  {
+   "datum": "2026-12-05",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "extern",
+   "titel": "4-Area-Party Bamberg",
+   "ort": "Veranstaltung der Tanzschule Scholz, Ohmstraße 13 Bamberg",
+   "ablauf": [
+    [
+     "19:00",
+     "verschiedene Workshops"
+    ],
+    [
+     "21:00",
+     "Party auf vier Areas: Salsa Bachata Kiz Discofox"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-01-13",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-01-20",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-01-27",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-02-03",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-02-10",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-02-17",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-02-24",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-03-03",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-03-10",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-03-17",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-03-24",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-03-31",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-04-07",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-04-14",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-04-21",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-04-28",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-05-05",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-05-12",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-05-19",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-05-26",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-06-02",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-06-09",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-06-16",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-06-23",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-06-30",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-07-07",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-07-14",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-07-21",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-07-28",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-08-04",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-08-11",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-08-18",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-08-25",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-09-01",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-09-08",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-09-15",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-09-22",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-09-29",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-10-06",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-10-13",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-10-20",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-10-27",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-11-03",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-11-10",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-11-17",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-11-24",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-12-01",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-12-08",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-12-15",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  },
+  {
+   "datum": "2027-12-22",
+   "beginn": "21:00",
+   "ende": "01:00",
+   "art": "salsa",
+   "titel": "Salsa Abend",
+   "ort": "Glashaus Universitätsstraße, 95447 Bayreuth-Frankengut",
+   "preis": "1€ Monatsmitgliedskarte oder 6€ Jahresmitgliedkarte",
+   "ablauf": [
+    [
+     "21:00",
+     "Einlass"
+    ],
+    [
+     "21:15",
+     "Kostenloser Workshop – ohne Vorkenntnisse"
+    ],
+    [
+     "22:00–24:00",
+     "Freies Tanzen (Salsa, Bachata, Merengue)"
+    ],
+    [
+     "ab 24:00",
+     "Zeit für Songwünsche & Latin Party"
+    ]
+   ]
+  }
+ ]
 }

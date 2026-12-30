@@ -1,6 +1,6 @@
 // Lädt die Termine für den öffentlichen Kalender aus Firestore.
 import { app } from "./firebase.js?v=4";
-import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import { getFirestore, collection, getDocsFromServer } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const db = getFirestore(app);
 
@@ -15,6 +15,8 @@ export function ausFirestore(id, d) {
 }
 
 export async function ladeTermine() {
-  const snap = await getDocs(collection(db, "termine"));
+  // Bewusst „FromServer“: getDocs liefert ohne Verbindung einfach eine leere Liste statt eines
+  // Fehlers – dann stünde dort „keine Termine“, statt dass die Sicherung termine.json einspringt.
+  const snap = await getDocsFromServer(collection(db, "termine"));
   return snap.docs.map((doc) => ausFirestore(doc.id, doc.data()));
 }

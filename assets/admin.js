@@ -7,8 +7,8 @@
  * (Dokument-ID = Nutzer-UID, Feld "name").
  */
 import { app } from "./firebase.js?v=4";
-import { ausFirestore } from "./daten.js?v=4";
-import * as werKommt from "./wer-kommt.js?v=2";
+import { ausFirestore } from "./daten.js?v=5";
+import * as werKommt from "./wer-kommt.js?v=3";
 import {
   getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";

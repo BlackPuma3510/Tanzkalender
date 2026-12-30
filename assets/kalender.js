@@ -302,7 +302,39 @@
         </div>
       </li>`;
 
-  // ---------- Liste: kommende Termine + diesen Monat schon vorbei ----------
+  // Eingeklappter Block. Was jemand aufgeklappt hat, bleibt offen, wenn die Liste neu gebaut wird
+  // (Filter, Sprache, frisch geladene Termine).
+  const offen = new Set();
+  const klappBlock = (schluessel, klasse, text, eintraege) => `
+      <li class="${klasse}">
+        <details data-block="${schluessel}"${offen.has(schluessel) ? " open" : ""}>
+          <summary>${esc(text)} (${eintraege.length})</summary>
+          <ul class="event-list">${eintraege.map(terminZeile).join("")}</ul>
+        </details>
+      </li>`;
+  // „toggle“ steigt nicht auf, deshalb wird es schon auf dem Weg nach unten abgefangen
+  liste.addEventListener("toggle", (ev) => {
+    const block = ev.target.dataset && ev.target.dataset.block;
+    if (!block || !ev.target.isConnected) return;
+    if (ev.target.open) offen.add(block); else offen.delete(block);
+  }, true);
+
+  // Spätere Monate: je Monat ein eingeklappter Block, damit die Seite kurz bleibt
+  function monatsBloecke(spaeter) {
+    const monate = new Map();
+    spaeter.forEach((t) => {
+      const schluessel = t.date.getFullYear() + "-" + (t.date.getMonth() + 1);
+      if (!monate.has(schluessel)) monate.set(schluessel, []);
+      monate.get(schluessel).push(t);
+    });
+    return [...monate].map(([schluessel, eintraege]) => {
+      const d = eintraege[0].date;
+      const name = T().monate[d.getMonth()];
+      return klappBlock(schluessel, "vorbei-block monat-block", name[0].toUpperCase() + name.slice(1) + " " + d.getFullYear(), eintraege);
+    }).join("");
+  }
+
+  // ---------- Liste: dieser Monat offen, spätere Monate und schon Vorbeies eingeklappt ----------
   function renderListe() {
     // Der nächste Termin steht schon groß oben und wird hier nicht wiederholt. Verglichen wird
     // genau dieser Termin: Passt er nicht zum Filter, fehlt in der Liste deshalb nichts.
@@ -310,7 +342,9 @@
     const kommend = termine.filter((t) => aktiv.has(t.art) && t.date >= heute && t !== oben);
     const monatsAnfang = new Date(heute.getFullYear(), heute.getMonth(), 1);
     const vorbei = termine.filter((t) => aktiv.has(t.art) && t.date < heute && t.date >= monatsAnfang);
-    let html = kommend.map(terminZeile).join("");
+    const naechsterMonat = new Date(heute.getFullYear(), heute.getMonth() + 1, 1);
+    let html = kommend.filter((t) => t.date < naechsterMonat).map(terminZeile).join("")
+      + monatsBloecke(kommend.filter((t) => t.date >= naechsterMonat));
     if (!kommend.length) {
       const gefiltert = aktiv.size < Object.keys(ARTEN).length;
       const text = ladeFehler ? T().fehler
@@ -324,13 +358,7 @@
     document.getElementById("liste-titel").hidden = !!oben || !html;
     document.getElementById("liste-titel-weitere").hidden = !oben || !html;
     if (vorbei.length) {
-      html += `
-      <li class="vorbei-block">
-        <details>
-          <summary>${esc(T().vorbeiMonat)} (${vorbei.length})</summary>
-          <ul class="event-list">${vorbei.slice().reverse().map(terminZeile).join("")}</ul>
-        </details>
-      </li>`;
+      html += klappBlock("vorbei", "vorbei-block", T().vorbeiMonat, vorbei.slice().reverse());
     }
     liste.innerHTML = html;
     document.getElementById("termine").hidden = !html;
@@ -554,6 +582,8 @@
     const oben = naechsterTermin();
     const el = document.getElementById(id) || (oben && oben.id === id ? naechsterBox : null);
     if (!el) return;
+    const block = el.closest("details");
+    if (block) block.open = true;
     el.scrollIntoView({ behavior: "smooth", block: "center" });
     el.classList.remove("highlight");
     void el.offsetWidth;
@@ -590,7 +620,7 @@
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((daten) => daten.termine);
 
-  import("./daten.js?v=4")
+  import("./daten.js?v=5")
     .then((m) => m.ladeTermine())
     .catch(ausDatei)
     .then(uebernehmen)

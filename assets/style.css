@@ -1483,3 +1483,19 @@ h1,h2,h3{letter-spacing:0}
   .seite .brand { font-size: 1.05rem; }
   .seite .hero h1 { font-size: 1.55rem; }
 }
+
+/* ---------- „Latin-Tanzkalender“: Name und Sprachwahl bleiben auch auf schmalen Handys und Tablets in einer Zeile ---------- */
+@media (max-width: 374px) { .seite .brand { font-size: 1rem; } }
+@media (max-width: 345px) { .seite .brand { font-size: 0.86rem; } .seite .brand small { font-size: 0.75rem; } }
+@media (min-width: 701px) and (max-width: 899px) { .seite .brand { font-size: 0.96rem; } }
+
+/* ---------- „Weitere Termine“: spätere Monate eingeklappt ---------- */
+.monat-block { padding: 0; border-bottom: 1px solid var(--border); }
+.monat-block:last-child { border-bottom: 0; }
+.monat-block summary { display: flex; min-height: 52px; font-size: 1.1rem; color: var(--text); }
+
+/* ---------- Menü und Sprachwahl: unsichtbar größere Tippfläche am Handy ---------- */
+@media (pointer: coarse) {
+  .nav a.navlink, .sprache-btn { position: relative; }
+  .nav a.navlink::after, .sprache-btn::after { content: ""; position: absolute; inset: -7px 0; }
+}

@@ -10,7 +10,7 @@
  * Beobachtet wird erst, wenn der Reiter „Wer kommt?“ zum ersten Mal geöffnet wird.
  */
 import { app } from "./firebase.js?v=4";
-import { ausFirestore } from "./daten.js?v=4";
+import { ausFirestore } from "./daten.js?v=5";
 import { beobachteZahlen, mindestzahl } from "./teilnahme.js?v=3";
 import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
